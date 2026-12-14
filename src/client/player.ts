@@ -1,3 +1,5 @@
+import { ligarMiniPlayer } from "./mini-player.ts";
+
 interface YtPlayer {
   destroy: () => void;
   mute: () => void;
@@ -75,7 +77,7 @@ async function tocar(
   if (!stage) return;
   const facade = stage.querySelector<HTMLElement>("[data-player-facade]");
   const host = document.createElement("div");
-  host.className = "absolute inset-0 z-10";
+  host.className = "absolute inset-0";
   stage.append(host);
   const falhou = (codigo?: number) => {
     host.remove();
@@ -105,6 +107,8 @@ async function tocar(
       events: {
         onReady: (event) => {
           facade?.remove();
+          raiz.dataset.playerPronto = "1";
+          raiz.dispatchEvent(new Event("omercado:player-pronto"));
           try {
             event.target.mute();
             event.target.playVideo();
@@ -128,6 +132,7 @@ export function iniciarPlayer(): void {
   for (const raiz of document.querySelectorAll<HTMLElement>("[data-player]")) {
     const frame = raiz.querySelector<HTMLElement>("[data-player-frame]");
     const stage = raiz.querySelector<HTMLElement>("[data-player-stage]");
+    if (frame && stage) ligarMiniPlayer(raiz, frame, stage);
     const tituloEl = raiz.querySelector<HTMLElement>("[data-player-title]");
     const badge = raiz.querySelector<HTMLElement>("[data-player-badge]");
     const nota = raiz.querySelector<HTMLElement>("[data-player-note]");

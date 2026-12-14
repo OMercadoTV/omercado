@@ -1,5 +1,5 @@
 ---
-import { navigation } from "../config/navigation.config.ts";
+import { navigation, redacao } from "../config/navigation.config.ts";
 import { site } from "../config/site.config.ts";
 ---
 
@@ -15,20 +15,17 @@ import { site } from "../config/site.config.ts";
         {navigation.slice(0, 5).map((item) => <a href={item.href}>{item.label}</a>)}
       </div>
       <div>
-        <h2>TV e redação</h2>
-        <a href="/tv">Canais ao vivo</a>
-        <a href="/equipe">Expediente e equipe</a>
-        <a href="/politica-editorial">Política editorial</a>
-        <a href="/correcoes">Correções</a>
-        <a href="/contato">Fale com a redação</a>
+        <h2>Redação</h2>
+        {redacao.map((item) => <a href={item.href}>{item.label}</a>)}
       </div>
       <div>
         <h2>Institucional</h2>
+        <a href="/tv">Canais ao vivo</a>
+        <a href="/contato">Fale com a redação</a>
         <a href="/anuncie">Anuncie</a>
         <a href="/privacidade">Privacidade (LGPD)</a>
         <a href="/termos">Termos de uso</a>
         <a href="/cookies">Cookies</a>
-        <a href="/sobre">Sobre</a>
       </div>
     </div>
     <div class="lc-legal">
