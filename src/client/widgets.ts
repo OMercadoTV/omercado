@@ -1,5 +1,9 @@
 interface TvRoot extends HTMLElement {
-  dataset: DOMStringMap & { tvScript?: string; tvConfig?: string };
+  dataset: DOMStringMap & {
+    tvScript?: string;
+    tvConfig?: string;
+    tvTheme?: string;
+  };
 }
 
 function montar(root: TvRoot): void {
@@ -12,8 +16,13 @@ function montar(root: TvRoot): void {
   } catch {
     return;
   }
+  const pedido = root.dataset.tvTheme;
   config.colorTheme =
-    document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    pedido === "light" || pedido === "dark"
+      ? pedido
+      : document.documentElement.dataset.theme === "light"
+        ? "light"
+        : "dark";
   const aviso = root.querySelector("p")?.textContent ?? "";
   root.replaceChildren();
   const container = document.createElement("div");
