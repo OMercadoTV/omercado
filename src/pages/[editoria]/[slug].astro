@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from "astro:content";
+import { autorPorSlug } from "../../data/autores.ts";
+import { rotuloEditoria, visivel } from "../../lib/materias.ts";
+import Base from "../../layouts/Base.astro";
+import { site } from "../../config/site.config.ts";
+
+export async function getStaticPaths() {
+  const materias = (await getCollection("materias")).filter(visivel);
+  return materias.map((materia) => ({
+    params: { editoria: materia.data.section, slug: materia.id },
+    props: { materia },
+  }));
+}
+
+const { materia } = Astro.props;
+const { Content } = await render(materia);
+const autor = autorPorSlug(materia.data.author);
+const url = new URL(`/${materia.data.section}/${materia.id}`, site.url).toString();
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  headline: materia.data.title,
+  description: materia.data.description,
+  datePublished: materia.data.pubDate.toISOString(),
+  dateModified: materia.data.updatedDate.toISOString(),
+  image: [new URL(materia.data.image, site.url).toString()],
+  author: autor
+    ? {
+        "@type": "Person",
+        name: autor.nome,
+        honorificSuffix: autor.honorificSuffix,
+        jobTitle: autor.jobTitle,
+        url: new URL(`/autor/${autor.slug}`, site.url).toString(),
+      }
+    : undefined,
+  publisher: {
+    "@type": "Organization",
+    name: site.nome,
+    url: site.url,
+    logo: { "@type": "ImageObject", url: new URL("/logos/logo-horizontal.svg", site.url).toString() },
+  },
+  mainEntityOfPage: url,
+};
+---
+
+<Base
+  title={materia.data.title}
+  description={materia.data.description}
+  path={`/${materia.data.section}/${materia.id}`}
+  crumbs={[
+    { nome: "Início", href: "/" },
+    { nome: rotuloEditoria[materia.data.section] ?? materia.data.section, href: `/${materia.data.section}` },
+    { nome: materia.data.title, href: `/${materia.data.section}/${materia.id}` },
+  ]}
+>
+  <article class="lc-wrap" style="padding:28px 28px 48px;max-width:820px">
+    {materia.data.exemplo && <p class="lc-by">Texto de exemplo. Não é reportagem publicada.</p>}
+    <p class="lc-by" style="margin-top:8px">{rotuloEditoria[materia.data.section]}</p>
+    <h1 style="font:800 40px/1.1 Montserrat,sans-serif;margin:8px 0">{materia.data.title}</h1>
+    <p style="font-size:18px">{materia.data.description}</p>
+    {autor && (
+      <p class="lc-by" style="margin-top:14px">
+        <img src={autor.fotoAssinatura} alt={autor.alt} width="28" height="28" />
+        <a href={`/autor/${autor.slug}`}>{autor.nomeExibido}</a>
+        · {materia.data.pubDate.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}
+        · atualizado {materia.data.updatedDate.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}
+      </p>
+    )}
+    <img src={materia.data.image} alt={materia.data.imageAlt} width="1200" height="675" style="width:100%;margin-top:18px" />
+    <p class="lc-by">{materia.data.imageCredit}</p>
+    <div style="margin-top:22px">
+      <Content />
+    </div>
+    <p style="margin-top:28px"><a href="/politica-editorial">Política editorial</a> · <a href="/correcoes">Correções</a></p>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
