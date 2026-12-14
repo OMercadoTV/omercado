@@ -150,7 +150,11 @@ export function iniciarPlayer(): void {
     ) => {
       if (tituloEl) tituloEl.textContent = texto;
       if (badge) {
-        badge.textContent = aoVivo ? "AO VIVO" : fallback ? "Último vídeo" : "TV";
+        badge.textContent = aoVivo
+          ? "AO VIVO"
+          : fallback
+            ? "Último vídeo"
+            : "TV";
         badge.className = aoVivo
           ? "bg-live px-1.5 py-0.5 text-[10px] font-bold uppercase text-white"
           : "border border-white/40 px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#D9D9D9]";
