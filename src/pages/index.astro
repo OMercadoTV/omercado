@@ -1,0 +1,154 @@
+---
+import AdSlot from "../components/AdSlot.astro";
+import NewsList from "../components/NewsList.astro";
+import TradingView from "../components/TradingView.astro";
+import TvPlayer from "../components/TvPlayer.astro";
+import {
+  live,
+  maisRecentes,
+  porCategoria,
+  principaisDoDia,
+  rotuloCategoria,
+} from "../data/portal.ts";
+import Base from "../layouts/Base.astro";
+import type { Categoria } from "../types/index.ts";
+
+const faixas: { id: Categoria; href: string }[] = [
+  { id: "criptomoedas", href: "/criptomoedas" },
+  { id: "economia", href: "/economia" },
+  { id: "politica", href: "/politica" },
+  { id: "internacional", href: "/internacional" },
+  { id: "investimentos", href: "/investimentos" },
+  { id: "negocios", href: "/negocios" },
+];
+const principais = principaisDoDia();
+const ultimas = maisRecentes(14);
+---
+
+<Base title="O Mercado TV" path="/" crumbs={[{ nome: "Início", href: "/" }]}>
+  <div class="mx-auto grid max-w-[1440px] gap-4 px-3 py-4 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)]">
+    <TvPlayer />
+    <section class="flex min-h-0 max-h-[28rem] flex-col overflow-hidden border border-line lg:max-h-none" aria-label="Últimas notícias">
+      <header class="flex shrink-0 items-center justify-between border-b border-line px-3 py-2">
+        <h2 class="text-[13px] font-bold uppercase tracking-wide">Últimas notícias</h2>
+        <a href="/noticias" class="text-[11px] font-semibold uppercase text-muted">Ver todas</a>
+      </header>
+      <div class="news-scroll min-h-0 flex-1 overflow-y-auto px-3">
+        <NewsList itens={ultimas} slot="ultimas" limite={14} />
+      </div>
+    </section>
+  </div>
+
+  <AdSlot id="home-topo" />
+
+  <section class="mx-auto max-w-[1440px] px-3 py-4">
+    <header class="mb-3 flex items-end justify-between border-b border-line pb-2">
+      <h2 class="text-[13px] font-bold uppercase tracking-wide">Principais do dia</h2>
+      <p class="text-[11px] text-muted">A mais recente de cada editoria</p>
+    </header>
+    <NewsList itens={principais} slot="principais" denso limite={8} />
+  </section>
+
+  <section class="mx-auto max-w-[1440px] px-3 py-4" id="mercados">
+    <header class="mb-3 border-b border-line pb-2">
+      <h2 class="text-[13px] font-bold uppercase tracking-wide">Panorama dos mercados</h2>
+      <p class="mt-1 text-[12px] text-muted">Índices e commodities no widget da TradingView. A marca deles permanece no painel.</p>
+    </header>
+    <TradingView
+      script="embed-widget-market-overview.js"
+      altura="460px"
+      rotulo="Panorama TradingView. Ações e índices podem ter atraso exigido pelas bolsas."
+      config={{
+        colorTheme: "dark",
+        dateRange: "12M",
+        showChart: true,
+        locale: "br",
+        width: "100%",
+        height: "460",
+        isTransparent: true,
+        showSymbolLogo: false,
+        tabs: [
+          {
+            title: "Índices",
+            symbols: [
+              { s: "BMFBOVESPA:IBOV", d: "Ibovespa" },
+              { s: "SP:SPX", d: "S&P 500" },
+              { s: "NASDAQ:IXIC", d: "Nasdaq" },
+              { s: "DJ:DJI", d: "Dow Jones" },
+            ],
+          },
+          {
+            title: "Commodities",
+            symbols: [
+              { s: "TVC:UKOIL", d: "Brent" },
+              { s: "TVC:USOIL", d: "WTI" },
+              { s: "TVC:GOLD", d: "Ouro" },
+            ],
+          },
+        ],
+      }}
+    />
+    <div class="mt-4">
+      <NewsList itens={porCategoria("mercados", 6)} slot="mercados" limite={6} />
+    </div>
+  </section>
+
+  <AdSlot id="home-meio" />
+
+  {faixas.map((faixa) => (
+    <section class="mx-auto max-w-[1440px] px-3 py-4">
+      <header class="mb-3 flex items-center justify-between border-b border-line pb-2">
+        <h2 class="text-[13px] font-bold uppercase tracking-wide">{rotuloCategoria[faixa.id]}</h2>
+        <a href={faixa.href} class="text-[11px] font-semibold uppercase text-muted">Ver todas</a>
+      </header>
+      <NewsList itens={porCategoria(faixa.id, 4)} slot={faixa.id} limite={4} />
+    </section>
+  ))}
+
+  <section class="mx-auto max-w-[1440px] px-3 py-4" id="calendario">
+    <header class="mb-3 border-b border-line pb-2">
+      <h2 class="text-[13px] font-bold uppercase tracking-wide">Calendário econômico</h2>
+    </header>
+    <TradingView
+      script="embed-widget-events.js"
+      altura="480px"
+      rotulo="Calendário econômico da TradingView. Os números do evento são deles, não uma base nossa."
+      config={{
+        width: "100%",
+        height: "480",
+        isTransparent: true,
+        locale: "br",
+        importanceFilter: "-1,0,1",
+        countryFilter: "br,us,eu,cn,gb",
+      }}
+    />
+    <p class="mt-2 text-[12px]"><a href="/calendario" class="font-semibold uppercase">Abrir o calendário</a></p>
+  </section>
+
+  <section class="mx-auto max-w-[1440px] px-3 py-4">
+    <header class="mb-3 border-b border-line pb-2">
+      <h2 class="text-[13px] font-bold uppercase tracking-wide">Vídeos do canal</h2>
+    </header>
+    {live.videoId ? (
+      <a href={live.url ?? "#"} class="block max-w-md border border-line" rel="noopener noreferrer">
+        <img src={live.thumbnail ?? ""} alt="" class="aspect-video w-full object-cover" />
+        <p class="px-3 py-2 text-[14px] font-semibold">{live.titulo}</p>
+        <p class="px-3 pb-3 text-[11px] text-muted">YouTube · {live.aoVivo ? "título indica ao vivo" : "entrada do feed"}</p>
+      </a>
+    ) : (
+      <p class="text-[13px] text-muted">O feed do canal não trouxe vídeo nesta coleta.</p>
+    )}
+  </section>
+
+  <section class="mx-auto max-w-[1440px] px-3 py-4">
+    <header class="mb-3 border-b border-line pb-2">
+      <h2 class="text-[13px] font-bold uppercase tracking-wide">Mais acessadas</h2>
+      <p class="mt-1 max-w-3xl text-[12px] text-muted">
+        Esta versão não mede audiência. A faixa mostra a manchete mais recente de cada editoria, não um ranking de cliques. O ranking entra com o Web Analytics da Cloudflare.
+      </p>
+    </header>
+    <NewsList itens={principais} slot="destaques" denso limite={8} />
+  </section>
+
+  <AdSlot id="mobile-rodape" />
+</Base>

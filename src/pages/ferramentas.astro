@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Ferramentas" description="O que já funciona no portal e o que ainda não entrou." path="/ferramentas" crumbs={[{ nome: "Início", href: "/" }, { nome: "Ferramentas", href: "/ferramentas" }]}>
+  <div class="mx-auto max-w-[800px] px-3 py-6">
+    <h1 class="text-2xl font-bold">Ferramentas</h1>
+    <ul class="mt-4 divide-y divide-line border border-line">
+      <li class="px-3 py-3"><a href="/calendario" class="font-semibold">Calendário econômico</a></li>
+      <li class="px-3 py-3"><a href="/mercados" class="font-semibold">Cotações e panorama</a></li>
+      <li class="px-3 py-3"><a href="/tv" class="font-semibold">TV ao vivo</a></li>
+      <li class="px-3 py-3"><a href="/criptomoedas#medo-e-ganancia" class="font-semibold">Medo e ganância</a></li>
+    </ul>
+    <h2 class="mt-8 text-[13px] font-bold uppercase">Em breve</h2>
+    <ul class="mt-2 space-y-1 text-[14px] text-muted">
+      <li>Calculadora de juros compostos</li>
+      <li>Conversor de câmbio com a PTAX</li>
+      <li>Simulador de renda fixa</li>
+    </ul>
+    <p class="mt-3 text-[12px] text-muted">Estes itens não são botões: ainda não há cálculo publicado.</p>
+  </div>
+</Base>

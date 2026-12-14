@@ -1,0 +1,16 @@
+---
+import TvPlayer from "../components/TvPlayer.astro";
+import { site } from "../config/site.config.ts";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="TV ao vivo" description="Transmissão do canal O Mercado TV no YouTube, com seletor de canais." path="/tv" crumbs={[{ nome: "Início", href: "/" }, { nome: "TV ao vivo", href: "/tv" }]}>
+  <div class="mx-auto max-w-[1100px] px-3 py-4">
+    <h1 class="mb-3 text-2xl font-bold">TV ao vivo</h1>
+    <TvPlayer />
+    <p class="mt-4 max-w-3xl text-[13px] leading-relaxed text-muted">
+      O vídeo permanece no YouTube. O player usa o embed oficial em youtube-nocookie, com carregamento sob demanda e áudio mudo até você liberar o som no próprio player.
+      A live ativa é lida do feed público do canal {site.youtube}. O Canal 2 fica fora do seletor até existir uma URL em channels.config.ts.
+    </p>
+  </div>
+</Base>

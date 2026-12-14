@@ -1,0 +1,39 @@
+{
+  "name": "omercado",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "O Mercado TV — portal brasileiro de notícias financeiras com TV ao vivo.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "astro check && tsc -p tsconfig.workers.json --noEmit && tsc -p tsconfig.scripts.json --noEmit",
+    "test": "vitest run",
+    "snapshot": "tsx scripts/collect-snapshot.ts",
+    "brand": "tsx scripts/build-brand.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/montserrat": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@cloudflare/workers-types": "^5.20261211.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}

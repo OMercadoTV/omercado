@@ -1,0 +1,6 @@
+---
+import PaginaSecao from "../components/PaginaSecao.astro";
+import { porCategoria } from "../data/portal.ts";
+---
+
+<PaginaSecao titulo="Negócios" descricao="Empresas, balanços e movimentos corporativos a partir dos títulos dos feeds." path="/negocios" itens={porCategoria("negocios", 40)} slot="negocios" />

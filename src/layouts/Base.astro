@@ -1,0 +1,123 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Ticker from "../components/Ticker.astro";
+import { institucional } from "../config/navigation.config.ts";
+import { site } from "../config/site.config.ts";
+import "../styles/global.css";
+
+interface Crumb {
+  nome: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  path?: string;
+  crumbs?: Crumb[];
+}
+
+const {
+  title,
+  description = site.descricao,
+  path = Astro.url.pathname,
+  crumbs = [],
+} = Astro.props;
+const canonical = new URL(path, site.url).toString();
+const titulo = title === site.nome ? site.nome : `${title} — ${site.nome}`;
+const imagem = new URL("/images/og.png", site.url).toString();
+const organizacao = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.nome,
+  url: site.url,
+  slogan: site.slogan,
+  logo: new URL("/logos/logo-horizontal.svg", site.url).toString(),
+  sameAs: [site.youtube],
+};
+const trilha =
+  crumbs.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: crumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.nome,
+          item: new URL(crumb.href, site.url).toString(),
+        })),
+      }
+    : null;
+---
+
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{titulo}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={site.localeOg} />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imagem} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imagem} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline>
+      (function () {
+        try {
+          var pedido = new URLSearchParams(location.search).get("tema");
+          var tema = pedido === "light" || pedido === "dark" ? pedido : localStorage.getItem("omercado-tema");
+          if (tema !== "light" && tema !== "dark") tema = "dark";
+          document.documentElement.dataset.theme = tema;
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(organizacao)} />
+    {trilha && <script type="application/ld+json" set:html={JSON.stringify(trilha)} />}
+  </head>
+  <body class="bg-canvas font-sans text-ink antialiased">
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus:text-black">
+      Ir para o conteúdo
+    </a>
+    <div class="masthead flex flex-col">
+      <Header />
+      <div class="order-2 lg:order-1">
+        <Ticker />
+      </div>
+    </div>
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer links={institucional} />
+    <script>
+      import { iniciarRelogio } from "../client/clock.ts";
+      import { iniciarMenu } from "../client/menu.ts";
+      import { iniciarTema } from "../client/theme.ts";
+      import { iniciarTicker } from "../client/ticker.ts";
+      import { iniciarPlayer } from "../client/player.ts";
+      import { iniciarAtualizacao } from "../client/refresh.ts";
+      import { iniciarWidgets } from "../client/widgets.ts";
+      iniciarTema();
+      iniciarRelogio();
+      iniciarMenu();
+      iniciarTicker();
+      iniciarPlayer();
+      iniciarWidgets();
+      iniciarAtualizacao();
+    </script>
+  </body>
+</html>

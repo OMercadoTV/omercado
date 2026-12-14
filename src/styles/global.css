@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin-800-normal.woff2") format("woff2");
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-elev: var(--elev);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-live: #e10600;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+}
+
+:root,
+[data-theme="dark"] {
+  --canvas: #000000;
+  --elev: #1a1a1a;
+  --ink: #ffffff;
+  --muted: #d9d9d9;
+  --line: rgba(217, 217, 217, 0.28);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --canvas: #ffffff;
+  --elev: #ffffff;
+  --ink: #000000;
+  --muted: #6b6b6b;
+  --line: #d9d9d9;
+  color-scheme: light;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.ticker-viewport {
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+}
+
+[data-tv-root],
+.tradingview-widget-container,
+.tradingview-widget-container__widget {
+  max-width: 100%;
+}
+
+.ticker-viewport.is-manual {
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-viewport {
+    overflow-x: auto;
+  }
+}
+
+.news-scroll {
+  scrollbar-color: #6b6b6b transparent;
+}
+
+[data-theme="light"] .masthead,
+.masthead {
+  background: #000000;
+  color: #ffffff;
+}

@@ -1,0 +1,24 @@
+---
+import PaginaSecao from "../components/PaginaSecao.astro";
+import { indicadores, porCategoria } from "../data/portal.ts";
+---
+
+<PaginaSecao
+  titulo="Economia"
+  descricao="Manchetes de economia e o último ponto válido da Selic meta. Indicador mensal ou de reunião, não é cotação intradiária."
+  path="/economia"
+  itens={porCategoria("economia", 40)}
+  slot="economia"
+>
+  <div id="indicadores" class="border border-line p-4">
+    <h2 class="text-[13px] font-bold uppercase">Selic meta</h2>
+    {indicadores.selic.valor === null ? (
+      <p class="mt-2 text-[14px]">indisponível</p>
+    ) : (
+      <p class="mt-2 text-3xl font-bold tabular-nums">{indicadores.selic.valor.toLocaleString("pt-BR")}<span class="ml-1 text-base font-medium">% a.a.</span></p>
+    )}
+    <p class="mt-2 text-[12px] text-muted">
+      {indicadores.selic.fonte}{indicadores.selic.data ? ` · data da série ${indicadores.selic.data}` : ""}. {indicadores.selic.aviso}
+    </p>
+  </div>
+</PaginaSecao>
