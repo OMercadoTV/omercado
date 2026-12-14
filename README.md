@@ -37,6 +37,10 @@ npm run preview
 - Páginas institucionais em rascunho, sem e-mail, preço ou audiência inventados.
 - Espaço de anúncio só aparece quando `advertising.config.ts` tem anunciante, imagem e link.
 
+## Matéria com data futura
+
+O build só gera página, lista, RSS, sitemap e news-sitemap para matéria com `draft: false` e `pubDate` já vencido na hora daquele build. Uma data futura fica de fora até o commit dela entrar em `develop` e o build rodar depois do horário.
+
 ## Documentação
 
 | Arquivo                                          | Assunto                                     |
