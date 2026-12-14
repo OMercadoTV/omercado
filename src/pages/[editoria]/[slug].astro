@@ -1,9 +1,11 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import { autorPorSlug } from "../../data/autores.ts";
-import { rotuloEditoria, visivel } from "../../lib/materias.ts";
-import BannerRotator from "../../components/BannerRotator.astro";
+import { materiasPublicadas, rotuloEditoria, visivel } from "../../lib/materias.ts";
+import { htmlAnuncio, montarMateria } from "../../lib/anuncio-materia.ts";
+import PecaAnuncio from "../../components/PecaAnuncio.astro";
 import Base from "../../layouts/Base.astro";
+import { bannersAtivos } from "../../data/banners.ts";
 import { site } from "../../config/site.config.ts";
 
 export async function getStaticPaths() {
@@ -15,9 +17,47 @@ export async function getStaticPaths() {
 }
 
 const { materia } = Astro.props;
-const { Content } = await render(materia);
+const anunciosNoTexto = [
+  bannersAtivos("meio", new Date(), "728x90")[0],
+  bannersAtivos("rodape", new Date(), "320x100")[0],
+].flatMap((item) => (item ? [htmlAnuncio(item)] : []));
+const corpo = montarMateria(materia.rendered?.html ?? "", anunciosNoTexto);
 const autor = autorPorSlug(materia.data.author);
 const url = new URL(`/${materia.data.section}/${materia.id}`, site.url).toString();
+const palavras = (materia.body ?? "")
+  .replace(/[#>*_[\]()`|]/g, " ")
+  .split(/\s+/)
+  .filter(Boolean).length;
+const leitura = Math.max(1, Math.round(palavras / 220));
+
+function quando(data: Date): string {
+  const partes = new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Sao_Paulo",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).formatToParts(data);
+  const pegar = (tipo: string) => partes.find((parte) => parte.type === tipo)?.value ?? "";
+  return `${pegar("day")} de ${pegar("month")} de ${pegar("year")}, ${pegar("hour")}h${pegar("minute")}`;
+}
+
+const textoShare = encodeURIComponent(materia.data.title);
+const urlShare = encodeURIComponent(url);
+const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${materia.data.title} ${url}`)}`;
+const x = `https://twitter.com/intent/tweet?text=${textoShare}&url=${urlShare}`;
+const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${urlShare}`;
+
+const todas = await materiasPublicadas();
+const outras = todas.filter((item) => item.id !== materia.id);
+const leia = [
+  ...outras.filter((item) => item.data.section === materia.data.section),
+  ...outras.filter((item) => item.data.section !== materia.data.section),
+].slice(0, 6);
+const ultimas = outras.slice(0, 6);
+const anuncioLateral = bannersAtivos("lateral", new Date(), "300x250")[0];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "NewsArticle",
@@ -55,26 +95,96 @@ const jsonLd = {
     { nome: materia.data.title, href: `/${materia.data.section}/${materia.id}` },
   ]}
 >
-  <article class="lc-wrap" style="padding:28px 28px 48px;max-width:820px">
-    {materia.data.exemplo && <p class="lc-by">Texto de exemplo. Não é reportagem publicada.</p>}
-    <p class="lc-by" style="margin-top:8px">{rotuloEditoria[materia.data.section]}</p>
-    <h1 style="font:800 40px/1.1 Montserrat,sans-serif;margin:8px 0">{materia.data.title}</h1>
-    <p style="font-size:18px">{materia.data.description}</p>
-    {autor && (
-      <p class="lc-by" style="margin-top:14px">
-        <img src={autor.fotoAssinatura} alt={autor.alt} width="28" height="28" />
-        <a href={`/autor/${autor.slug}`}>{autor.nomeExibido}</a>
-        , {materia.data.pubDate.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}
-        . Atualizado em {materia.data.updatedDate.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}
-      </p>
-    )}
-    <img src={materia.data.image} alt={materia.data.imageAlt} width="1200" height="675" style="width:100%;margin-top:18px" />
-    <p class="lc-by">{materia.data.imageCredit}</p>
-    <div style="margin-top:22px">
-      <Content />
+  <div class="mt-page">
+    <nav class="mt-trilha" aria-label="Trilha">
+      <a href="/">Início</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/${materia.data.section}`}>{rotuloEditoria[materia.data.section]}</a>
+    </nav>
+
+    <div class="mt-grid">
+      <article>
+        {materia.data.exemplo && <p class="mt-nota">Texto de exemplo. Não é reportagem publicada.</p>}
+        <p class="mt-chapeu">{rotuloEditoria[materia.data.section]}</p>
+        <h1>{materia.data.title}</h1>
+        <p class="mt-linha">{materia.data.description}</p>
+        <div class="mt-meta">
+          {autor && (
+            <a class="mt-autor" href="/equipe">
+              <img src={autor.fotoAssinatura} alt="" width="44" height="44" />
+              <span>{autor.nomeExibido}</span>
+            </a>
+          )}
+          <p>
+            <span>Publicado em {quando(materia.data.pubDate)}</span>
+            <span>Atualizado em {quando(materia.data.updatedDate)}</span>
+            <span>{leitura} min de leitura</span>
+          </p>
+        </div>
+        <div class="mt-share">
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href={x} target="_blank" rel="noopener noreferrer">X</a>
+          <a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <button type="button" data-copiar={url}>Copiar link</button>
+        </div>
+        <figure class="mt-figure">
+          <img src={materia.data.image} alt={materia.data.imageAlt} width="1200" height="675" />
+          <figcaption>
+            {materia.data.imageAlt}
+            <small>{materia.data.imageCredit}</small>
+          </figcaption>
+        </figure>
+        <div class="mt-corpo" set:html={corpo} />
+        <p class="mt-rodape-links"><a href="/politica-editorial">Política editorial</a> e <a href="/correcoes">correções</a>.</p>
+      </article>
+
+      <aside class="mt-lado" aria-label="Últimas">
+        <h2>Últimas</h2>
+        <ul>
+          {ultimas.map((item) => (
+            <li>
+              <a href={`/${item.data.section}/${item.id}`}>
+                <small>{rotuloEditoria[item.data.section]}</small>
+                {item.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {anuncioLateral && (
+          <a class="om-ad-link" href={`/api/clique?id=${anuncioLateral.id}&to=${encodeURIComponent(anuncioLateral.href)}`} rel="sponsored noopener">
+            <PecaAnuncio item={anuncioLateral} />
+          </a>
+        )}
+      </aside>
     </div>
-    <div style="margin:22px 0"><BannerRotator espaco="meio" formato="728x90" /></div>
-    <p style="margin-top:28px"><a href="/politica-editorial">Política editorial</a> e <a href="/correcoes">correções</a>.</p>
-  </article>
+
+    {leia.length > 0 && (
+      <section class="mt-leia" aria-label="Leia também">
+        <h2>Leia também</h2>
+        <div class="mt-cards">
+          {leia.map((item) => (
+            <a href={`/${item.data.section}/${item.id}`}>
+              <img src={item.data.image} alt="" width="640" height="360" />
+              <small>{rotuloEditoria[item.data.section]}</small>
+              <strong>{item.data.title}</strong>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script>
+    for (const botao of document.querySelectorAll<HTMLButtonElement>("[data-copiar]")) {
+      botao.addEventListener("click", async () => {
+        const link = botao.dataset.copiar ?? "";
+        try {
+          await navigator.clipboard.writeText(link);
+          botao.textContent = "Link copiado";
+        } catch {
+          botao.textContent = "Copiar link";
+        }
+      });
+    }
+  </script>
 </Base>
