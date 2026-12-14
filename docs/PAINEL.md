@@ -9,6 +9,8 @@ O painel fica em `/admin` e usa o [Sveltia CMS](https://github.com/sveltia/svelt
 3. Entre com a conta GitHub que tem permissão de escrita no repositório.
 4. O que for salvo vira commit em `develop`. O Workers Builds publica esse commit.
 
+Matérias e patrocinados são Markdown em `src/content/`. Autores são `src/data/autores/*.json` e os banners são `src/data/banners.json`. O site importa esses JSON, então um save no painel entra no próximo build.
+
 ## O que o dono configura uma vez
 
 O código do login está em `workers/cms-auth/` (cópia do autenticador MIT do Sveltia). Os segredos ficam só na Cloudflare.

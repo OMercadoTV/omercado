@@ -87,28 +87,43 @@ collections:
       - label: Alexandre Santos
         name: alexandre
         file: src/data/autores/alexandre-santos.json
+        format: json
         fields:
+          - { label: Slug, name: slug, widget: string }
           - { label: Nome, name: nome, widget: string }
           - { label: Nome exibido, name: nomeExibido, widget: string }
           - { label: Cargo, name: cargo, widget: text }
           - { label: Formação, name: formacao, widget: text }
           - { label: Bio, name: bio, widget: text }
+          - { label: Foto, name: foto, widget: string }
+          - { label: Assinatura, name: fotoAssinatura, widget: string }
+          - { label: Texto alternativo, name: alt, widget: string }
+          - { label: Editorias, name: editorias, widget: list }
+          - { label: Cargo no JSON-LD, name: jobTitle, widget: text }
       - label: Sara Oliveira
         name: sara
         file: src/data/autores/sara-oliveira.json
+        format: json
         fields:
+          - { label: Slug, name: slug, widget: string }
           - { label: Nome, name: nome, widget: string }
           - { label: Nome exibido, name: nomeExibido, widget: string }
           - { label: Sufixo, name: honorificSuffix, widget: string }
           - { label: Cargo, name: cargo, widget: string }
           - { label: Formação, name: formacao, widget: string }
           - { label: Bio, name: bio, widget: text }
+          - { label: Foto, name: foto, widget: string }
+          - { label: Assinatura, name: fotoAssinatura, widget: string }
+          - { label: Texto alternativo, name: alt, widget: string }
+          - { label: Editorias, name: editorias, widget: list }
+          - { label: Cargo no JSON-LD, name: jobTitle, widget: string }
   - name: banners
     label: Banners
     files:
       - label: Lista
         name: banners
         file: src/data/banners.json
+        format: json
         fields:
           - label: Peças
             name: banners
@@ -123,6 +138,8 @@ collections:
                 }
               - { label: Anunciante, name: anunciante, widget: string }
               - { label: Link, name: href, widget: string }
+              - { label: Imagem, name: imagem, widget: string, required: false }
+              - { label: Texto alternativo, name: alt, widget: string }
               - { label: Início, name: inicio, widget: string }
               - { label: Fim, name: fim, widget: string }
               - { label: Exemplo, name: exemplo, widget: boolean }
