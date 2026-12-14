@@ -15,6 +15,7 @@ import {
 } from "../utils/format.ts";
 
 const destaques = await materiasPublicadas();
+const ultimas = destaques.slice(0, 10);
 
 const proximas = calendario.fomc.reunioes.filter((item) => item.fim >= "2026-12-14").slice(0, 6);
 const tituloLive = live.titulo ?? "Transmissão do canal";
@@ -23,7 +24,7 @@ const tituloLive = live.titulo ?? "Transmissão do canal";
 <Base title="O Mercado TV" path="/" crumbs={[{ nome: "Início", href: "/" }]}>
   <section class="lc-dark" id="tv">
     <div class="lc-wrap lc-hero">
-      <div>
+      <div class="lc-stage">
         <div
           data-player
           data-video-id={live.videoId ?? ""}
@@ -46,6 +47,33 @@ const tituloLive = live.titulo ?? "Transmissão do canal";
             {live.aoVivo && <span class="lc-badge">AO VIVO</span>}
           </div>
         </div>
+      </div>
+      <aside class="lc-lb" aria-label="Últimas notícias">
+        <header class="lc-lbh">
+          <h2>Últimas notícias</h2>
+          <a href="/noticias">Ver todas</a>
+        </header>
+        <div class="lc-lbl">
+          {ultimas.length === 0 ? (
+            <p class="lc-lbi">Nenhuma reportagem publicada.</p>
+          ) : (
+            ultimas.map((materia) => (
+              <a class="lc-lbi" href={`/${materia.data.section}/${materia.id}`}>
+                <time datetime={materia.data.pubDate.toISOString()}>
+                  {materia.data.pubDate.toLocaleTimeString("pt-BR", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    timeZone: "America/Sao_Paulo",
+                  })}
+                </time>
+                <small>{rotuloEditoria[materia.data.section]}</small>
+                <p>{materia.data.title}</p>
+              </a>
+            ))
+          )}
+        </div>
+      </aside>
+      <div class="lc-meta">
         <div class="lc-pbar">
           <h1>{tituloLive}</h1>
           <a class="lc-ib" href={live.url ?? "https://www.youtube.com/@OMercadoTV"} rel="noopener noreferrer">Abrir no YouTube</a>
