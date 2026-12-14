@@ -33,4 +33,11 @@ export const collections = {
     loader: glob({ pattern: "**/*.md", base: "./src/content/materias" }),
     schema: z.object(materia),
   }),
+  patrocinados: defineCollection({
+    loader: glob({ pattern: "**/*.md", base: "./src/content/patrocinados" }),
+    schema: z.object({
+      ...materia,
+      anunciante: z.string(),
+    }),
+  }),
 };

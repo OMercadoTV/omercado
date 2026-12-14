@@ -1,0 +1,43 @@
+---
+import { bannersAtivos, type EspacoBanner } from "../data/banners.ts";
+
+interface Props {
+  espaco: EspacoBanner;
+  altura?: string;
+}
+
+const { espaco, altura = "90px" } = Astro.props;
+const itens = bannersAtivos(espaco);
+---
+
+{itens.length > 0 && (
+  <div class="lc-rotator" data-rotator style={`min-height:${altura}`}>
+    {itens.map((item, index) => (
+      <a
+        href={`/api/clique?id=${item.id}&to=${encodeURIComponent(item.href)}`}
+        rel="sponsored noopener"
+        data-banner={item.id}
+        data-rotator-item
+        hidden={index > 0}
+        style={`min-height:${altura};display:${index === 0 ? "flex" : "none"};align-items:center;justify-content:center;background:#e8e8e8;color:#6b6b6b;font:700 11px/1.3 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:12px`}
+      >
+        {item.exemplo ? "Publicidade · exemplo" : "Publicidade"} · {item.anunciante}
+      </a>
+    ))}
+  </div>
+)}
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const root of document.querySelectorAll<HTMLElement>("[data-rotator]")) {
+    const itens = [...root.querySelectorAll<HTMLElement>("[data-rotator-item]")];
+    if (itens.length < 2 || reduce) continue;
+    let atual = 0;
+    window.setInterval(() => {
+      itens[atual]?.style.setProperty("display", "none");
+      atual = (atual + 1) % itens.length;
+      const proximo = itens[atual];
+      if (proximo) proximo.style.display = "flex";
+    }, 8000);
+  }
+</script>

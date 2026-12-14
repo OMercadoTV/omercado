@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import { autorPorSlug } from "../../data/autores.ts";
 import { rotuloEditoria, visivel } from "../../lib/materias.ts";
+import BannerRotator from "../../components/BannerRotator.astro";
 import Base from "../../layouts/Base.astro";
 import { site } from "../../config/site.config.ts";
 
@@ -72,6 +73,7 @@ const jsonLd = {
     <div style="margin-top:22px">
       <Content />
     </div>
+    <div style="margin:22px 0"><BannerRotator espaco="meio" altura="120px" /></div>
     <p style="margin-top:28px"><a href="/politica-editorial">Política editorial</a> · <a href="/correcoes">Correções</a></p>
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
