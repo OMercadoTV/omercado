@@ -1,4 +1,5 @@
 ---
+
 title: "Vale perde R$ 10 bilhões em valor de mercado com queda do minério"
 description: "Ações da Vale recuam mais de 4% nesta segunda (14), acompanhando o tombo de 3% do minério de ferro em Dalian. Siderúrgicas também caem na B3."
 author: alexandre-santos

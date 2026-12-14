@@ -1,4 +1,5 @@
 ---
+
 title: "Cade abre processo contra a Meta por barrar IAs rivais no WhatsApp"
 description: "Órgão de defesa da concorrência vê indícios de abuso de posição dominante nas regras que limitam assistentes de IA de terceiros no WhatsApp. Meta tem 30 dias."
 author: sara-oliveira

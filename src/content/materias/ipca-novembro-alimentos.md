@@ -1,4 +1,5 @@
 ---
+
 title: "IPCA de novembro sobe 0,36% com maior alta dos alimentos desde 2022"
 description: "Inflação oficial acelera de 0,14% para 0,36% em novembro e chega a 4,82% em 12 meses. Tomate subiu 43% no mês e lidera o impacto, mostra o IBGE."
 author: alexandre-santos

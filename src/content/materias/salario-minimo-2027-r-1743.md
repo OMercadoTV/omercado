@@ -1,4 +1,5 @@
 ---
+
 title: "Salário mínimo de 2027 deve ir a R$ 1.743 após INPC de 4,89%"
 description: "Com a inflação de novembro, a regra de reajuste leva o piso de R$ 1.621 para R$ 1.743 em janeiro, alta de 7,5%. Valor ainda depende de decreto."
 author: alexandre-santos

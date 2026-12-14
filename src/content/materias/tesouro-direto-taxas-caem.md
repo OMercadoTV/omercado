@@ -1,4 +1,5 @@
 ---
+
 title: "Tesouro Direto: taxas dos prefixados caem e IPCA+ segue acima de 7%"
 description: "Prefixado 2029 recua para 13,70% ao ano nesta segunda (14), e o IPCA+ 2040 paga inflação mais 7,14%. Veja o que muda para quem investe em títulos públicos."
 author: alexandre-santos

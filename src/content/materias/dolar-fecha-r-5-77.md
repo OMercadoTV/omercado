@@ -1,4 +1,5 @@
 ---
+
 title: "Dólar sobe 0,41% e fecha a R$ 5,77 com juros em alta nos EUA"
 description: "Moeda americana fecha a R$ 5,7739 nesta segunda (14), ganha força no exterior e reage à cautela com as contas públicas. Veja o que muda para quem viaja."
 author: alexandre-santos

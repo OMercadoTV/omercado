@@ -1,4 +1,5 @@
 ---
+
 title: "Fed: Musalem, de St. Louis, defende novas altas de juros nos EUA"
 description: "Presidente do Fed de St. Louis diz que os juros americanos ainda não são restritivos e prevê mais altas até o 2º trimestre. Fed subiu a taxa na quarta (9)."
 author: alexandre-santos

@@ -1,4 +1,5 @@
 ---
+
 title: "13º salário: segunda parcela deve cair até sexta, dia 18"
 description: "Prazo legal da segunda parcela do 13º é 20 de dezembro, um domingo em 2026. Por isso, o pagamento deve sair até sexta (18). Veja descontos e quem recebe."
 author: alexandre-santos

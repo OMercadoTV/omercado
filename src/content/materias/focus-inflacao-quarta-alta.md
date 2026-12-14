@@ -1,4 +1,5 @@
 ---
+
 title: "Focus: previsão de inflação sobe pela 4ª semana e vai a 5,20%"
 description: "Boletim Focus desta segunda (14) eleva o IPCA esperado para 2026 e corta pela nona semana o PIB de 2027, agora em 0,70%. Selic segue em 13,75% no ano."
 author: alexandre-santos

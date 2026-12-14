@@ -1,4 +1,5 @@
 ---
+
 title: "Orçamento de 2027 vai a voto nesta semana com meta de superávit"
 description: "Congresso quer aprovar o Orçamento até quinta (17), com meta de superávit de 0,5% do PIB e os efeitos do pacote fiscal. Recesso começa dia 23."
 author: sara-oliveira

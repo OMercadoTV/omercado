@@ -1,4 +1,5 @@
 ---
+
 title: "ETFs de bitcoin voltam a atrair dinheiro: US$ 571 milhões na semana"
 description: "Fundos de bitcoin nos EUA têm a primeira entrada semanal após seis semanas de saídas que somaram US$ 7,8 bilhões. Alta do Fed esfriou a procura na sexta."
 author: alexandre-santos

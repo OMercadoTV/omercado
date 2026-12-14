@@ -1,4 +1,5 @@
 ---
+
 title: "LCI e LCA novas terão IR de 5% em 2027; compra até 31/12 fica isenta"
 description: "Pacote fiscal aprovado pelo Congresso cria imposto de 5% sobre LCI, LCA, CRI, CRA e LIG emitidas a partir de 2027. Títulos atuais mantêm a isenção."
 author: alexandre-santos

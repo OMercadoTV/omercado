@@ -1,4 +1,5 @@
 ---
+
 title: "Bitcoin cai abaixo de US$ 47 mil com dólar forte e juros nos EUA"
 description: "Bitcoin recua cerca de 3% nesta segunda (14) e opera perto de US$ 46,6 mil, logo após a primeira semana de alta desde outubro. Ether cai junto."
 author: alexandre-santos

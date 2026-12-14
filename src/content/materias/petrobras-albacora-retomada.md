@@ -1,4 +1,5 @@
 ---
+
 title: "Petrobras retoma Albacora e investe US$ 400 milhões em plataformas"
 description: "Estatal volta a produzir no campo de Albacora, na Bacia de Campos, com ao menos 30 mil barris por dia a mais. Plataformas P-25 e P-31 ficam até a P-88."
 author: alexandre-santos

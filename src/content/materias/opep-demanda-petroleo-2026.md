@@ -1,4 +1,5 @@
 ---
+
 title: "Opep corta pela metade previsão de alta da demanda por petróleo"
 description: "Relatório mensal da Opep reduz de 200 mil para 100 mil barris por dia o avanço do consumo global em 2026 e mantém alta de 2,6 milhões de barris em 2027."
 author: alexandre-santos
