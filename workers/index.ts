@@ -11,6 +11,7 @@ import type {
   NewsSnapshot,
   QuotesSnapshot,
 } from "../src/types/index.ts";
+import { SITE_ORIGEM, urlParaHost } from "../src/utils/og.ts";
 
 export interface Env {
   ASSETS: Fetcher;
@@ -86,7 +87,7 @@ async function responder(
   if (!url.pathname.startsWith("/api/")) {
     const asset = await env.ASSETS.fetch(request);
     if (!url.hostname.endsWith(".workers.dev")) return asset;
-    return marcarPreview(asset);
+    return marcarPreview(request, asset);
   }
 
   const armazenamento = caches as CacheStorage & { default?: Cache };
@@ -259,7 +260,7 @@ async function agenda(cron: string, env: Env): Promise<void> {
   }
 }
 
-function marcarPreview(resposta: Response): Response {
+function marcarPreview(request: Request, resposta: Response): Response {
   const headers = new Headers(resposta.headers);
   headers.set("x-robots-tag", "noindex, nofollow");
   const marcada = new Response(resposta.body, {
@@ -269,12 +270,41 @@ function marcarPreview(resposta: Response): Response {
   });
   const tipo = headers.get("content-type") ?? "";
   if (!tipo.includes("text/html")) return marcada;
+  const origem = new URL(request.url).origin;
+  const trocar = (valor: string | null): string | null =>
+    valor ? urlParaHost(valor, origem) : valor;
   return new HTMLRewriter()
     .on("head", {
       element(elemento) {
         elemento.append('<meta name="robots" content="noindex, nofollow">', {
           html: true,
         });
+      },
+    })
+    .on("meta", {
+      element(elemento) {
+        const chave =
+          elemento.getAttribute("property") ?? elemento.getAttribute("name");
+        if (
+          chave !== "og:image" &&
+          chave !== "og:image:secure_url" &&
+          chave !== "og:url" &&
+          chave !== "twitter:image" &&
+          chave !== "twitter:url"
+        ) {
+          return;
+        }
+        const atual = elemento.getAttribute("content");
+        const novo = trocar(atual);
+        if (novo && novo !== atual) elemento.setAttribute("content", novo);
+      },
+    })
+    .on("link", {
+      element(elemento) {
+        if (elemento.getAttribute("rel") !== "canonical") return;
+        const atual = elemento.getAttribute("href");
+        if (!atual?.startsWith(SITE_ORIGEM)) return;
+        elemento.setAttribute("href", urlParaHost(atual, origem));
       },
     })
     .transform(marcada);
