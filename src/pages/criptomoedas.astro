@@ -1,14 +1,14 @@
 ---
 import PaginaSecao from "../components/PaginaSecao.astro";
 import { cotacoes, indicadores } from "../data/portal.ts";
-import { formatPercentual, formatPreco } from "../utils/format.ts";
+import { fonteParaLeitor, formatPercentual, formatPreco, horaPortal } from "../utils/format.ts";
 
 const moedas = cotacoes.itens.filter((item) => item.grupo === "cripto");
 ---
 
 <PaginaSecao
   titulo="Criptomoedas"
-  descricao="Preços de BTC, ETH e SOL e as reportagens da redação. O índice de medo e ganância traz a fonte ao lado do número."
+  descricao="Bitcoin, Ethereum, Solana e o índice de medo e ganância."
   path="/criptomoedas"
 >
   <div class="grid gap-3 sm:grid-cols-3">
@@ -17,7 +17,7 @@ const moedas = cotacoes.itens.filter((item) => item.grupo === "cripto");
         <h2 class="text-[12px] font-bold uppercase">{item.nome}</h2>
         <p class="mt-1 text-2xl font-bold tabular-nums">{item.preco === null ? "indisponível" : formatPreco(item.preco, item.decimais)}</p>
         <p class="text-[13px] tabular-nums">{item.variacaoPercentual === null ? "" : formatPercentual(item.variacaoPercentual)}</p>
-        <p class="mt-1 text-[11px] text-muted">{item.fonte} · {item.status}</p>
+        <p class="mt-1 text-[11px] text-muted">Fonte: {fonteParaLeitor(item.fonte)}, {horaPortal(item.horaDaFonte ?? item.horaDaColeta)}</p>
       </article>
     ))}
   </div>
@@ -29,6 +29,6 @@ const moedas = cotacoes.itens.filter((item) => item.grupo === "cripto");
       <p class="mt-2 text-3xl font-bold tabular-nums">{indicadores.medoGanancia.valor}</p>
     )}
     <p class="mt-1 text-[14px]">{indicadores.medoGanancia.classificacao}</p>
-    <p class="mt-2 text-[12px] text-muted">Fonte: alternative.me, ao lado do índice. {indicadores.medoGanancia.aviso}</p>
+    <p class="mt-2 text-[12px] text-muted">Fonte: mercado{indicadores.medoGanancia.data ? `, ${indicadores.medoGanancia.data}` : ""}.</p>
   </article>
 </PaginaSecao>

@@ -64,8 +64,8 @@ const jsonLd = {
       <p class="lc-by" style="margin-top:14px">
         <img src={autor.fotoAssinatura} alt={autor.alt} width="28" height="28" />
         <a href={`/autor/${autor.slug}`}>{autor.nomeExibido}</a>
-        · {materia.data.pubDate.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}
-        · atualizado {materia.data.updatedDate.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}
+        , {materia.data.pubDate.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}
+        . Atualizado em {materia.data.updatedDate.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}
       </p>
     )}
     <img src={materia.data.image} alt={materia.data.imageAlt} width="1200" height="675" style="width:100%;margin-top:18px" />
@@ -74,7 +74,7 @@ const jsonLd = {
       <Content />
     </div>
     <div style="margin:22px 0"><BannerRotator espaco="meio" altura="120px" /></div>
-    <p style="margin-top:28px"><a href="/politica-editorial">Política editorial</a> · <a href="/correcoes">Correções</a></p>
+    <p style="margin-top:28px"><a href="/politica-editorial">Política editorial</a> e <a href="/correcoes">correções</a>.</p>
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </Base>

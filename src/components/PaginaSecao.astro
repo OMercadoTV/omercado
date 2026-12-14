@@ -36,7 +36,7 @@ const proprias = (await materiasPublicadas()).filter(
                   <img src={materia.data.image} alt="" width="120" height="68" class="h-[68px] w-[120px] object-cover" />
                   <span>
                     <strong class="block text-[15px] leading-snug">{materia.data.title}</strong>
-                    <span class="mt-1 block text-[12px] text-muted">{autor?.nomeExibido ?? "Redação"} · {materia.data.pubDate.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" })}</span>
+                    <span class="mt-1 block text-[12px] text-muted">{autor?.nomeExibido ?? "Redação"}, {materia.data.pubDate.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" })}</span>
                   </span>
                 </a>
               </li>

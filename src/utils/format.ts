@@ -27,6 +27,30 @@ export function horaDeIso(iso: string | null): string {
   return match?.[1] ?? "";
 }
 
+export function horaPortal(iso: string | null): string {
+  const hora = horaDeIso(iso);
+  const match = hora.match(/^(\d{2}):(\d{2})$/);
+  if (!match) return hora;
+  return `${match[1]}h${match[2]}`;
+}
+
+export function fonteParaLeitor(fonte: string): string {
+  const texto = fonte.toLowerCase();
+  if (
+    texto.includes("banco central") ||
+    texto.includes("ptax") ||
+    texto.includes("sgs") ||
+    texto.includes("olinda") ||
+    texto.includes("bcb")
+  ) {
+    return "Banco Central";
+  }
+  if (texto.includes("ibge")) return "IBGE";
+  if (texto.includes("federal reserve")) return "Federal Reserve";
+  if (texto.includes("tradingview")) return "TradingView";
+  return "Mercado";
+}
+
 export function dataHoraDeIso(iso: string | null): string {
   if (!iso) return "";
   const match = iso.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/);

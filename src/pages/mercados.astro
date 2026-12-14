@@ -3,12 +3,15 @@ import TabelaCotacoes from "../components/TabelaCotacoes.astro";
 import TradingView from "../components/TradingView.astro";
 import { cotacoes, indicadores } from "../data/portal.ts";
 import Base from "../layouts/Base.astro";
-import { formatPercentual, formatPreco, horaDeIso } from "../utils/format.ts";
+import {
+  fonteParaLeitor,
+  formatPercentual,
+  formatPreco,
+  horaPortal,
+} from "../utils/format.ts";
 
 const moedas = cotacoes.itens.filter((item) => item.grupo === "cambio");
 const cripto = cotacoes.itens.filter((item) => item.grupo === "cripto");
-const horaColeta = horaDeIso(cotacoes.geradoEm);
-
 const destaques = [
   {
     id: "ibov",
@@ -16,7 +19,7 @@ const destaques = [
     symbol: "BMFBOVESPA:IBOV",
     quoteId: "",
     selic: false,
-    nota: "Preço e gráfico no widget. Sem número próprio.",
+    nota: "",
   },
   {
     id: "usd",
@@ -40,7 +43,7 @@ const destaques = [
     symbol: "",
     quoteId: "",
     selic: true,
-    nota: "Selic meta. O DI futuro não tem símbolo gratuito confirmado e não entra.",
+    nota: "",
   },
   {
     id: "btc",
@@ -48,7 +51,7 @@ const destaques = [
     symbol: "BINANCE:BTCUSDT",
     quoteId: "btc",
     selic: false,
-    nota: "O número é CoinGecko. O traço é o widget da TradingView.",
+    nota: "",
   },
   {
     id: "petroleo",
@@ -56,7 +59,7 @@ const destaques = [
     symbol: "TVC:UKOIL",
     quoteId: "",
     selic: false,
-    nota: "Brent no widget. Sem preço próprio.",
+    nota: "",
   },
 ];
 
@@ -107,7 +110,7 @@ const panorama = {
 
 <Base
   title="Mercados"
-  description="Dólar, euro e cripto da coleta do portal. Ibovespa, DI e petróleo no widget gratuito da TradingView, sem preço inventado."
+  description="Dólar, juros, bolsa, petróleo e criptomoedas."
   path="/mercados"
   crumbs={[{ nome: "Início", href: "/" }, { nome: "Mercados", href: "/mercados" }]}
 >
@@ -118,7 +121,7 @@ const panorama = {
     </nav>
     <header class="mk-head">
       <h1>Mercados</h1>
-      <p>O que é: o painel de preços do dia. Por que importa: câmbio, juros e inflação mudam o custo do dinheiro no Brasil, e os índices mostram o humor das bolsas. Coleta própria às {horaColeta}, horário de Brasília. Índice, commodity e as ações da B3 ficam em widgets gratuitos da TradingView, sem chave e sem preço inventado.</p>
+      <p>Atualizado às {horaPortal(cotacoes.geradoEm)}.</p>
     </header>
 
     <div class="mk-destaques">
@@ -138,21 +141,20 @@ const panorama = {
               {quote && (
                 <p class:list={["mk-var", sinal(quote.variacaoPercentual)]}>
                   {quote.variacaoPercentual === null ? "—" : formatPercentual(quote.variacaoPercentual)}
-                  <small>{quote.fonte} · {horaDeIso(quote.horaDaFonte ?? quote.horaDaColeta)}{quote.status === "fechamento" ? " · fechamento" : ""}</small>
+                  <small>Fonte: {fonteParaLeitor(quote.fonte)}, {horaPortal(quote.horaDaFonte ?? quote.horaDaColeta)}{quote.status === "fechamento" ? ", fechamento" : ""}</small>
                 </p>
               )}
-              {selic && <p class="mk-var mk-flat"><small>{selic.fonte} · {selic.data}</small></p>}
+              {selic && <p class="mk-var mk-flat"><small>Fonte: Banco Central, {selic.data}</small></p>}
             </header>
             {card.symbol && (
               <TradingView
                 script="embed-widget-symbol-overview.js"
                 altura={quote ? "86px" : "150px"}
                 tema="light"
-                rotulo={card.nota}
+                rotulo="Fonte: TradingView"
                 config={grafico(card.symbol, Boolean(quote))}
               />
             )}
-            {!card.symbol && card.nota && <p class="lc-by">{card.nota}</p>}
           </article>
         );
       })}
@@ -162,7 +164,7 @@ const panorama = {
       script="embed-widget-ticker-tape.js"
       altura="52px"
       tema="light"
-      rotulo="Faixa de índices e commodities · TradingView · não é a coleta do portal"
+      rotulo="Fonte: TradingView"
       config={{
         symbols: [
           { proName: "BMFBOVESPA:IBOV", title: "Ibovespa" },
@@ -205,12 +207,12 @@ const panorama = {
 
     <section class="mk-painel" id="indices">
       <h2>Índices</h2>
-      <p class="lc-by">O que é: cestas de ações que resumem uma bolsa. Por que importa: o Ibovespa é o termômetro da B3, e S&P 500, Nasdaq e Dow mostram o mercado americano. O número é do widget, não de uma base nossa.</p>
+      <p class="lc-by">Ibovespa, S&P 500, Nasdaq e Dow Jones.</p>
       <TradingView
         script="embed-widget-market-overview.js"
         altura="320px"
         tema="light"
-        rotulo="Ibovespa, S&P 500, Nasdaq e Dow Jones · TradingView"
+        rotulo="Fonte: TradingView"
         config={{
           ...panorama,
           tabs: [{
@@ -228,18 +230,18 @@ const panorama = {
 
     <section class="mk-painel" id="moedas">
       <h2>Moedas</h2>
-      <p class="lc-by">O que é: quantos reais compra um dólar, um euro ou uma libra. Por que importa: o câmbio mexe em inflação, dívida em moeda estrangeira e o lucro das exportadoras. A PTAX é o fechamento oficial do Banco Central, não o preço de balcão.</p>
-      <TabelaCotacoes titulo="Câmbio coletado pelo portal. PTAX é fechamento, não é o dólar de balcão." itens={moedas} />
+      <p class="lc-by">Dólar, euro e libra em reais.</p>
+      <TabelaCotacoes titulo="Fonte: Banco Central" itens={moedas} />
     </section>
 
     <section class="mk-painel" id="commodities">
       <h2>Commodities</h2>
-      <p class="lc-by">O que é: petróleo e ouro negociados no mercado internacional. Por que importa: o Brent entra na conta da gasolina e da Petrobras, e o ouro costuma reagir a juros e a risco. Sem série própria, o preço fica no widget.</p>
+      <p class="lc-by">Petróleo e ouro.</p>
       <TradingView
         script="embed-widget-market-overview.js"
         altura="280px"
         tema="light"
-        rotulo="Brent, WTI e ouro · TradingView"
+        rotulo="Fonte: TradingView"
         config={{
           ...panorama,
           height: 280,
@@ -257,15 +259,15 @@ const panorama = {
 
     <section class="mk-painel" id="cripto">
       <h2>Cripto</h2>
-      <p class="lc-by">O que é: o preço em dólar de Bitcoin, Ethereum e Solana. Por que importa: são os ativos digitais de maior volume e entram na conversa de risco do dia. A fonte preferida é a CoinGecko; se ela falhar, vale a Binance.</p>
-      <TabelaCotacoes titulo="Pares em USDT na Binance, dados públicos de mercado." itens={cripto} />
+      <p class="lc-by">Bitcoin, Ethereum e Solana em dólar.</p>
+      <TabelaCotacoes titulo="Fonte: mercado" itens={cripto} />
     </section>
 
     <section class="mk-painel" id="juros">
       <h2>Juros e inflação</h2>
-      <p class="lc-by">O que é: o preço do dinheiro e a alta dos preços. Por que importa: a Selic é a meta do Copom, o CDI corrige boa parte dos investimentos de renda fixa, o IPCA é a inflação oficial e o Focus é a mediana do que o mercado espera para o IPCA do ano. O DI futuro não entrou: o símbolo gratuito testado voltou inválido.</p>
+      <p class="lc-by">Selic, CDI, inflação e a projeção do mercado.</p>
       <table class="mk-tabela">
-        <caption>Séries públicas do Banco Central. Variação em branco quando a série não traz o dado anterior nesta coleta.</caption>
+        <caption>Fonte: Banco Central</caption>
         <thead>
           <tr>
             <th>Indicador</th>
@@ -279,14 +281,13 @@ const panorama = {
             <tr>
               <th scope="row">
                 {item.nome}
-                <small>{item.aviso}</small>
               </th>
               <td class="mk-num">
                 {item.valor === null ? "—" : formatPreco(item.valor, item.nome === "CDI diário" ? 4 : 2)}
                 <small>{item.unidade}</small>
               </td>
               <td>{item.data ?? "—"}</td>
-              <td>{item.fonte}</td>
+              <td>{fonteParaLeitor(item.fonte)}</td>
             </tr>
           ))}
         </tbody>
@@ -295,12 +296,12 @@ const panorama = {
 
     <section class="mk-painel" id="acoes">
       <h2>Ações da B3</h2>
-      <p class="lc-by">O que é: um mapa e um ranking das ações do Ibovespa. Por que importa: mostra onde o dinheiro entrou e saiu no pregão, além do índice. Os números são do widget gratuito, não de uma planilha nossa.</p>
+      <p class="lc-by">Variação das ações do Ibovespa.</p>
       <TradingView
         script="embed-widget-stock-heatmap.js"
         altura="460px"
         tema="light"
-        rotulo="Mapa de calor do Ibovespa · TradingView"
+        rotulo="Fonte: TradingView"
         config={{
           dataSource: "IBOV",
           blockSize: "market_cap_basic",
@@ -320,7 +321,7 @@ const panorama = {
         script="embed-widget-hotlists.js"
         altura="420px"
         tema="light"
-        rotulo="Maiores altas e baixas na B3 · TradingView"
+        rotulo="Fonte: TradingView"
         config={{
           exchange: "BMFBOVESPA",
           dateRange: "1D",
@@ -336,7 +337,7 @@ const panorama = {
         script="embed-widget-screener.js"
         altura="490px"
         tema="light"
-        rotulo="Filtro de ações do Brasil · TradingView"
+        rotulo="Fonte: TradingView"
         config={{
           width: "100%",
           height: 490,
@@ -352,12 +353,12 @@ const panorama = {
 
     <section class="mk-grafico" id="grafico">
       <h2>Gráfico</h2>
-      <p class="lc-by">O que é: o gráfico interativo do Ibovespa. Por que importa: permite ver o pregão e trocar o ativo sem sair da página. É o widget gratuito da TradingView.</p>
+      <p class="lc-by">Gráfico do Ibovespa.</p>
       <TradingView
         script="embed-widget-advanced-chart.js"
         altura="420px"
         tema="light"
-        rotulo="Ibovespa · TradingView · o atraso é o do próprio widget"
+        rotulo="Fonte: TradingView"
         config={{
           symbol: "BMFBOVESPA:IBOV",
           interval: "D",
@@ -373,6 +374,5 @@ const panorama = {
       />
     </section>
 
-    <p class="lc-by mk-aviso">{cotacoes.aviso}</p>
   </div>
 </Base>
