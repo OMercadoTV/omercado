@@ -1,0 +1,6 @@
+---
+import PaginaSecao from "../components/PaginaSecao.astro";
+import { porCategoria } from "../data/portal.ts";
+---
+
+<PaginaSecao titulo="Internacional" descricao="Manchetes de veículos internacionais e de temas fora do Brasil. Paywall fica no site de origem." path="/internacional" itens={porCategoria("internacional", 40)} slot="internacional" />

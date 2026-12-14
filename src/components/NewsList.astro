@@ -1,0 +1,32 @@
+---
+import { rotuloCategoria } from "../data/portal.ts";
+import type { NewsItem } from "../types/index.ts";
+import { dataHoraDeIso } from "../utils/format.ts";
+
+interface Props {
+  itens: NewsItem[];
+  slot?: string;
+  denso?: boolean;
+  limite?: number;
+}
+
+const { itens, slot = "lista", denso = false, limite } = Astro.props;
+---
+
+<div data-news-slot={slot} data-news-limit={limite ?? itens.length} class:list={[denso ? "grid gap-3 md:grid-cols-2" : "divide-y divide-line"]}>
+  {itens.length === 0 && <p class="py-4 text-[13px] text-muted">Nenhuma manchete nesta editoria na última coleta.</p>}
+  {itens.map((item) => (
+    <article class:list={[denso ? "border border-line p-3" : "py-2.5"]}>
+      <p class="flex flex-wrap items-center gap-x-2 text-[11px] uppercase tracking-wide text-muted">
+        <time datetime={item.publicadoEm}>{dataHoraDeIso(item.publicadoEm)}</time>
+        <span>{rotuloCategoria[item.categoria]}</span>
+        {item.urgente && <span class="bg-live px-1 py-px text-[10px] font-bold text-white">Urgente</span>}
+      </p>
+      <h3 class="mt-1 text-[15px] font-semibold leading-snug">
+        <a href={item.url} target="_blank" rel="noopener noreferrer" title="Abre a matéria original em outra aba">{item.titulo}</a>
+      </h3>
+      {item.resumo && <p class="mt-1 text-[13px] leading-snug text-muted">{item.resumo}</p>}
+      <p class="mt-1 text-[11px] text-muted">{item.fonte}</p>
+    </article>
+  ))}
+</div>

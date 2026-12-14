@@ -1,0 +1,30 @@
+{
+  "coletadoEm": "2026-12-14",
+  "fomc": {
+    "fonte": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "nota": "Copiado da página do Federal Reserve em 14/12/2026. O comunicado sai no segundo dia. Projeções marca a reunião com Summary of Economic Projections.",
+    "reunioes": [
+      { "inicio": "2026-01-27", "fim": "2026-01-28", "projecoes": false },
+      { "inicio": "2026-03-17", "fim": "2026-03-18", "projecoes": true },
+      { "inicio": "2026-04-28", "fim": "2026-04-29", "projecoes": false },
+      { "inicio": "2026-06-16", "fim": "2026-06-17", "projecoes": true },
+      { "inicio": "2026-07-28", "fim": "2026-07-29", "projecoes": false },
+      { "inicio": "2026-09-15", "fim": "2026-09-16", "projecoes": true },
+      { "inicio": "2026-10-27", "fim": "2026-10-28", "projecoes": false },
+      { "inicio": "2026-12-08", "fim": "2026-12-09", "projecoes": true },
+      { "inicio": "2027-01-26", "fim": "2027-01-27", "projecoes": false },
+      { "inicio": "2027-03-16", "fim": "2027-03-17", "projecoes": true },
+      { "inicio": "2027-04-27", "fim": "2027-04-28", "projecoes": false },
+      { "inicio": "2027-06-08", "fim": "2027-06-09", "projecoes": true },
+      { "inicio": "2027-07-27", "fim": "2027-07-28", "projecoes": false },
+      { "inicio": "2027-09-14", "fim": "2027-09-15", "projecoes": true },
+      { "inicio": "2027-10-26", "fim": "2027-10-27", "projecoes": false },
+      { "inicio": "2027-11-16", "fim": "2027-11-17", "projecoes": true }
+    ]
+  },
+  "copom": {
+    "fonte": "https://www.bcb.gov.br/controleinflacao/calendarioreunioescopom",
+    "nota": "A página oficial do Copom carrega as datas por JavaScript. Esta versão não inventa o calendário.",
+    "reunioes": []
+  }
+}

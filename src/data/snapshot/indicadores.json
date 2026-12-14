@@ -1,0 +1,28 @@
+{
+  "geradoEm": "2026-12-14T16:48:53-03:00",
+  "fuso": "America/Sao_Paulo",
+  "selic": {
+    "nome": "Selic meta",
+    "valor": 13.75,
+    "unidade": "% a.a.",
+    "data": "14/12/2026",
+    "fonte": "Banco Central do Brasil, SGS série 432",
+    "serie": "432",
+    "status": "ok",
+    "aviso": "Meta da Selic. Não é taxa intradiária.",
+    "classificacao": null,
+    "classificacaoOriginal": null
+  },
+  "medoGanancia": {
+    "nome": "Medo e ganância",
+    "valor": 6,
+    "unidade": "0–100",
+    "data": "13/12/2026",
+    "fonte": "alternative.me",
+    "serie": null,
+    "status": "ok",
+    "aviso": "Fonte: alternative.me, ao lado do índice. Atualização diária.",
+    "classificacao": "Medo extremo",
+    "classificacaoOriginal": "Extreme Fear"
+  }
+}

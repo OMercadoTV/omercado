@@ -1,0 +1,2235 @@
+{
+  "geradoEm": "2026-12-14T16:48:53-03:00",
+  "cotacoes": {
+    "geradoEm": "2026-12-14T16:48:53-03:00",
+    "fuso": "America/Sao_Paulo",
+    "aviso": "Cripto: Binance (dados públicos de mercado). Câmbio: AwesomeAPI; se falhar, PTAX de fechamento do Banco Central, com atraso e sem ser o câmbio de balcão. Índices e commodities não entram aqui: ficam no widget da TradingView.",
+    "itens": [
+      {
+        "id": "btc",
+        "nome": "Bitcoin",
+        "simbolo": "BTC",
+        "grupo": "cripto",
+        "preco": 46724.67,
+        "variacaoPercentual": -2.519,
+        "moeda": "USD",
+        "decimais": 2,
+        "fonte": "Binance",
+        "horaDaFonte": "2026-12-14T16:48:54-03:00",
+        "horaDaColeta": "2026-12-14T16:48:53-03:00",
+        "status": "ok",
+        "aviso": null
+      },
+      {
+        "id": "eth",
+        "nome": "Ethereum",
+        "simbolo": "ETH",
+        "grupo": "cripto",
+        "preco": 1445.36,
+        "variacaoPercentual": -2.162,
+        "moeda": "USD",
+        "decimais": 2,
+        "fonte": "Binance",
+        "horaDaFonte": "2026-12-14T16:48:54-03:00",
+        "horaDaColeta": "2026-12-14T16:48:53-03:00",
+        "status": "ok",
+        "aviso": null
+      },
+      {
+        "id": "sol",
+        "nome": "Solana",
+        "simbolo": "SOL",
+        "grupo": "cripto",
+        "preco": 56.93,
+        "variacaoPercentual": -1.573,
+        "moeda": "USD",
+        "decimais": 2,
+        "fonte": "Binance",
+        "horaDaFonte": "2026-12-14T16:48:53-03:00",
+        "horaDaColeta": "2026-12-14T16:48:53-03:00",
+        "status": "ok",
+        "aviso": null
+      },
+      {
+        "id": "usd",
+        "nome": "Dólar",
+        "simbolo": "USD/BRL",
+        "grupo": "cambio",
+        "preco": 5.7686,
+        "variacaoPercentual": 0.48600344905673193,
+        "moeda": "BRL",
+        "decimais": 4,
+        "fonte": "BCB PTAX",
+        "horaDaFonte": "2026-12-14T13:02:24-03:00",
+        "horaDaColeta": "2026-12-14T16:48:53-03:00",
+        "status": "fechamento",
+        "aviso": "PTAX de fechamento do Banco Central (venda). AwesomeAPI indisponível (HTTP 429)."
+      },
+      {
+        "id": "eur",
+        "nome": "Euro",
+        "simbolo": "EUR/BRL",
+        "grupo": "cambio",
+        "preco": 6.1961,
+        "variacaoPercentual": 0.06783055281900517,
+        "moeda": "BRL",
+        "decimais": 4,
+        "fonte": "BCB PTAX",
+        "horaDaFonte": "2026-12-14T13:02:24-03:00",
+        "horaDaColeta": "2026-12-14T16:48:53-03:00",
+        "status": "fechamento",
+        "aviso": "PTAX de fechamento do Banco Central (venda). AwesomeAPI indisponível (HTTP 429)."
+      }
+    ]
+  },
+  "noticias": {
+    "geradoEm": "2026-12-14T16:48:53-03:00",
+    "fuso": "America/Sao_Paulo",
+    "aviso": "Manchetes de terceiros: só título, fonte e link. O texto integral fica no veículo original. Um feed que falha mantém a última coleta válida.",
+    "itens": [
+      {
+        "id": "72ccef6ce99ffd61",
+        "titulo": "Alta Energia prevê investimentos de R$ 800 milhões no Brasil",
+        "resumo": null,
+        "fonte": "InfoMoney",
+        "fonteId": "infomoney",
+        "url": "https://www.infomoney.com.br/business/alta-energia-preve-investimentos-de-r-800-milhoes-no-brasil/",
+        "publicadoEm": "2026-12-14T16:47:11-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Business",
+          "Energia",
+          "Infraestrutura",
+          "Investimentos"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "6de4b230f172b085",
+        "titulo": "OpenAI rolls out AI that lets users control a computer by talking to it",
+        "resumo": null,
+        "fonte": "CNBC",
+        "fonteId": "cnbc-100003114",
+        "url": "https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html",
+        "publicadoEm": "2026-12-14T16:46:20-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "881ed02b9f6f2939",
+        "titulo": "Principal Financial says customers can log in and view their accounts after outage",
+        "resumo": null,
+        "fonte": "CNBC",
+        "fonteId": "cnbc-100003114",
+        "url": "https://www.cnbc.com/2026/12/14/principal-financial-401k-outage.html",
+        "publicadoEm": "2026-12-14T16:43:40-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "46f3f06781353626",
+        "titulo": "Google overhauls its Gemini AI agent to better compete with Muse and Dots",
+        "resumo": null,
+        "fonte": "CNBC",
+        "fonteId": "cnbc-100003114",
+        "url": "https://www.cnbc.com/2026/12/14/google-gemini-ai-agent-redesign.html",
+        "publicadoEm": "2026-12-14T16:41:38-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "2147015533d5f2ab",
+        "titulo": "Google lança assistente de IA Gemini para lidar com e-mails e tarefas",
+        "resumo": null,
+        "fonte": "Valor",
+        "fonteId": "valor",
+        "url": "https://valor.globo.com/inovacao/noticia/2026/12/14/google-lanca-assistente-de-ia-gemini-para-lidar-com-e-mails-e-tarefas.ghtml",
+        "publicadoEm": "2026-12-14T16:40:18-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "valor"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "ca7e76960d7a7567",
+        "titulo": "Entidades pedem 15 dias entre divulgação e votação de relatório sobre regulação da IA",
+        "resumo": null,
+        "fonte": "InfoMoney",
+        "fonteId": "infomoney",
+        "url": "https://www.infomoney.com.br/politica/entidades-pedem-15-dias-entre-divulgacao-e-votacao-de-relatorio-sobre-regulacao-da-ia/",
+        "publicadoEm": "2026-12-14T16:38:49-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Política",
+          "Congresso Nacional",
+          "IA",
+          "Inteligência artificial"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "7f12bfc7891259db",
+        "titulo": "Senators push for an immediate halt of Nvidia AI chip sales to China and Southeast Asia",
+        "resumo": null,
+        "fonte": "MarketWatch",
+        "fonteId": "marketwatch",
+        "url": "https://www.marketwatch.com/story/senators-push-for-an-immediate-halt-of-nvidia-ai-chip-sales-to-china-and-southeast-asia-66c2ec36?mod=mw_rss_topstories",
+        "publicadoEm": "2026-12-14T16:37:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "6eb40141282f0b7f",
+        "titulo": "Bitmine Is One Weekly Buy Away From Ending Its Ethereum Streak",
+        "resumo": null,
+        "fonte": "Decrypt",
+        "fonteId": "decrypt",
+        "url": "https://decrypt.co/385093/bitmine-one-weekly-buy-away-from-ending-steak",
+        "publicadoEm": "2026-12-14T16:36:04-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Business"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "59a4738c32bf85de",
+        "titulo": "Fundador da Reag diz que Augusto Lima pediu ingressos para show de Taylor Swift para 'agradar' ACM Neto e Jaques Wagner",
+        "resumo": null,
+        "fonte": "Valor",
+        "fonteId": "valor",
+        "url": "https://valor.globo.com/politica/noticia/2026/12/14/fundador-da-reag-diz-que-augusto-lima-pediu-ingressos-para-show-de-taylor-swift-para-agradar-acm-e-wagner.ghtml",
+        "publicadoEm": "2026-12-14T16:35:37-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "valor"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "2c2f61d3612945bb",
+        "titulo": "Options traders see big moves for Oracle's earnings. Here are the trades",
+        "resumo": null,
+        "fonte": "CNBC",
+        "fonteId": "cnbc-100003114",
+        "url": "https://www.cnbc.com/2026/12/14/options-traders-see-big-moves-for-oracles-earnings-here-are-the-trades.html",
+        "publicadoEm": "2026-12-14T16:34:37-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "64e84cb75d6c890d",
+        "titulo": "Acionistas da Trump Media aprovam fusão com empresa de energia, dizem fontes",
+        "resumo": null,
+        "fonte": "Valor",
+        "fonteId": "valor",
+        "url": "https://valor.globo.com/empresas/noticia/2026/12/14/acionistas-da-trump-media-aprovam-fusao-com-empresa-de-energia-dizem-fontes.ghtml",
+        "publicadoEm": "2026-12-14T16:33:47-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "negocios",
+        "tags": [
+          "valor"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "dbfa42e5669fba5d",
+        "titulo": "Agios na conferência ASH: dados do mitapivat ampliam perspectivas de crescimento",
+        "resumo": null,
+        "fonte": "Investing.com",
+        "fonteId": "investing-br",
+        "url": "https://br.investing.com/news/transcripts/agios-na-conferencia-ash-dados-do-mitapivat-ampliam-perspectivas-de-crescimento-93CH-2153525",
+        "publicadoEm": "2026-12-14T16:31:33-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "politica",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "c3cedbe84168b47f",
+        "titulo": "Com novas categorias, prêmio BTG Pactual da Música Brasileira anuncia datas e novidades para 2027",
+        "resumo": null,
+        "fonte": "Seu Dinheiro",
+        "fonteId": "seu-dinheiro",
+        "url": "https://www.seudinheiro.com/2026/lifestyle/com-novas-categorias-premio-btg-pactual-da-musica-brasileira-anuncia-datas-e-novidades-para-2027-sama/",
+        "publicadoEm": "2026-12-14T16:30:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "investimentos",
+        "tags": [
+          "Lifestyle",
+          "Brasil",
+          "BTG Pactual",
+          "Canal WhatsApp"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "1eba0e866ff3de13",
+        "titulo": "Apple adia por tempo indeterminado recursos de escuta com IA do Apple Watch",
+        "resumo": null,
+        "fonte": "Valor",
+        "fonteId": "valor",
+        "url": "https://valor.globo.com/inovacao/noticia/2026/12/14/apple-adia-por-tempo-indeterminado-recursos-de-escuta-com-ia-do-apple-watch.ghtml",
+        "publicadoEm": "2026-12-14T16:29:06-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "valor"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "1c4423f1d8cda22c",
+        "titulo": "As melhores ações de semicondutores do Citi para 2027",
+        "resumo": null,
+        "fonte": "Investing.com",
+        "fonteId": "investing-br",
+        "url": "https://br.investing.com/news/stock-market-news/as-melhores-acoes-de-semicondutores-do-citi-para-2027-2153522",
+        "publicadoEm": "2026-12-14T16:28:38-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "718d7441f99f576b",
+        "titulo": "'Eu perco um amigo': Macron lamenta morte do cacique Raoni",
+        "resumo": null,
+        "fonte": "Exame",
+        "fonteId": "exame",
+        "url": "https://exame.com/mundo/eu-perco-um-amigo-macron-lamenta-morte-do-cacique-raoni/",
+        "publicadoEm": "2026-12-14T16:28:37-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "negocios",
+        "tags": [
+          "Mundo"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "dbb9948eeeef597c",
+        "titulo": "Gestora Geribá entra na disputa pelas ações da Raízen com operação de R$ 500 milhões",
+        "resumo": null,
+        "fonte": "InvestNews",
+        "fonteId": "investnews",
+        "url": "https://investnews.com.br/negocios/geriba-acoes-raizen-disputa/",
+        "publicadoEm": "2026-12-14T16:28:06-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Negócios",
+          "Raízen"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "a88694658c3b2bcb",
+        "titulo": "Quase 40% dos pós-graduandos no Brasil pensam em desistir da carreira",
+        "resumo": null,
+        "fonte": "CNN Brasil",
+        "fonteId": "cnn-brasil",
+        "url": "https://www.cnnbrasil.com.br/educacao/quase-40-dos-pos-graduandos-no-brasil-pensam-em-desistir-da-carreira/",
+        "publicadoEm": "2026-12-14T16:28:03-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Educação",
+          "-agencia-cnn-brasil-",
+          "Censo",
+          "Estudo"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "d8e8c8551aa7cfad",
+        "titulo": "Boeing to cut more than 800 workers in Washington state",
+        "resumo": null,
+        "fonte": "CNBC",
+        "fonteId": "cnbc-10001147",
+        "url": "https://www.cnbc.com/2026/12/14/boeing-to-cut-more-than-800-workers-in-washington-state.html",
+        "publicadoEm": "2026-12-14T16:25:52-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "f75e360778910585",
+        "titulo": "Os Futuros do Petróleo subiram durante a sessão dos Estados Unidos",
+        "resumo": null,
+        "fonte": "Investing.com",
+        "fonteId": "investing-br",
+        "url": "https://br.investing.com/news/commodities-news/os-futuros-do-petroleo-subiram-durante-a-sessao-dos-estados-unidos-2153521",
+        "publicadoEm": "2026-12-14T16:25:08-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "5545312539046300",
+        "titulo": "Rappi não está à venda, diz presidente",
+        "resumo": null,
+        "fonte": "Money Times",
+        "fonteId": "moneytimes",
+        "url": "https://www.moneytimes.com.br/rappi-nao-esta-a-venda-diz-presidente-pads/",
+        "publicadoEm": "2026-12-14T16:24:46-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "negocios",
+        "tags": [
+          "Empresas",
+          "América Latina",
+          "Brasil",
+          "Canal WhatsApp"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "756fdab5218bf0d6",
+        "titulo": "Ação da Magnolia Oil & Gas atinge mínima de 52 semanas",
+        "resumo": null,
+        "fonte": "Investing.com",
+        "fonteId": "investing-br",
+        "url": "https://br.investing.com/news/company-news/acao-da-magnolia-oil--gas-atinge-minima-de-52-semanas-93CH-2153520",
+        "publicadoEm": "2026-12-14T16:24:15-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "88098a08338aa922",
+        "titulo": "Ouro fecha em queda de 1,45% com dólar forte e perspectiva de alta dos juros nos EUA",
+        "resumo": null,
+        "fonte": "Money Times",
+        "fonteId": "moneytimes",
+        "url": "https://www.moneytimes.com.br/ouro-fecha-em-queda-de-145-com-dolar-forte-perspectiva-de-alta-dos-juros-nos-eua-davs/",
+        "publicadoEm": "2026-12-14T16:24:12-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Mercados",
+          "Canal WhatsApp",
+          "CME",
+          "Commodities"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "8f72aca4243c3e55",
+        "titulo": "OpenAI lança Skydive para Mac para controlar computadores com IA",
+        "resumo": null,
+        "fonte": "Investing.com",
+        "fonteId": "investing-br",
+        "url": "https://br.investing.com/news/stock-market-news/openai-lanca-skydive-para-mac-para-controlar-computadores-com-ia-93CH-2153519",
+        "publicadoEm": "2026-12-14T16:21:35-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "376a9045db30b0fc",
+        "titulo": "BNDES aprova R$746 mi para Stratos desenvolver produção de cloreto de potássio em Sergipe",
+        "resumo": null,
+        "fonte": "Investing.com",
+        "fonteId": "investing-br",
+        "url": "https://br.investing.com/news/commodities-news/bndes-aprova-r746-mi-para-stratos-desenvolver-producao-de-cloreto-de-potassio-em-sergipe-2153361",
+        "publicadoEm": "2026-12-14T16:21:21-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "df48d3aaff2541eb",
+        "titulo": "EnGold Mines lança esforços restritos de US$ 1 milhão sem intermediários",
+        "resumo": null,
+        "fonte": "Investing.com",
+        "fonteId": "investing-br",
+        "url": "https://br.investing.com/news/company-news/engold-mines-lanca-esforcos-restritos-de-us-1-milhao-sem-intermediarios-93CH-2153518",
+        "publicadoEm": "2026-12-14T16:21:18-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "c8c1572738f7cedc",
+        "titulo": "Justices Won't Hear 10 Commandments Case, G20 Focus on Trade, AI",
+        "resumo": null,
+        "fonte": "Bloomberg",
+        "fonteId": "bloomberg-business",
+        "url": "https://www.bloomberg.com/news/audio/2026-12-14/justices-won-t-hear-10-commandments-case-g20-focus-on-trade-ai",
+        "publicadoEm": "2026-12-14T16:19:10-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "ca1397dbe1ba8ef4",
+        "titulo": "Quanto o Palmeiras deixou de ganhar com a eliminação no Mundial?",
+        "resumo": null,
+        "fonte": "Exame",
+        "fonteId": "exame",
+        "url": "https://exame.com/esporte/quanto-o-palmeiras-deixou-de-ganhar-com-a-eliminacao-no-mundial/",
+        "publicadoEm": "2026-12-14T16:18:43-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Esporte"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "03278605c8508f46",
+        "titulo": "Trump, Xi at Odds Over Tariffs as G20 Begins",
+        "resumo": null,
+        "fonte": "Bloomberg",
+        "fonteId": "bloomberg-markets",
+        "url": "https://www.bloomberg.com/news/videos/2026-12-14/trump-xi-at-odds-over-tariffs-as-g20-begins",
+        "publicadoEm": "2026-12-14T16:17:19-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "64fdf9a8c5c77827",
+        "titulo": "Etherscan sofre ataque e faz recomendações de segurança aos seus usuários",
+        "resumo": null,
+        "fonte": "Livecoins",
+        "fonteId": "livecoins",
+        "url": "https://livecoins.com.br/etherscan-sofre-ataque-e-faz-recomendacoes-de-seguranca-aos-seus-usuarios/",
+        "publicadoEm": "2026-12-14T16:17:11-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Criptomoedas",
+          "Ethereum",
+          "Hacker",
+          "Notícias"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "f63d17cea36e9a89",
+        "titulo": "Petróleo tem leve alta em meio a perspectivas de excesso de oferta e riscos no Golfo Pérsico",
+        "resumo": null,
+        "fonte": "Valor",
+        "fonteId": "valor",
+        "url": "https://valor.globo.com/financas/noticia/2026/12/14/petroleo-tem-leve-alta-em-meio-a-perspectivas-de-excesso-de-oferta-e-riscos-no-golfo-persico.ghtml",
+        "publicadoEm": "2026-12-14T16:16:35-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "valor"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "7adf44ff125a459c",
+        "titulo": "Serviços de saúde elevam padrão para atrair turismo de saúde",
+        "resumo": null,
+        "fonte": "Valor",
+        "fonteId": "valor",
+        "url": "https://valor.globo.com/patrocinado/dino/noticia/2026/12/14/servicos-de-saude-elevam-padrao-para-atrair-turismo-de-saude-1.ghtml",
+        "publicadoEm": "2026-12-14T16:16:11-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "valor"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "d9bac1c0686535c7",
+        "titulo": "Rappi limita mandato de venda ao Brasil e tem três interessados em conversas",
+        "resumo": null,
+        "fonte": "Exame",
+        "fonteId": "exame",
+        "url": "https://exame.com/exame-in/rappi-limita-mandato-de-venda-ao-brasil-e-tem-tres-interessados-em-conversas/",
+        "publicadoEm": "2026-12-14T16:15:59-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "negocios",
+        "tags": [
+          "Exame IN"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "2db52c7c77220e90",
+        "titulo": "De ações globais a ouro: ETFs superam 1 milhão de investidores na B3",
+        "resumo": null,
+        "fonte": "InfoMoney",
+        "fonteId": "infomoney",
+        "url": "https://www.infomoney.com.br/onde-investir/etfs-1-milhao-investidores-b3/",
+        "publicadoEm": "2026-12-14T16:15:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Advisor",
+          "Onde Investir",
+          "B3",
+          "BOVA11"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "7d5a1bb0ddd565bb",
+        "titulo": "No G20, Xi Jinping diz que protecionismo não tornará economias mais competitivas",
+        "resumo": null,
+        "fonte": "InfoMoney",
+        "fonteId": "infomoney",
+        "url": "https://www.infomoney.com.br/mundo/no-g20-xi-jinping-diz-que-protecionismo-nao-tornara-economias-mais-competitivas/",
+        "publicadoEm": "2026-12-14T16:14:24-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [
+          "Mundo",
+          "China",
+          "G20",
+          "Xi Jinping"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "7055d73569f28824",
+        "titulo": "‘Chat, abre minha fatura’: Nubank e BTG anunciam integração com agentes de IA",
+        "resumo": null,
+        "fonte": "InvestNews",
+        "fonteId": "investnews",
+        "url": "https://investnews.com.br/tecnologia/chat-abre-minha-fatura-nubank-e-btg-anunciam-integracao-com-agentes-de-ia/",
+        "publicadoEm": "2026-12-14T16:14:24-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Tecnologia",
+          "Inteligência Artificial",
+          "inteligência artificial",
+          "Investimentos"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "ae44b698434179ac",
+        "titulo": "Raoni Metuktire, líder indígena mundialmente conhecido, morre aos 94 anos",
+        "resumo": null,
+        "fonte": "Investing.com",
+        "fonteId": "investing-br",
+        "url": "https://br.investing.com/news/world-news/morre-lider-indigena-raoni-metuktire-diz-ministro-2153510",
+        "publicadoEm": "2026-12-14T16:14:16-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "080b088d119aec38",
+        "titulo": "Empresa tem crédito da CBS ao comprar no varejo? Depende do CNPJ na nota",
+        "resumo": null,
+        "fonte": "InvestNews",
+        "fonteId": "investnews",
+        "url": "https://investnews.com.br/economia/empresa-credito-da-cbs-ao-compra-varejo/",
+        "publicadoEm": "2026-12-14T16:11:12-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "politica",
+        "tags": [
+          "Economia",
+          "Reforma Tributária"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "b693fba02e30f3f8",
+        "titulo": "Trump afirma que está trabalhando em acordo de petróleo com a China",
+        "resumo": null,
+        "fonte": "InfoMoney",
+        "fonteId": "infomoney",
+        "url": "https://www.infomoney.com.br/mundo/trump-afirma-que-esta-trabalhando-em-acordo-de-petroleo-com-a-china/",
+        "publicadoEm": "2026-12-14T16:10:12-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [
+          "Mundo",
+          "Donald Trump",
+          "Estreito de Ormuz",
+          "Petróleo"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "3d9374941807bc33",
+        "titulo": "Dario Amodei Consults His Horse on Big Decisions, and the Internet Is Having a Field Day",
+        "resumo": null,
+        "fonte": "Decrypt",
+        "fonteId": "decrypt",
+        "url": "https://decrypt.co/385085/dario-amodei-consults-horse-big-decisions-internet-having-field-day",
+        "publicadoEm": "2026-12-14T16:09:41-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Artificial Intelligence"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "257824a007d33b2b",
+        "titulo": "Ouro tem forte queda pressionado pelo avanço do dólar e BCs globais mais restritivos",
+        "resumo": null,
+        "fonte": "Valor",
+        "fonteId": "valor",
+        "url": "https://valor.globo.com/financas/noticia/2026/12/14/ouro-tem-forte-queda-pressionado-pelo-avanco-do-dolar-e-bcs-globais-mais-restritivos.ghtml",
+        "publicadoEm": "2026-12-14T16:09:21-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "valor"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "c4f1c0953155db79",
+        "titulo": "Conheça a trajetória do cacique Raoni em imagens",
+        "resumo": null,
+        "fonte": "Valor",
+        "fonteId": "valor",
+        "url": "https://valor.globo.com/brasil/noticia/2026/12/14/conheca-a-trajetoria-do-cacique-raoni-em-imagens.ghtml",
+        "publicadoEm": "2026-12-14T16:09:12-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "valor"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "dfa129caf0d07eb0",
+        "titulo": "Quem foi cacique Raoni, símbolo mundial da luta pelos direitos dos povos indígenas",
+        "resumo": null,
+        "fonte": "Exame",
+        "fonteId": "exame",
+        "url": "https://exame.com/esg/quem-foi-cacique-raoni-simbolo-mundial-da-luta-pelos-direitos-dos-povos-indigenas/",
+        "publicadoEm": "2026-12-14T16:08:05-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "negocios",
+        "tags": [
+          "ESG"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "41768ec7420bfe43",
+        "titulo": "Perfumes árabes são falsificados em SP; duas pessoas foram presas",
+        "resumo": null,
+        "fonte": "CNN Brasil",
+        "fonteId": "cnn-brasil",
+        "url": "https://www.cnnbrasil.com.br/nacional/sudeste/sp/perfumes-arabes-sao-falsificados-em-sp-duas-pessoas-foram-presas/",
+        "publicadoEm": "2026-12-14T16:07:23-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "São Paulo",
+          "-agencia-cnn-brasil-",
+          "Operação",
+          "Polícia Civil"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "54f18fbd0f252d35",
+        "titulo": "Dona de uma das maiores stablecoins do mundo, Circle pede licença ao BC e prepara escritório no Brasil",
+        "resumo": null,
+        "fonte": "G1 Economia",
+        "fonteId": "g1-economia",
+        "url": "https://g1.globo.com/economia/noticia/2026/12/14/dona-de-uma-das-maiores-stablecoins-do-mundo-circle-pede-licenca-ao-bc-e-prepara-escritorio-no-brasil.ghtml",
+        "publicadoEm": "2026-12-14T16:05:32-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "G1"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "cde9e9cbbb5264b5",
+        "titulo": "Eliminação do Palmeiras no Mundial registra maior audiência da Globo em SP desde 2025",
+        "resumo": null,
+        "fonte": "Exame",
+        "fonteId": "exame",
+        "url": "https://exame.com/esporte/eliminacao-do-palmeiras-no-mundial-registra-maior-audiencia-da-globo-em-sp-desde-2025/",
+        "publicadoEm": "2026-12-14T16:04:48-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Esporte"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "63665b3bb7280c34",
+        "titulo": "Goldman on how to play defense in this tough market — without paying up for it",
+        "resumo": null,
+        "fonte": "CNBC",
+        "fonteId": "cnbc-100003114",
+        "url": "https://www.cnbc.com/2026/12/14/goldman-on-playing-defense-in-a-tough-market-without-paying-up-for-it.html",
+        "publicadoEm": "2026-12-14T16:03:40-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "6018a99ef953510b",
+        "titulo": "Quanto ganha um engenheiro de IA no Brasil e o que é preciso para chegar a essa carreira",
+        "resumo": null,
+        "fonte": "Exame",
+        "fonteId": "exame",
+        "url": "https://exame.com/carreira/quanto-ganha-um-engenheiro-de-ia-no-brasil-e-o-que-e-preciso-para-chegar-a-essa-carreira/",
+        "publicadoEm": "2026-12-14T16:03:38-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "negocios",
+        "tags": [
+          "Carreira"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "edb6be5ecff43422",
+        "titulo": "Debêntures incentivadas escapam do imposto de renda: serão elas o novo destino do dinheiro isento em 2027?",
+        "resumo": null,
+        "fonte": "Seu Dinheiro",
+        "fonteId": "seu-dinheiro",
+        "url": "https://www.seudinheiro.com/2026/renda-fixa/debentures-incentivadas-escaparam-do-imposto-de-renda-serao-elas-o-novo-destino-do-dinheiro-isento-em-2027-mlim/",
+        "publicadoEm": "2026-12-14T16:02:56-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [
+          "Renda Fixa",
+          "Canal WhatsApp",
+          "Debêntures",
+          "Especiais SD"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "6236de2c004a516b",
+        "titulo": "Juros alto, escala 6x1 e chineses: 'É difícil fazer uma projeção no Brasil', diz CEO da Volkswagen",
+        "resumo": null,
+        "fonte": "Exame",
+        "fonteId": "exame",
+        "url": "https://exame.com/negocios/juros-alto-escala-6x1-e-chineses-e-dificil-fazer-uma-projecao-no-brasil-diz-ceo-da-volkswagen/",
+        "publicadoEm": "2026-12-14T16:02:39-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [
+          "Negócios"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "3387410567b80fb2",
+        "titulo": "Embraer (EMBJ3): Santander elege ação como favorita do setor de transporte",
+        "resumo": null,
+        "fonte": "InfoMoney",
+        "fonteId": "infomoney",
+        "url": "https://www.infomoney.com.br/mercados/embraer-embj3-santander-elege-acao-como-favorita-do-setor-de-transporte/",
+        "publicadoEm": "2026-12-14T16:01:49-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Mercados",
+          "Embraer",
+          "Indústria",
+          "Santander"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "8527df1ac62f6981",
+        "titulo": "Vale (VALE3) cai 4% e puxa Ibovespa para o negativo; o que está por trás da queda?",
+        "resumo": null,
+        "fonte": "Money Times",
+        "fonteId": "moneytimes",
+        "url": "https://www.moneytimes.com.br/vale-vale3-cai-4-e-puxa-ibovespa-para-o-negativo-o-que-esta-por-tras-da-queda-lils/",
+        "publicadoEm": "2026-12-14T16:00:20-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Mercados",
+          "Brasil",
+          "Canal WhatsApp",
+          "China"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "e30ce8cc4b379bac",
+        "titulo": "RBC Sees Below-Consensus 12% Advance in Canadian Stocks in 2027",
+        "resumo": null,
+        "fonte": "Bloomberg",
+        "fonteId": "bloomberg-markets",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-14/rbc-sees-below-consensus-12-advance-in-canadian-stocks-in-2027",
+        "publicadoEm": "2026-12-14T15:59:23-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "08cb0ea051015dad",
+        "titulo": "ChatGPT ganha comandos de voz para controlar o computador",
+        "resumo": null,
+        "fonte": "Exame",
+        "fonteId": "exame",
+        "url": "https://exame.com/inteligencia-artificial/chatgpt-skydive-controle-computador-voz/",
+        "publicadoEm": "2026-12-14T15:59:11-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "negocios",
+        "tags": [
+          "Inteligência Artificial"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "f04f051031dc447f",
+        "titulo": "Circle busca licença no Brasil e prepara escritório local para 2027",
+        "resumo": null,
+        "fonte": "Money Times",
+        "fonteId": "moneytimes",
+        "url": "https://www.moneytimes.com.br/circle-busca-licenca-no-brasil-e-prepara-escritorio-local-para-2027-mlem/",
+        "publicadoEm": "2026-12-14T15:55:45-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Economia",
+          "Banco Central",
+          "Blockchain",
+          "Brasil"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "e600a7d4d23d1d39",
+        "titulo": "Morre aos 94 anos o cacique Raoni, liderança kayapó reconhecida mundialmente",
+        "resumo": null,
+        "fonte": "InfoMoney",
+        "fonteId": "infomoney",
+        "url": "https://www.infomoney.com.br/brasil/morre-aos-94-anos-o-cacique-raoni-lideranca-kayapo-reconhecida-mundialmente/",
+        "publicadoEm": "2026-12-14T15:49:40-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Brasil",
+          "Cacique Raoni",
+          "Kayapó",
+          "Obituário"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "8235b40ef322d0a7",
+        "titulo": "Why value investor Bill Nygren says the S&P 500 should not be your only investment",
+        "resumo": null,
+        "fonte": "MarketWatch",
+        "fonteId": "marketwatch",
+        "url": "https://www.marketwatch.com/story/why-bill-nygren-says-the-s-p-500-should-not-be-your-only-stock-holding-5da57ab2?mod=mw_rss_topstories",
+        "publicadoEm": "2026-12-14T15:45:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "ebe8fc1064abdf56",
+        "titulo": "Ibovespa e dólar hoje: o impasse entre ajuste fiscal e os juros altos rumo a 2027",
+        "resumo": null,
+        "fonte": "Investing.com",
+        "fonteId": "investing-br-panorama",
+        "url": "https://br.investing.com/analysis/ibovespa-e-dolar-hoje-o-impasse-entre-ajuste-fiscal-e-os-juros-altos-rumo-a-2027-200481283",
+        "publicadoEm": "2026-12-14T15:43:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "c6ce83a7fe9b6c5a",
+        "titulo": "Lula no G20: \"Apostar na desregulamentação é receita para catástrofe\"",
+        "resumo": "O presidente Luiz Inácio Lula da Silva criticou a defesa da desregulamentação das grandes economias mundiais para acelerar o desenvolvimento global, defendida pelo atual presidente do G20, o presidente dos Estados Unidos…",
+        "fonte": "Agência Brasil",
+        "fonteId": "agencia-brasil-ultimas",
+        "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/lula-no-g20-apostar-na-desregulamentacao-e-receita-para-catastrofe",
+        "publicadoEm": "2026-12-14T15:34:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Internacional",
+          "G20",
+          "Lula",
+          "Discurso"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "ede3f665f5f29c98",
+        "titulo": "No G20, Lula afirma que impor tarifas equivale a usar comércio como arma",
+        "resumo": null,
+        "fonte": "Money Times",
+        "fonteId": "moneytimes",
+        "url": "https://www.moneytimes.com.br/lula-diz-no-g20-que-uso-de-tarifas-equivale-a-usar-comercio-como-arma-mazv/",
+        "publicadoEm": "2026-12-14T15:30:52-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "politica",
+        "tags": [
+          "Internacional",
+          "Brasil",
+          "Canal WhatsApp",
+          "Comércio"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "ffabeb93fcc96f86",
+        "titulo": "Wall Street banks bullish on Anthropic as quiet period ends",
+        "resumo": null,
+        "fonte": "Financial Times",
+        "fonteId": "ft-markets",
+        "url": "https://www.ft.com/content/4a3c8979-9f9e-4fe6-9953-5224e02bf491?syn-25a6b1a6=1",
+        "publicadoEm": "2026-12-14T15:30:36-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "46b38589e6a71fcc",
+        "titulo": "O agronegócio não pode ser o vilão da conta que o Brasil não consegue fechar",
+        "resumo": null,
+        "fonte": "Estadão",
+        "fonteId": "estadao-economia",
+        "url": "https://www.estadao.com.br/economia/tirso-meirelles/o-agronegocio-nao-pode-ser-o-vilao-da-conta-que-o-brasil-nao-consegue-fechar/",
+        "publicadoEm": "2026-12-14T15:28:51-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "3d0b43ba816db452",
+        "titulo": "'Lista da vergonha', reuniões em mandarim e mais: multinacional é alvo de ação de R$ 3 milhões por assédio a funcionários",
+        "resumo": null,
+        "fonte": "G1 Economia",
+        "fonteId": "g1-economia",
+        "url": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/14/lista-da-vergonha-multinacional-alvo-acao-assedio.ghtml",
+        "publicadoEm": "2026-12-14T15:25:30-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "G1"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "3d638718ae336bd9",
+        "titulo": "G20 Summit Brings World Leaders to Trump's Florida Resort",
+        "resumo": null,
+        "fonte": "Bloomberg",
+        "fonteId": "bloomberg-markets",
+        "url": "https://www.bloomberg.com/news/videos/2026-12-14/g20-summit-brings-world-leaders-to-trump-s-resort-video",
+        "publicadoEm": "2026-12-14T15:23:56-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "dd8cd9bc2b196e58",
+        "titulo": "Drift’s $150M recovery plan falls apart as successor exchange shuts down",
+        "resumo": null,
+        "fonte": "Cointelegraph",
+        "fonteId": "cointelegraph",
+        "url": "https://cointelegraph.com/news/drifts-recovery-plan-falls-apart-successor-exchange-velocity-shuts-down?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "publicadoEm": "2026-12-14T15:18:19-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Latest News"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "4d91b93dae2d2d88",
+        "titulo": "Disney+ leva vídeos do TikTok à plataforma em aposta por mais engajamento",
+        "resumo": null,
+        "fonte": "InfoMoney",
+        "fonteId": "infomoney",
+        "url": "https://www.infomoney.com.br/business/disney-leva-videos-do-tiktok-a-plataforma-em-aposta-por-mais-engajamento/",
+        "publicadoEm": "2026-12-14T15:18:16-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Business",
+          "Disney",
+          "TikTok"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "d5d00be119cc6574",
+        "titulo": "Armani prepara reestruturação na Europa em meio à crise do mercado de luxo",
+        "resumo": null,
+        "fonte": "InvestNews",
+        "fonteId": "investnews",
+        "url": "https://investnews.com.br/negocios/armani-prepara-reestruturacao-na-europa-em-meio-a-crise-do-mercado-de-luxo/",
+        "publicadoEm": "2026-12-14T15:18:13-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Negócios",
+          "Europa",
+          "Varejo"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "dcaaefdfd0bf36fa",
+        "titulo": "WTO Trade Barometer Shows Resilience into 2027",
+        "resumo": null,
+        "fonte": "Bloomberg",
+        "fonteId": "bloomberg-markets",
+        "url": "https://www.bloomberg.com/news/videos/2026-12-14/wto-trade-barometer-shows-resilience-into-2027-video",
+        "publicadoEm": "2026-12-14T15:16:42-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "b8732e487faa6d98",
+        "titulo": "Trump diz que está negociando acordo sobre petróleo com a China",
+        "resumo": null,
+        "fonte": "Money Times",
+        "fonteId": "moneytimes",
+        "url": "https://www.moneytimes.com.br/trump-afirma-que-esta-trabalhando-em-acordo-de-petroleo-com-a-china-mazv/",
+        "publicadoEm": "2026-12-14T15:10:34-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [
+          "Internacional",
+          "Canal WhatsApp",
+          "China",
+          "Donald Trump"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "a2c05d303ebe5e6c",
+        "titulo": "Bolsas de mestrado e doutorado cresceram quatro vezes desde 2002",
+        "resumo": "O total de bolsas de estudo da pós-graduação no Brasil cresceu 4,4 vezes em 23 anos, passando de 23,2 mil, em 2002, para 101,7 mil, no ano passado. Desde 2020, o doutorado tem mais bolsas do que o mestrado no país. Em…",
+        "fonte": "Agência Brasil",
+        "fonteId": "agencia-brasil-ultimas",
+        "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/bolsas-de-mestrado-e-doutorado-cresceram-quatro-vezes-desde-2002",
+        "publicadoEm": "2026-12-14T15:10:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Educação",
+          "Bolsas",
+          "Mestrado",
+          "Doutorado"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "f29dc80549c257e9",
+        "titulo": "Circle, gigante de stablecoins, pede licença ao BC para expandir negócios no Brasil",
+        "resumo": null,
+        "fonte": "InvestNews",
+        "fonteId": "investnews",
+        "url": "https://investnews.com.br/financas/circle-gigante-de-stablecoins-pede-licenca-ao-bc-para-expandir-negocios-no-brasil/",
+        "publicadoEm": "2026-12-14T15:07:02-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Finanças",
+          "Criptomoedas",
+          "Stablecoins"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "cca03ff21e0c909a",
+        "titulo": "Instituto Nacional de IA começa a funcionar em janeiro no Recife",
+        "resumo": "O Instituto Nacional de Inteligência Artificial (Inia) vai começar a funcionar no Recife (PE) a partir da primeira semana de janeiro.O investimento inicial previsto é de R$ 120 milhões, com recursos do Fundo Nacional de…",
+        "fonte": "Agência Brasil",
+        "fonteId": "agencia-brasil-economia",
+        "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/instituto-nacional-de-ia-comeca-funcionar-em-janeiro-no-recife",
+        "publicadoEm": "2026-12-14T15:01:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [
+          "Economia",
+          "Porto Digital",
+          "inteligência artificial",
+          "IA"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "3caa801f5cd6c780",
+        "titulo": "Apenas 1% das contratações de outubro foram no regime de 42 horas semanais, aponta Firjan",
+        "resumo": null,
+        "fonte": "Estadão",
+        "fonteId": "estadao-economia",
+        "url": "https://www.estadao.com.br/economia/contratacoes-outubro-regime-42-horas-semanais-firjan/",
+        "publicadoEm": "2026-12-14T14:58:50-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "b217b2ce78af74e4",
+        "titulo": "O testamento de Warren Buffett: da secretária à parceira de cartas, veja quem dividirá a fortuna",
+        "resumo": null,
+        "fonte": "G1 Economia",
+        "fonteId": "g1-economia",
+        "url": "https://g1.globo.com/tecnologia/noticia/2026/12/14/o-testamento-de-warren-buffett.ghtml",
+        "publicadoEm": "2026-12-14T14:56:39-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [
+          "G1"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "15dd266b27c15dd4",
+        "titulo": "Segunda parcela do 13º salário cai nesta semana; veja quanto você vai receber",
+        "resumo": null,
+        "fonte": "InvestNews",
+        "fonteId": "investnews",
+        "url": "https://investnews.com.br/financas/segunda-parcela-do-13o-salario/",
+        "publicadoEm": "2026-12-14T14:54:23-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [
+          "Finanças",
+          "Imposto de Renda",
+          "Mercado de Trabalho"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "82a6cea3bf2c6ab1",
+        "titulo": "Stellantis stock falls as automaker cuts North American production to reduce inventories, costs",
+        "resumo": null,
+        "fonte": "CNBC",
+        "fonteId": "cnbc-100003114",
+        "url": "https://www.cnbc.com/2026/12/14/stellantis-idle-north-american-plants.html",
+        "publicadoEm": "2026-12-14T14:51:44-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "dfccc099799210b0",
+        "titulo": "Bitcoin Wallet Maker Trezor Says More Customer Data Has Been Exposed",
+        "resumo": null,
+        "fonte": "Decrypt",
+        "fonteId": "decrypt",
+        "url": "https://decrypt.co/385076/bitcoin-wallet-trezor-more-customer-data-exposed-breach",
+        "publicadoEm": "2026-12-14T14:46:03-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Business"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "c38959b8d0e16615",
+        "titulo": "IMF Says Zimbabwe’s Performance Under Program Has Been Strong",
+        "resumo": null,
+        "fonte": "Bloomberg",
+        "fonteId": "bloomberg-markets",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-14/imf-says-zimbabwe-s-performance-under-program-has-been-strong",
+        "publicadoEm": "2026-12-14T14:45:58-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "845ea92ede526f6f",
+        "titulo": "Europol lidera operação contra grupo de ransomware e recupera € 3 milhões em criptomoedas e dinheiro",
+        "resumo": null,
+        "fonte": "Livecoins",
+        "fonteId": "livecoins",
+        "url": "https://livecoins.com.br/europol-lidera-operacao-contra-grupo-de-ransomware-e-recupera-e-3-milhoes-em-criptomoedas-e-dinheiro/",
+        "publicadoEm": "2026-12-14T14:42:51-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Criptomoedas",
+          "Notícias",
+          "Ransomwares",
+          "europol"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "c6fa543558a3b828",
+        "titulo": "US stocks sink as ‘Santa rally’ fades",
+        "resumo": null,
+        "fonte": "Financial Times",
+        "fonteId": "ft-markets",
+        "url": "https://www.ft.com/content/aa064e99-6c4b-4173-bdac-d3c1f9fa7070?syn-25a6b1a6=1",
+        "publicadoEm": "2026-12-14T14:40:17-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "b34a5ec440ee3b32",
+        "titulo": "Jack Mallers pushes back against freezing Satoshi’s bitcoin: ‘We do not confiscate people’s property’",
+        "resumo": null,
+        "fonte": "The Block",
+        "fonteId": "the-block",
+        "url": "https://www.theblock.co/news/ecosystems/2026-12-14-jack-mallers-pushes-back-against-freezing-satoshi-bitcoin-we-do-not-confiscate-peoples-property-455324",
+        "publicadoEm": "2026-12-14T14:40:15-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Crypto Ecosystems",
+          "Layer 1s",
+          "Markets",
+          "Token Projects"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "f7bec2e730403117",
+        "titulo": "Buffett deixa US$ 3 milhões para assistente e US$ 2 milhões para diretor financeiro",
+        "resumo": null,
+        "fonte": "InvestNews",
+        "fonteId": "investnews",
+        "url": "https://investnews.com.br/negocios/buffett-deixa-us-3-milhoes-para-assistente-e-us-2-milhoes-para-diretor-financeiro/",
+        "publicadoEm": "2026-12-14T14:32:02-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "investimentos",
+        "tags": [
+          "Negócios",
+          "Warren Buffett"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "2fc6ab8e4f922f10",
+        "titulo": "Cautela, mas oportunidade: o que as maiores gestoras esperam dos FIIs em 2027, segundo o BTG Pactual",
+        "resumo": null,
+        "fonte": "Money Times",
+        "fonteId": "moneytimes",
+        "url": "https://www.moneytimes.com.br/cautela-mas-oportunidade-o-que-as-maiores-gestoras-esperam-dos-fiis-em-2027-segundo-o-btg-pactual-igdl/",
+        "publicadoEm": "2026-12-14T14:29:42-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "investimentos",
+        "tags": [
+          "Economia",
+          "BTG análises",
+          "BTG Pactual",
+          "Canal WhatsApp"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "0396068e02c0320a",
+        "titulo": "How Melrose might wring more out of its private equity suitors",
+        "resumo": null,
+        "fonte": "Financial Times",
+        "fonteId": "ft-markets",
+        "url": "https://www.ft.com/content/02b92c7f-ef98-4ad1-bab0-3e2b2e48c10a?syn-25a6b1a6=1",
+        "publicadoEm": "2026-12-14T14:28:42-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "0521bac2afd157c1",
+        "titulo": "Bitcoin slips below $47K as US stocks rise ahead of Trump-Xi talks",
+        "resumo": null,
+        "fonte": "Cointelegraph",
+        "fonteId": "cointelegraph",
+        "url": "https://cointelegraph.com/news/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "publicadoEm": "2026-12-14T14:27:42-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Latest News"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "83f53af50ecd6b29",
+        "titulo": "Bolsas da Europa têm sessão mista à espera de decisões de juros",
+        "resumo": null,
+        "fonte": "Money Times",
+        "fonteId": "moneytimes",
+        "url": "https://www.moneytimes.com.br/europa-14-12-26-lils/",
+        "publicadoEm": "2026-12-14T14:21:25-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [
+          "Mercados",
+          "Banco Central Europeu (BCE)",
+          "Canal WhatsApp",
+          "Economia"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "8301d8a2effa3ff1",
+        "titulo": "Joe Lubin Says You'll Soon Be 'Talking to Your MetaMask' as AI Becomes Crypto's UI",
+        "resumo": null,
+        "fonte": "Decrypt",
+        "fonteId": "decrypt",
+        "url": "https://decrypt.co/385064/joe-lubin-says-youll-soon-be-talking-to-your-metamask-as-ai-becomes-cryptos-ui",
+        "publicadoEm": "2026-12-14T14:21:18-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Technology"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "c5682e9b272dd894",
+        "titulo": "‘Chat, qual o meu saldo?’: BTG Pactual integra contas de clientes com IAs para consultas e simulações financeiras",
+        "resumo": null,
+        "fonte": "Seu Dinheiro",
+        "fonteId": "seu-dinheiro",
+        "url": "https://www.seudinheiro.com/2026/economia/btg-pactual-integra-contas-de-clientes-com-chatgpt-claude-e-grok-para-consultas-e-simulacoes-financeiras-rens/",
+        "publicadoEm": "2026-12-14T14:20:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Economia",
+          "Bancos",
+          "BTG Pactual",
+          "Canal WhatsApp"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "798d952d3ba454d0",
+        "titulo": "Top tech analyst Mahaney gives his favorite picks for 2027",
+        "resumo": null,
+        "fonte": "CNBC",
+        "fonteId": "cnbc-15839069",
+        "url": "https://www.cnbc.com/2026/12/14/mark-mahaney-2027-internet-stock-picks.html",
+        "publicadoEm": "2026-12-14T14:15:56-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "556ec785b43c60b0",
+        "titulo": "AI Hackers Exploit Microsoft Flaw to Breach NASA, US Government Agencies",
+        "resumo": null,
+        "fonte": "Decrypt",
+        "fonteId": "decrypt",
+        "url": "https://decrypt.co/385072/ai-hackers-exploit-microsoft-flaw-breach-nasa-government",
+        "publicadoEm": "2026-12-14T14:06:54-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Artificial Intelligence"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "ede2a6a2b776576b",
+        "titulo": "Venezuela’s Gold Mines Draw UK-Indian Group to the Table",
+        "resumo": null,
+        "fonte": "Bloomberg",
+        "fonteId": "bloomberg-markets",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-14/venezuela-s-gold-mines-draw-uk-indian-group-to-the-table",
+        "publicadoEm": "2026-12-14T14:04:47-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "e916cfc05b4c5010",
+        "titulo": "Fed’s Kashkari says crypto has ‘no actual use case’ while touting AI",
+        "resumo": null,
+        "fonte": "The Block",
+        "fonteId": "the-block",
+        "url": "https://www.theblock.co/news/regulation/2026-12-14-minneapolis-fed-neel-kashkari-no-use-case-crypto-ai-bubble-455323",
+        "publicadoEm": "2026-12-14T14:01:39-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Central Banks",
+          "Crypto Ecosystems",
+          "Macro",
+          "Markets"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "e8af214b6519ee84",
+        "titulo": "Oracle set to report earnings after the bell. Investors are nervous about capital costs",
+        "resumo": null,
+        "fonte": "CNBC",
+        "fonteId": "cnbc-100003114",
+        "url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html",
+        "publicadoEm": "2026-12-14T14:00:01-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "eaee41e331c720e0",
+        "titulo": "Dario Durigan descarta compra do BRB pela Caixa",
+        "resumo": "O ministro da Fazenda, Dario Durigan, descartou nesta segunda-feira (14) a compra do Banco de Brasília (BRB) pela Caixa Econômica Federal como alternativa para enfrentar a crise financeira da instituição. Segundo ele, a…",
+        "fonte": "Agência Brasil",
+        "fonteId": "agencia-brasil-economia",
+        "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dario-durigan-descarta-compra-do-brb-pela-caixa",
+        "publicadoEm": "2026-12-14T13:59:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [
+          "Economia",
+          "BRB",
+          "Banco Master",
+          "Dario Durigan"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "9624567edb61b9c1",
+        "titulo": "UK 10-year borrowing costs fall below 5% as oil price drop fuels gilt rally",
+        "resumo": null,
+        "fonte": "Financial Times",
+        "fonteId": "ft-markets",
+        "url": "https://www.ft.com/content/b7c1b001-e551-4887-91d2-f6bb9dc57a13?syn-25a6b1a6=1",
+        "publicadoEm": "2026-12-14T13:49:53-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "cdb6b0f7b4569044",
+        "titulo": "Fundos imobiliários chegam a 2027 sob desconfiança dos gestores, mas com um segmento ‘de ouro’ no radar",
+        "resumo": null,
+        "fonte": "Seu Dinheiro",
+        "fonteId": "seu-dinheiro",
+        "url": "https://www.seudinheiro.com/2026/bolsa-dolar/fiis-chegam-a-2027-sob-desconfianca-dos-gestores-mas-com-um-segmento-de-ouro-no-radar-igdl/",
+        "publicadoEm": "2026-12-14T13:42:42-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Bolsa e dólar",
+          "Banco Central",
+          "BTG análises",
+          "Canal WhatsApp"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "0067f18f86310300",
+        "titulo": "Two exchanges on Josh Brown’s list are mounting comebacks. Where they are going as volatility picks up",
+        "resumo": null,
+        "fonte": "CNBC",
+        "fonteId": "cnbc-15839069",
+        "url": "https://www.cnbc.com/2026/12/14/josh-brown-best-stocks-ice-cme-group.html",
+        "publicadoEm": "2026-12-14T13:40:09-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "9348506117294094",
+        "titulo": "Roubo de criptomoedas bate recorde de US$ 9 bilhões com avanço da IA",
+        "resumo": null,
+        "fonte": "InvestNews",
+        "fonteId": "investnews",
+        "url": "https://investnews.com.br/investimentos/roubo-de-criptomoedas-recorde-avanco-da-ia/",
+        "publicadoEm": "2026-12-14T13:37:56-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Investimentos",
+          "Criptomoedas"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "b54d10e936f20652",
+        "titulo": "Tether diz ter congelado mais de US$ 3,7 bilhões em USDT em 2026",
+        "resumo": null,
+        "fonte": "Livecoins",
+        "fonteId": "livecoins",
+        "url": "https://livecoins.com.br/tether-diz-ter-congelado-mais-de-us-37-bilhoes-em-usdt-em-2026/",
+        "publicadoEm": "2026-12-14T13:23:53-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Notícias",
+          "Tether",
+          "USDT",
+          "usdt"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "50842283374feb5d",
+        "titulo": "Bitcoin Whale Moves $186 Million After Six Years as Dormant Wallets Keep Waking Up",
+        "resumo": null,
+        "fonte": "Decrypt",
+        "fonteId": "decrypt",
+        "url": "https://decrypt.co/385053/bitcoin-whale-moves-186-million-six-years-dormant-wallets",
+        "publicadoEm": "2026-12-14T13:23:12-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Coins"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "490287aa61117210",
+        "titulo": "Congresso deve obrigar governo Lula a pagar emendas para parlamentares não reeleitos em 2027",
+        "resumo": null,
+        "fonte": "Estadão",
+        "fonteId": "estadao-economia",
+        "url": "https://www.estadao.com.br/economia/congresso-deve-obrigar-governo-lula-a-pagar-emendas-para-parlamentares-nao-reeleitos-em-2027/",
+        "publicadoEm": "2026-12-14T13:19:04-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "politica",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "ef00d079380eeeec",
+        "titulo": "Com Janja, Binance, Discord, Roblox, Google e TikTok, PF e ONU debatem proteção de crianças na internet",
+        "resumo": null,
+        "fonte": "Livecoins",
+        "fonteId": "livecoins",
+        "url": "https://livecoins.com.br/com-janja-binance-discord-roblox-google-e-tiktok-pf-e-onu-debatem-protecao-de-criancas-na-internet/",
+        "publicadoEm": "2026-12-14T13:07:18-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Binance",
+          "BTCBRL",
+          "BTCNEWS",
+          "BTCUSD"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "b393a5098402cb10",
+        "titulo": "Tether froze more than 3,800 wallets in 2026, bringing its total to $7.2 billion in USDT",
+        "resumo": null,
+        "fonte": "The Block",
+        "fonteId": "the-block",
+        "url": "https://www.theblock.co/news/regulation/2026-12-14-tether-froze-3800-wallets-2026-7-2-billion-usdt-455309",
+        "publicadoEm": "2026-12-14T13:06:08-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Companies",
+          "Crypto Ecosystems",
+          "Crypto Infrastructure",
+          "Infrastructure"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "78f4c64d71e2a975",
+        "titulo": "Ações da Raízen sobem mais de 20% após plano para renegociar dívida de R$ 61,4 bilhões",
+        "resumo": null,
+        "fonte": "G1 Economia",
+        "fonteId": "g1-economia",
+        "url": "https://g1.globo.com/economia/post/2026/12/14/raizen-divida-20.ghtml",
+        "publicadoEm": "2026-12-14T12:44:27-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "G1"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "dc23a841468dbded",
+        "titulo": "Como tirar o passaporte? Veja o passo a passo com as novas regras da Polícia Federal",
+        "resumo": null,
+        "fonte": "G1 Economia",
+        "fonteId": "g1-economia",
+        "url": "https://g1.globo.com/economia/noticia/2026/12/14/como-tirar-o-passaporte-veja-o-passo-a-passo-e-o-que-muda-com-as-novas-regras-da-policia-federal.ghtml",
+        "publicadoEm": "2026-12-14T12:39:05-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [
+          "G1"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "43d8a47c53ba9291",
+        "titulo": "Plano de saúde dos servidores federais em crise aportou em Master, Fictor, BRB e Digimais",
+        "resumo": null,
+        "fonte": "Estadão",
+        "fonteId": "estadao-economia",
+        "url": "https://www.estadao.com.br/economia/plano-saude-servidores-federais-aportes-master-fictor-brb-digimais/",
+        "publicadoEm": "2026-12-14T12:38:38-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "372c84f2d05d26c4",
+        "titulo": "Trezor sofre novo vazamento de dados, afetando mais de 114 mil clientes",
+        "resumo": null,
+        "fonte": "Livecoins",
+        "fonteId": "livecoins",
+        "url": "https://livecoins.com.br/trezor-sofre-novo-vazamento-de-dados-afetando-mais-de-114-mil-clientes/",
+        "publicadoEm": "2026-12-14T12:27:07-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Notícias",
+          "Trezor",
+          "Vazamento de dados"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "b0976e2efd38b94b",
+        "titulo": "Trezor shipping partner leak widens to include 114,000 customers",
+        "resumo": null,
+        "fonte": "The Block",
+        "fonteId": "the-block",
+        "url": "https://www.theblock.co/news/ecosystems/2026-12-14-trezor-shipping-partner-leak-widens-include-114000-customers-455151",
+        "publicadoEm": "2026-12-14T12:23:36-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Companies",
+          "Crypto Ecosystems",
+          "Crypto Infrastructure",
+          "Infrastructure"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "9bbe4acbff9f219b",
+        "titulo": "Crypto exchange Kraken launches onchain USDC loans backed by bitcoin",
+        "resumo": null,
+        "fonte": "The Block",
+        "fonteId": "the-block",
+        "url": "https://www.theblock.co/news/business/2026-12-14-crypto-exchange-kraken-onchain-borrow-usdc-loans-bitcoin-455241",
+        "publicadoEm": "2026-12-14T12:16:32-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Companies",
+          "Crypto Ecosystems",
+          "DeFi",
+          "Exchanges"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "62f55ca6a6404230",
+        "titulo": "Mercado financeiro eleva previsão da inflação para 5,2% este ano",
+        "resumo": "A previsão do mercado financeiro para o Índice Nacional de Preços ao Consumidor Amplo (IPCA), referência oficial da inflação no país, passou de 5,18% para 5,2% este ano. A estimativa está no Boletim Focus desta…",
+        "fonte": "Agência Brasil",
+        "fonteId": "agencia-brasil-economia",
+        "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-financeiro-eleva-previsao-da-inflacao-para-52-este-ano",
+        "publicadoEm": "2026-12-14T12:05:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [
+          "Economia",
+          "Mercado Financeiro",
+          "banco central",
+          "Selic"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "1b7effd8aa8f63e6",
+        "titulo": "Fundador do Ethereum afirma que não venderá suas moedas mesmo com ameaça da IA",
+        "resumo": null,
+        "fonte": "Livecoins",
+        "fonteId": "livecoins",
+        "url": "https://livecoins.com.br/fundador-do-ethereum-afirma-que-nao-vendera-suas-moedas-mesmo-com-ameaca-da-ia/",
+        "publicadoEm": "2026-12-14T11:50:14-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Ethereum",
+          "Inteligência Artificial",
+          "Notícias",
+          "Vitalik Buterin"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "af78dabe08a13a2f",
+        "titulo": "North Sea oil is now in the hands of the B-team",
+        "resumo": null,
+        "fonte": "Financial Times",
+        "fonteId": "ft-markets",
+        "url": "https://www.ft.com/content/c8131ed3-b2cf-490b-8a24-a3167e096e0e?syn-25a6b1a6=1",
+        "publicadoEm": "2026-12-14T11:45:07-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "d1c2873e5a5aa19b",
+        "titulo": "Justiça de SP vai apurar possível fraude com lucro de 10x na Fruivitta, da influencer Babi Mendes",
+        "resumo": null,
+        "fonte": "Livecoins",
+        "fonteId": "livecoins",
+        "url": "https://livecoins.com.br/justica-de-sp-vai-apurar-possivel-fraude-com-lucro-de-10x-na-fruivitta-da-influencer-babi-mendes/",
+        "publicadoEm": "2026-12-14T11:42:36-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "BTCBRL",
+          "BTCNEWS",
+          "BTCUSD",
+          "Justiça"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "d7c16d0730844290",
+        "titulo": "Tom Lee says risk-asset selloff is ‘largely behind us’ as Bitmine buys another 7,578 ETH, repurchases $121M in shares",
+        "resumo": null,
+        "fonte": "The Block",
+        "fonteId": "the-block",
+        "url": "https://www.theblock.co/news/business/2026-12-14-tom-lee-says-risk-asset-selloff-largely-behind-us-bitmine-buys-7578-eth-repurchases-121-million-in-shares-455142",
+        "publicadoEm": "2026-12-14T11:39:11-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "criptomoedas",
+        "tags": [
+          "Companies",
+          "Crypto Ecosystems",
+          "Deals",
+          "Layer 1s"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "6a45e767f1592dfa",
+        "titulo": "Enade: prazo para preencher questionário do coordenador termina hoje",
+        "resumo": "Os coordenadores das graduações avaliadas no Exame Nacional de Desempenho dos Estudantes (Enade) de 2026 têm até as 23h59 desta segunda-feira (14), no horário de Brasília, para responder o Questionário do Coordenador de…",
+        "fonte": "Agência Brasil",
+        "fonteId": "agencia-brasil-ultimas",
+        "url": "https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/enade-prazo-para-preencher-questionario-do-coordenador-termina-hoje",
+        "publicadoEm": "2026-12-14T11:37:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "Educação",
+          "Enade",
+          "MEC",
+          "ensino superior"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "5f8717a83e96597e",
+        "titulo": "AI infrastructure spending could hit a ceiling next year, JPMorgan Chase M&A chief says",
+        "resumo": null,
+        "fonte": "CNBC",
+        "fonteId": "cnbc-10001147",
+        "url": "https://www.cnbc.com/2026/12/14/ai-infrastructure-ceiling-jpmorgan-ma-chief.html",
+        "publicadoEm": "2026-12-14T11:35:08-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "420d15e4ac5deae4",
+        "titulo": "Orçamento 2027: Comissão aprova relatório de receitas com R$ 15 bi a mais após projeto de ajuste",
+        "resumo": null,
+        "fonte": "Estadão",
+        "fonteId": "estadao-economia",
+        "url": "https://www.estadao.com.br/economia/orcamento-2027-congresso-calcula-ganho-de-r-15-bilhoes-em-receitas-com-projeto-de-ajuste-fiscal/",
+        "publicadoEm": "2026-12-14T11:26:16-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "economia",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "5b41e4d6534e0222",
+        "titulo": "G20: Trump fala em acordo para refinar petróleo na China; Xi defende ampliar cooperação, e não restringir comércio",
+        "resumo": null,
+        "fonte": "G1 Economia",
+        "fonteId": "g1-economia",
+        "url": "https://g1.globo.com/mundo/noticia/2026/12/14/cupula-do-g20-trump-lula-e-outros-lideres-se-reunem-em-miami.ghtml",
+        "publicadoEm": "2026-12-14T11:25:49-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "mercados",
+        "tags": [
+          "G1"
+        ],
+        "urgente": false
+      },
+      {
+        "id": "ce9a9e6697479ed3",
+        "titulo": "Last-minute revelation in Lisa Cook hearing: There’s no DOJ case against her",
+        "resumo": null,
+        "fonte": "CNBC",
+        "fonteId": "cnbc-100003114",
+        "url": "https://www.cnbc.com/2026/12/14/lisa-cook-kevin-hassett-doj-investigation-fed.html",
+        "publicadoEm": "2026-12-14T11:21:00-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "internacional",
+        "tags": [],
+        "urgente": false
+      },
+      {
+        "id": "ab3183a7f2d75e92",
+        "titulo": "Governo Lula não deve socorrer BRB com compra pela Caixa e surpreende cúpula do Distrito Federal",
+        "resumo": null,
+        "fonte": "Estadão",
+        "fonteId": "estadao-economia",
+        "url": "https://www.estadao.com.br/economia/governo-lula-nao-deve-socorrer-brb-apos-avaliacao-da-caixa-e-surpreende-cupula-do-distrito-federal/",
+        "publicadoEm": "2026-12-14T11:04:16-03:00",
+        "coletadoEm": "2026-12-14T16:48:53-03:00",
+        "categoria": "politica",
+        "tags": [],
+        "urgente": false
+      }
+    ],
+    "fontes": [
+      {
+        "id": "infomoney",
+        "nome": "InfoMoney",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "g1-economia",
+        "nome": "G1 Economia",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "agencia-brasil-economia",
+        "nome": "Agência Brasil",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "agencia-brasil-ultimas",
+        "nome": "Agência Brasil",
+        "status": "ok",
+        "itens": 4,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "bcb-noticias",
+        "nome": "Banco Central",
+        "status": "ok",
+        "itens": 1,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "valor",
+        "nome": "Valor",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "exame",
+        "nome": "Exame",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "moneytimes",
+        "nome": "Money Times",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "investnews",
+        "nome": "InvestNews",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "seu-dinheiro",
+        "nome": "Seu Dinheiro",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "estadao-economia",
+        "nome": "Estadão",
+        "status": "ok",
+        "itens": 7,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "cnn-brasil",
+        "nome": "CNN Brasil",
+        "status": "ok",
+        "itens": 2,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "cointelegraph",
+        "nome": "Cointelegraph",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "livecoins",
+        "nome": "Livecoins",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "decrypt",
+        "nome": "Decrypt",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "the-block",
+        "nome": "The Block",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "bloomberg-markets",
+        "nome": "Bloomberg",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "bloomberg-business",
+        "nome": "Bloomberg",
+        "status": "ok",
+        "itens": 1,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "cnbc-100003114",
+        "nome": "CNBC",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "cnbc-10001147",
+        "nome": "CNBC",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "cnbc-15839069",
+        "nome": "CNBC",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "ft-markets",
+        "nome": "Financial Times",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "investing-br",
+        "nome": "Investing.com",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "investing-br-panorama",
+        "nome": "Investing.com",
+        "status": "ok",
+        "itens": 8,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "marketwatch",
+        "nome": "MarketWatch",
+        "status": "ok",
+        "itens": 2,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "fed-monetary",
+        "nome": "Federal Reserve",
+        "status": "ok",
+        "itens": 2,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      },
+      {
+        "id": "fed-press",
+        "nome": "Federal Reserve",
+        "status": "ok",
+        "itens": 4,
+        "erro": null,
+        "coletadoEm": "2026-12-14T16:48:53-03:00"
+      }
+    ],
+    "cursor": 0,
+    "falhasSeguidas": {
+      "infomoney": 0,
+      "g1-economia": 0,
+      "agencia-brasil-economia": 0,
+      "agencia-brasil-ultimas": 0,
+      "bcb-noticias": 0,
+      "valor": 0,
+      "exame": 0,
+      "moneytimes": 0,
+      "investnews": 0,
+      "seu-dinheiro": 0,
+      "estadao-economia": 0,
+      "cnn-brasil": 0,
+      "cointelegraph": 0,
+      "livecoins": 0,
+      "decrypt": 0,
+      "the-block": 0,
+      "bloomberg-markets": 0,
+      "bloomberg-business": 0,
+      "cnbc-100003114": 0,
+      "cnbc-10001147": 0,
+      "cnbc-15839069": 0,
+      "ft-markets": 0,
+      "investing-br": 0,
+      "investing-br-panorama": 0,
+      "marketwatch": 0,
+      "fed-monetary": 0,
+      "fed-press": 0
+    },
+    "pausaAteCiclo": {},
+    "ciclo": 1
+  },
+  "live": {
+    "geradoEm": "2026-12-14T16:48:53-03:00",
+    "canalId": "UCbtfOP488HF3TZtYUhJSXIw",
+    "videoId": "m7zcRfHuxyI",
+    "titulo": "OMERCADOTV | Petróleo (BRENT) AO VIVO Cotação, Gráfico e Notícias 24/7 DAY TRADE",
+    "publicadoEm": "2026-11-02T20:09:15-03:00",
+    "thumbnail": "https://i.ytimg.com/vi/m7zcRfHuxyI/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=m7zcRfHuxyI",
+    "fonte": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbtfOP488HF3TZtYUhJSXIw",
+    "status": "ok",
+    "aoVivo": true,
+    "aviso": null
+  },
+  "indicadores": {
+    "geradoEm": "2026-12-14T16:48:53-03:00",
+    "fuso": "America/Sao_Paulo",
+    "selic": {
+      "nome": "Selic meta",
+      "valor": 13.75,
+      "unidade": "% a.a.",
+      "data": "14/12/2026",
+      "fonte": "Banco Central do Brasil, SGS série 432",
+      "serie": "432",
+      "status": "ok",
+      "aviso": "Meta da Selic. Não é taxa intradiária.",
+      "classificacao": null,
+      "classificacaoOriginal": null
+    },
+    "medoGanancia": {
+      "nome": "Medo e ganância",
+      "valor": 6,
+      "unidade": "0–100",
+      "data": "13/12/2026",
+      "fonte": "alternative.me",
+      "serie": null,
+      "status": "ok",
+      "aviso": "Fonte: alternative.me, ao lado do índice. Atualização diária.",
+      "classificacao": "Medo extremo",
+      "classificacaoOriginal": "Extreme Fear"
+    }
+  }
+}

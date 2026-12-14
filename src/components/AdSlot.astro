@@ -1,0 +1,19 @@
+---
+import { anuncioAtivo } from "../config/advertising.config.ts";
+
+interface Props {
+  id: string;
+}
+
+const slot = anuncioAtivo(Astro.props.id);
+const [largura, altura] = slot ? slot.formato.split("x") : ["0", "0"];
+---
+
+{slot && (
+  <aside class="mx-auto my-4 max-w-full overflow-x-auto px-3" aria-label="Publicidade">
+    <p class="mb-1 text-[10px] uppercase tracking-wide text-muted">Publicidade{slot.rotulo ? ` · ${slot.rotulo}` : ""}</p>
+    <a href={slot.href ?? "#"} rel="sponsored noopener noreferrer">
+      <img src={slot.imagem ?? ""} alt={slot.anunciante ?? "Anúncio"} width={largura} height={altura} class="mx-auto h-auto max-w-full" />
+    </a>
+  </aside>
+)}

@@ -1,0 +1,90 @@
+---
+import AdSlot from "../components/AdSlot.astro";
+import PaginaSecao from "../components/PaginaSecao.astro";
+import TradingView from "../components/TradingView.astro";
+import { cotacoes, porCategoria } from "../data/portal.ts";
+import { formatPercentual, formatPreco, horaDeIso } from "../utils/format.ts";
+---
+
+<PaginaSecao
+  titulo="Mercados"
+  descricao="Cripto e câmbio com fonte nomeada. Índices e commodities só no widget da TradingView, porque não há licença gratuita para exibir o preço numa barra própria."
+  path="/mercados"
+  itens={porCategoria("mercados", 30)}
+  slot="mercados"
+>
+  <div id="cambio" class="overflow-x-auto border border-line">
+    <table class="w-full min-w-[640px] text-left text-[13px]">
+      <caption class="px-3 py-2 text-left text-[12px] font-semibold uppercase">Cripto e câmbio coletados pelo portal</caption>
+      <thead class="border-b border-line text-[11px] uppercase text-muted">
+        <tr>
+          <th class="px-3 py-2 font-semibold">Ativo</th>
+          <th class="px-3 py-2 font-semibold">Preço</th>
+          <th class="px-3 py-2 font-semibold">Variação</th>
+          <th class="px-3 py-2 font-semibold">Hora</th>
+          <th class="px-3 py-2 font-semibold">Fonte</th>
+          <th class="px-3 py-2 font-semibold">Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {cotacoes.itens.map((item) => (
+          <tr class="border-b border-line">
+            <td class="px-3 py-2 font-semibold">{item.nome}</td>
+            <td class="px-3 py-2 tabular-nums">{item.preco === null ? "indisponível" : formatPreco(item.preco, item.decimais)}</td>
+            <td class="px-3 py-2 tabular-nums">{item.variacaoPercentual === null ? "—" : formatPercentual(item.variacaoPercentual)}</td>
+            <td class="px-3 py-2">{horaDeIso(item.horaDaFonte ?? item.horaDaColeta)}</td>
+            <td class="px-3 py-2">{item.fonte}</td>
+            <td class="px-3 py-2">{item.status}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-2 text-[12px] text-muted">{cotacoes.aviso}</p>
+  <AdSlot id="mercados" />
+  <div id="indices" class="mt-6">
+    <h2 class="mb-2 text-[13px] font-bold uppercase">Índices</h2>
+    <TradingView
+      script="embed-widget-advanced-chart.js"
+      altura="420px"
+      rotulo="Gráfico do Ibovespa via TradingView. Dado de bolsa com o atraso que a própria TradingView aplica."
+      config={{
+        symbol: "BMFBOVESPA:IBOV",
+        interval: "D",
+        timezone: "America/Sao_Paulo",
+        theme: "dark",
+        style: "1",
+        locale: "br",
+        hide_top_toolbar: false,
+        allow_symbol_change: true,
+        width: "100%",
+        height: "420",
+      }}
+    />
+  </div>
+  <div id="commodities" class="mt-6">
+    <h2 class="mb-2 text-[13px] font-bold uppercase">Commodities</h2>
+    <TradingView
+      script="embed-widget-market-overview.js"
+      altura="360px"
+      rotulo="Brent, WTI e ouro no widget. Sem preço próprio nesta versão."
+      config={{
+        width: "100%",
+        height: "360",
+        locale: "br",
+        isTransparent: true,
+        showSymbolLogo: false,
+        tabs: [
+          {
+            title: "Commodities",
+            symbols: [
+              { s: "TVC:UKOIL", d: "Brent" },
+              { s: "TVC:USOIL", d: "WTI" },
+              { s: "TVC:GOLD", d: "Ouro" },
+            ],
+          },
+        ],
+      }}
+    />
+  </div>
+</PaginaSecao>

@@ -1,0 +1,36 @@
+---
+import PaginaSecao from "../components/PaginaSecao.astro";
+import { cotacoes, indicadores, porCategoria } from "../data/portal.ts";
+import { formatPercentual, formatPreco } from "../utils/format.ts";
+
+const moedas = cotacoes.itens.filter((item) => item.grupo === "cripto");
+---
+
+<PaginaSecao
+  titulo="Criptomoedas"
+  descricao="Preços de BTC, ETH e SOL na Binance. O índice de medo e ganância traz a fonte ao lado do número."
+  path="/criptomoedas"
+  itens={porCategoria("criptomoedas", 40)}
+  slot="criptomoedas"
+>
+  <div class="grid gap-3 sm:grid-cols-3">
+    {moedas.map((item) => (
+      <article class="border border-line p-3">
+        <h2 class="text-[12px] font-bold uppercase">{item.nome}</h2>
+        <p class="mt-1 text-2xl font-bold tabular-nums">{item.preco === null ? "indisponível" : formatPreco(item.preco, item.decimais)}</p>
+        <p class="text-[13px] tabular-nums">{item.variacaoPercentual === null ? "" : formatPercentual(item.variacaoPercentual)}</p>
+        <p class="mt-1 text-[11px] text-muted">{item.fonte} · {item.status}</p>
+      </article>
+    ))}
+  </div>
+  <article id="medo-e-ganancia" class="mt-4 border border-line p-4">
+    <h2 class="text-[13px] font-bold uppercase">Medo e ganância</h2>
+    {indicadores.medoGanancia.valor === null ? (
+      <p class="mt-2">indisponível</p>
+    ) : (
+      <p class="mt-2 text-3xl font-bold tabular-nums">{indicadores.medoGanancia.valor}</p>
+    )}
+    <p class="mt-1 text-[14px]">{indicadores.medoGanancia.classificacao}</p>
+    <p class="mt-2 text-[12px] text-muted">Fonte: alternative.me, ao lado do índice. {indicadores.medoGanancia.aviso}</p>
+  </article>
+</PaginaSecao>

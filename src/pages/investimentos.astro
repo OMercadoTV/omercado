@@ -1,0 +1,6 @@
+---
+import PaginaSecao from "../components/PaginaSecao.astro";
+import { porCategoria } from "../data/portal.ts";
+---
+
+<PaginaSecao titulo="Investimentos" descricao="Manchetes de fundos, renda fixa e carteira. Não é recomendação." path="/investimentos" itens={porCategoria("investimentos", 40)} slot="investimentos" />
