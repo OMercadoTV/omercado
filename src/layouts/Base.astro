@@ -17,6 +17,12 @@ interface Props {
   path?: string;
   crumbs?: Crumb[];
   noindex?: boolean;
+  /** Caminho ou URL da imagem de compartilhamento. JPG ou PNG 1200×630. */
+  imagem?: string;
+  imagemAlt?: string;
+  imagemLargura?: number;
+  imagemAltura?: number;
+  ogType?: "website" | "article";
 }
 
 const {
@@ -25,10 +31,18 @@ const {
   path = Astro.url.pathname,
   crumbs = [],
   noindex = false,
+  imagem = "/images/og.png",
+  imagemAlt = site.nome,
+  imagemLargura = 1200,
+  imagemAltura = 630,
+  ogType = "website",
 } = Astro.props;
 const canonical = new URL(path, site.url).toString();
 const titulo = title === site.nome ? site.nome : `${title} — ${site.nome}`;
-const imagem = new URL("/images/og.png", site.url).toString();
+const imagemUrl = new URL(imagem, site.url).toString();
+const imagemTipo = imagemUrl.toLowerCase().endsWith(".jpg") || imagemUrl.toLowerCase().endsWith(".jpeg")
+  ? "image/jpeg"
+  : "image/png";
 const organizacao = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -64,20 +78,26 @@ const trilha =
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#000000" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={site.localeOg} />
     <meta property="og:site_name" content={site.nome} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={imagem} />
+    <meta property="og:image" content={imagemUrl} />
+    <meta property="og:image:secure_url" content={imagemUrl} />
+    <meta property="og:image:type" content={imagemTipo} />
+    <meta property="og:image:width" content={String(imagemLargura)} />
+    <meta property="og:image:height" content={String(imagemAltura)} />
+    <meta property="og:image:alt" content={imagemAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={titulo} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imagem} />
+    <meta name="twitter:image" content={imagemUrl} />
+    <meta name="twitter:image:alt" content={imagemAlt} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <script is:inline>
       (function () {

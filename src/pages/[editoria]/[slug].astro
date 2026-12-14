@@ -1,4 +1,6 @@
 ---
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { getCollection } from "astro:content";
 import { autorPorSlug } from "../../data/autores.ts";
 import { materiasPublicadas, rotuloEditoria, visivel } from "../../lib/materias.ts";
@@ -24,6 +26,10 @@ const anunciosNoTexto = [
 const corpo = montarMateria(materia.rendered?.html ?? "", anunciosNoTexto);
 const autor = autorPorSlug(materia.data.author);
 const url = new URL(`/${materia.data.section}/${materia.id}`, site.url).toString();
+const ogRel = `/images/og/materias/${materia.id}.jpg`;
+const imagemOg = existsSync(resolve("public", ogRel.slice(1)))
+  ? ogRel
+  : "/images/og.png";
 const palavras = (materia.body ?? "")
   .replace(/[#>*_[\]()`|]/g, " ")
   .split(/\s+/)
@@ -89,6 +95,9 @@ const jsonLd = {
   title={materia.data.title}
   description={materia.data.description}
   path={`/${materia.data.section}/${materia.id}`}
+  imagem={imagemOg}
+  imagemAlt={materia.data.imageAlt}
+  ogType="article"
   crumbs={[
     { nome: "Início", href: "/" },
     { nome: rotuloEditoria[materia.data.section] ?? materia.data.section, href: `/${materia.data.section}` },
