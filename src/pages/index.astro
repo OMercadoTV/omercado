@@ -1,154 +1,117 @@
 ---
-import AdSlot from "../components/AdSlot.astro";
-import NewsList from "../components/NewsList.astro";
-import TradingView from "../components/TradingView.astro";
-import TvPlayer from "../components/TvPlayer.astro";
-import {
-  live,
-  maisRecentes,
-  porCategoria,
-  principaisDoDia,
-  rotuloCategoria,
-} from "../data/portal.ts";
+import { channels } from "../config/channels.config.ts";
+import { live, maisRecentes } from "../data/portal.ts";
+import { autores } from "../data/autores.ts";
+import calendario from "../data/calendario-oficial.json";
+import { cotacoes } from "../data/portal.ts";
 import Base from "../layouts/Base.astro";
-import type { Categoria } from "../types/index.ts";
+import { formatPercentual, formatPreco, horaDeIso } from "../utils/format.ts";
 
-const faixas: { id: Categoria; href: string }[] = [
-  { id: "criptomoedas", href: "/criptomoedas" },
-  { id: "economia", href: "/economia" },
-  { id: "politica", href: "/politica" },
-  { id: "internacional", href: "/internacional" },
-  { id: "investimentos", href: "/investimentos" },
-  { id: "negocios", href: "/negocios" },
-];
-const principais = principaisDoDia();
-const ultimas = maisRecentes(14);
+const imprensa = maisRecentes(8);
+const proximas = calendario.fomc.reunioes.filter((item) => item.fim >= "2026-12-14").slice(0, 6);
+const tituloLive = live.titulo ?? "Transmissão do canal";
 ---
 
 <Base title="O Mercado TV" path="/" crumbs={[{ nome: "Início", href: "/" }]}>
-  <div class="mx-auto grid max-w-[1440px] gap-4 px-3 py-4 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)]">
-    <TvPlayer />
-    <section class="flex min-h-0 max-h-[28rem] flex-col overflow-hidden border border-line lg:max-h-none" aria-label="Últimas notícias">
-      <header class="flex shrink-0 items-center justify-between border-b border-line px-3 py-2">
-        <h2 class="text-[13px] font-bold uppercase tracking-wide">Últimas notícias</h2>
-        <a href="/noticias" class="text-[11px] font-semibold uppercase text-muted">Ver todas</a>
-      </header>
-      <div class="news-scroll min-h-0 flex-1 overflow-y-auto px-3">
-        <NewsList itens={ultimas} slot="ultimas" limite={14} />
+  <section class="lc-dark" id="tv">
+    <div class="lc-wrap lc-hero">
+      <div>
+        <div class="lc-pl">
+          {live.thumbnail && <img src={live.thumbnail} alt="" width="1280" height="720" />}
+          {live.aoVivo && <span class="lc-badge">AO VIVO</span>}
+        </div>
+        <div class="lc-pbar">
+          <h1>{tituloLive}</h1>
+          <a class="lc-ib" href={live.url ?? "https://www.youtube.com/@OMercadoTV"} rel="noopener noreferrer">Abrir no YouTube</a>
+          <a class="lc-ib" href="/tv">Tela cheia</a>
+        </div>
+        <div class="lc-chs">
+          {channels.map((canal) =>
+            canal.habilitado ? (
+              <a href="/tv" class={canal.id === "petroleo" ? "on" : ""}>
+                <span class="lc-soon">CANAL {canal.numero}</span>
+                <span>
+                  <small>CANAL {canal.numero}</small>
+                  <b>{canal.nome}</b>
+                </span>
+              </a>
+            ) : (
+              <p>
+                <span class="lc-soon">EM BREVE</span>
+                <span>
+                  <small>CANAL {canal.numero}</small>
+                  <b>{canal.nome}</b>
+                </span>
+              </p>
+            ),
+          )}
+        </div>
       </div>
-    </section>
-  </div>
-
-  <AdSlot id="home-topo" />
-
-  <section class="mx-auto max-w-[1440px] px-3 py-4">
-    <header class="mb-3 flex items-end justify-between border-b border-line pb-2">
-      <h2 class="text-[13px] font-bold uppercase tracking-wide">Principais do dia</h2>
-      <p class="text-[11px] text-muted">A mais recente de cada editoria</p>
-    </header>
-    <NewsList itens={principais} slot="principais" denso limite={8} />
-  </section>
-
-  <section class="mx-auto max-w-[1440px] px-3 py-4" id="mercados">
-    <header class="mb-3 border-b border-line pb-2">
-      <h2 class="text-[13px] font-bold uppercase tracking-wide">Panorama dos mercados</h2>
-      <p class="mt-1 text-[12px] text-muted">Índices e commodities no widget da TradingView. A marca deles permanece no painel.</p>
-    </header>
-    <TradingView
-      script="embed-widget-market-overview.js"
-      altura="460px"
-      rotulo="Panorama TradingView. Ações e índices podem ter atraso exigido pelas bolsas."
-      config={{
-        colorTheme: "dark",
-        dateRange: "12M",
-        showChart: true,
-        locale: "br",
-        width: "100%",
-        height: "460",
-        isTransparent: true,
-        showSymbolLogo: false,
-        tabs: [
-          {
-            title: "Índices",
-            symbols: [
-              { s: "BMFBOVESPA:IBOV", d: "Ibovespa" },
-              { s: "SP:SPX", d: "S&P 500" },
-              { s: "NASDAQ:IXIC", d: "Nasdaq" },
-              { s: "DJ:DJI", d: "Dow Jones" },
-            ],
-          },
-          {
-            title: "Commodities",
-            symbols: [
-              { s: "TVC:UKOIL", d: "Brent" },
-              { s: "TVC:USOIL", d: "WTI" },
-              { s: "TVC:GOLD", d: "Ouro" },
-            ],
-          },
-        ],
-      }}
-    />
-    <div class="mt-4">
-      <NewsList itens={porCategoria("mercados", 6)} slot="mercados" limite={6} />
+      <aside class="lc-lb" aria-label="Na imprensa">
+        <div style="padding:16px 18px;border-bottom:1px solid #222">
+          <span style="color:#e10600;font:800 11px/1 Montserrat,sans-serif;letter-spacing:.12em">NA IMPRENSA</span>
+          <h2>Manchetes de outros veículos</h2>
+          <p style="color:#8a8a8a;font-size:12px;margin-top:6px">Link externo. Não é matéria do O Mercado TV.</p>
+        </div>
+        <div style="overflow:auto">
+          {imprensa.map((item) => (
+            <a class="lc-lbi" href={item.url} target="_blank" rel="nofollow noopener noreferrer">
+              <time datetime={item.publicadoEm}>{horaDeIso(item.publicadoEm)}</time>
+              <p>{item.titulo}</p>
+            </a>
+          ))}
+        </div>
+      </aside>
     </div>
   </section>
 
-  <AdSlot id="home-meio" />
+  <div class="lc-wrap">
+    <div class="lc-sech"><h2>Destaques</h2><small>reportagens do O Mercado TV</small></div>
+    <p class="lc-card" style="padding:18px">Nenhuma reportagem própria publicada. Os rascunhos de exemplo não entram no ar.</p>
 
-  {faixas.map((faixa) => (
-    <section class="mx-auto max-w-[1440px] px-3 py-4">
-      <header class="mb-3 flex items-center justify-between border-b border-line pb-2">
-        <h2 class="text-[13px] font-bold uppercase tracking-wide">{rotuloCategoria[faixa.id]}</h2>
-        <a href={faixa.href} class="text-[11px] font-semibold uppercase text-muted">Ver todas</a>
-      </header>
-      <NewsList itens={porCategoria(faixa.id, 4)} slot={faixa.id} limite={4} />
-    </section>
-  ))}
+    <div class="lc-sech"><h2>Equipe</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+      {autores.map((autor) => (
+        <a class="lc-card" href={`/autor/${autor.slug}`} style="padding:16px">
+          <img src={autor.fotoAssinatura} alt={autor.alt} width="80" height="80" style="width:80px;height:80px;object-fit:cover" />
+          <h3>{autor.nomeExibido}</h3>
+          <p class="lc-by">{autor.editorias.join(", ")}</p>
+        </a>
+      ))}
+    </div>
 
-  <section class="mx-auto max-w-[1440px] px-3 py-4" id="calendario">
-    <header class="mb-3 border-b border-line pb-2">
-      <h2 class="text-[13px] font-bold uppercase tracking-wide">Calendário econômico</h2>
-    </header>
-    <TradingView
-      script="embed-widget-events.js"
-      altura="480px"
-      rotulo="Calendário econômico da TradingView. Os números do evento são deles, não uma base nossa."
-      config={{
-        width: "100%",
-        height: "480",
-        isTransparent: true,
-        locale: "br",
-        importanceFilter: "-1,0,1",
-        countryFilter: "br,us,eu,cn,gb",
-      }}
-    />
-    <p class="mt-2 text-[12px]"><a href="/calendario" class="font-semibold uppercase">Abrir o calendário</a></p>
-  </section>
+    <div class="lc-sech"><h2>Mercados</h2><small>coleta real · {cotacoes.geradoEm.slice(11, 16)} Brasília</small></div>
+    <div class="lc-mk">
+      <table>
+        <tbody>
+          {cotacoes.itens.map((item) => (
+            <tr>
+              <td>{item.nome}</td>
+              <td>{item.preco === null ? "indisponível" : formatPreco(item.preco, item.decimais)}</td>
+              <td class={item.variacaoPercentual !== null && item.variacaoPercentual < 0 ? "lc-dn" : "lc-up"}>
+                {item.variacaoPercentual === null ? "—" : formatPercentual(item.variacaoPercentual)}
+              </td>
+              <td>{item.fonte}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="lc-by" style="padding-bottom:10px">{cotacoes.aviso}</p>
+    </div>
 
-  <section class="mx-auto max-w-[1440px] px-3 py-4">
-    <header class="mb-3 border-b border-line pb-2">
-      <h2 class="text-[13px] font-bold uppercase tracking-wide">Vídeos do canal</h2>
-    </header>
-    {live.videoId ? (
-      <a href={live.url ?? "#"} class="block max-w-md border border-line" rel="noopener noreferrer">
-        <img src={live.thumbnail ?? ""} alt="" class="aspect-video w-full object-cover" />
-        <p class="px-3 py-2 text-[14px] font-semibold">{live.titulo}</p>
-        <p class="px-3 pb-3 text-[11px] text-muted">YouTube · {live.aoVivo ? "título indica ao vivo" : "entrada do feed"}</p>
-      </a>
-    ) : (
-      <p class="text-[13px] text-muted">O feed do canal não trouxe vídeo nesta coleta.</p>
-    )}
-  </section>
-
-  <section class="mx-auto max-w-[1440px] px-3 py-4">
-    <header class="mb-3 border-b border-line pb-2">
-      <h2 class="text-[13px] font-bold uppercase tracking-wide">Mais acessadas</h2>
-      <p class="mt-1 max-w-3xl text-[12px] text-muted">
-        Esta versão não mede audiência. A faixa mostra a manchete mais recente de cada editoria, não um ranking de cliques. O ranking entra com o Web Analytics da Cloudflare.
-      </p>
-    </header>
-    <NewsList itens={principais} slot="destaques" denso limite={8} />
-  </section>
-
-  <AdSlot id="mobile-rodape" />
+    <div class="lc-sech"><h2>Agenda</h2><small>FOMC · Federal Reserve · não é projeção nossa</small></div>
+    <div class="lc-cal">
+      <table>
+        <thead><tr><th>Fim</th><th>Reunião</th></tr></thead>
+        <tbody>
+          {proximas.map((item) => (
+            <tr>
+              <td>{item.fim.split("-").reverse().join("/")}</td>
+              <td>FOMC{item.projecoes ? " · com projeções" : ""}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
 </Base>

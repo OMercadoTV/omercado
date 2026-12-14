@@ -25,6 +25,8 @@ export const rotuloCategoria: Record<Categoria, string> = {
   criptomoedas: "Criptomoedas",
   investimentos: "Investimentos",
   negocios: "Negócios",
+  tecnologia: "Tecnologia",
+  curiosidades: "Curiosidades",
 };
 
 export function maisRecentes(limite = 12): NewsItem[] {

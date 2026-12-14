@@ -1,91 +1,26 @@
 ---
 import { navigation } from "../config/navigation.config.ts";
-import { sociaisVisiveis } from "../config/social.config.ts";
 
 const caminho = Astro.url.pathname;
-const sociais = sociaisVisiveis();
-
-function ativo(href: string): boolean {
-  if (href === "/") return caminho === "/";
-  return caminho === href || caminho.startsWith(`${href}/`);
-}
 ---
 
-<header class="order-1 max-w-full overflow-hidden border-b border-white/15 lg:order-2">
-  <div class="mx-auto flex max-w-[1440px] items-center gap-3 px-3 py-2.5">
-    <a href="/" class="shrink-0" aria-label="O Mercado TV, página inicial">
-      <img src="/logos/logo-horizontal.svg" alt="" width="220" height="24" class="h-6 w-auto max-w-[42vw] sm:h-7 sm:max-w-none" />
+<header class="lc-dark">
+  <div class="lc-wrap lc-hb">
+    <a href="/" aria-label="O Mercado TV">
+      <img src="/logos/logo-horizontal.svg" alt="" width="210" height="28" class="h-7 w-auto" />
     </a>
-    <a href="/tv" class="shrink-0 bg-live px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
-      AO VIVO
-    </a>
-    <p class="ml-auto hidden text-[11px] text-[#D9D9D9] xl:block">
-      <span data-clock>Horário de Brasília</span>
-    </p>
-    <div class="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
-      {sociais.map((item) => (
-        <a href={item.url} class="hidden text-[11px] font-semibold uppercase tracking-wide text-[#D9D9D9] hover:text-white sm:inline" rel="noopener noreferrer">
-          {item.nome}
-        </a>
-      ))}
-      <button type="button" data-theme-toggle class="border border-white/30 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide" aria-pressed="true">
-        Tema
-      </button>
-      <button type="button" class="border border-white/30 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide lg:hidden" data-menu-button aria-expanded="false" aria-controls="menu-mobile">
-        Menu
-      </button>
-    </div>
-  </div>
-  <nav class="mx-auto hidden max-w-[1440px] flex-wrap items-center gap-x-1 px-2 pb-2 lg:flex" aria-label="Seções">
-    {navigation.map((item) => (
-      <div class="group relative">
-        <a
-          href={item.href}
-          class:list={["block px-2 py-1.5 text-[12px] font-semibold uppercase tracking-wide", ativo(item.href) ? "text-white" : "text-[#D9D9D9] hover:text-white"]}
-          aria-current={ativo(item.href) ? "page" : undefined}
-        >
-          {item.label}
-        </a>
-        {item.children && (
-          <div class="absolute left-0 z-30 hidden min-w-44 border border-white/20 bg-black py-1 group-hover:block group-focus-within:block">
-            {item.children.map((filho) => (
-              <a href={filho.href} class="block px-3 py-1.5 text-[12px] text-[#D9D9D9] hover:bg-[#1A1A1A] hover:text-white">
-                {filho.label}
-              </a>
-            ))}
-          </div>
-        )}
-      </div>
-    ))}
-    <form action="/busca" method="get" role="search" class="ml-auto flex">
-      <label class="sr-only" for="busca-desktop">Buscar manchetes</label>
-      <input id="busca-desktop" name="q" type="search" placeholder="Buscar" class="w-36 border border-white/25 bg-black px-2 py-1 text-[12px] text-white placeholder:text-[#6B6B6B]" />
-    </form>
-  </nav>
-  <div id="menu-mobile" class="hidden border-t border-white/15 lg:hidden" data-menu-panel>
-    <form action="/busca" method="get" role="search" class="px-3 py-3">
-      <label class="sr-only" for="busca-mobile">Buscar manchetes</label>
-      <input id="busca-mobile" name="q" type="search" placeholder="Buscar manchetes" class="w-full border border-white/25 bg-black px-2 py-2 text-[14px] text-white" />
-    </form>
-    <ul class="px-2 pb-4">
+    <nav class="lc-nav" aria-label="Editorias">
       {navigation.map((item) => (
-        <li class="border-b border-white/10">
-          <a href={item.href} class="block px-2 py-2.5 text-[14px] font-semibold uppercase">{item.label}</a>
-          {item.children && (
-            <ul class="pb-2 pl-4">
-              {item.children.map((filho) => (
-                <li><a href={filho.href} class="block py-1 text-[13px] text-[#D9D9D9]">{filho.label}</a></li>
-              ))}
-            </ul>
-          )}
-        </li>
+        <a href={item.href} aria-current={caminho === item.href ? "page" : undefined}>{item.label}</a>
       ))}
-    </ul>
-    <div class="flex gap-3 px-4 pb-2">
-      {sociais.map((item) => (
-        <a href={item.url} class="text-[12px] font-semibold uppercase text-[#D9D9D9]" rel="noopener noreferrer">{item.nome}</a>
-      ))}
-    </div>
-    <p class="px-4 pb-4 text-[12px] text-[#D9D9D9]"><span data-clock>Horário de Brasília</span></p>
+    </nav>
+    <a class="lc-cta" href="/tv">Assista ao vivo</a>
+    <button type="button" class="lc-menu" data-menu-button aria-expanded="false" aria-controls="menu-c">Menu</button>
+  </div>
+  <div id="menu-c" class="hidden border-t border-white/15 px-4 py-3 lg:hidden" data-menu-panel>
+    {navigation.map((item) => (
+      <a href={item.href} class="block py-2 text-sm font-semibold uppercase text-white">{item.label}</a>
+    ))}
+    <a href="/equipe" class="block py-2 text-sm text-[#D9D9D9]">Equipe</a>
   </div>
 </header>

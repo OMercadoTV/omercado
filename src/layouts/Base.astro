@@ -2,9 +2,9 @@
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Ticker from "../components/Ticker.astro";
-import { institucional } from "../config/navigation.config.ts";
 import { site } from "../config/site.config.ts";
 import "../styles/global.css";
+import "../styles/proposta-c.css";
 
 interface Crumb {
   nome: string;
@@ -89,7 +89,7 @@ const trilha =
     <script type="application/ld+json" set:html={JSON.stringify(organizacao)} />
     {trilha && <script type="application/ld+json" set:html={JSON.stringify(trilha)} />}
   </head>
-  <body class="bg-canvas font-sans text-ink antialiased">
+  <body class="layout-c bg-canvas font-sans text-ink antialiased">
     <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus:text-black">
       Ir para o conteúdo
     </a>
@@ -102,7 +102,7 @@ const trilha =
     <main id="conteudo">
       <slot />
     </main>
-    <Footer links={institucional} />
+    <Footer />
     <script>
       import { iniciarRelogio } from "../client/clock.ts";
       import { iniciarMenu } from "../client/menu.ts";

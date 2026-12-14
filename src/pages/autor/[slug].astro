@@ -1,0 +1,39 @@
+---
+import { autores } from "../../data/autores.ts";
+import Base from "../../layouts/Base.astro";
+import { site } from "../../config/site.config.ts";
+
+export function getStaticPaths() {
+  return autores.map((autor) => ({ params: { slug: autor.slug }, props: { autor } }));
+}
+
+const { autor } = Astro.props;
+const pessoa = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: autor.nome,
+  honorificSuffix: autor.honorificSuffix,
+  jobTitle: autor.jobTitle,
+  description: autor.bio,
+  image: new URL(autor.foto, site.url).toString(),
+  url: new URL(`/autor/${autor.slug}`, site.url).toString(),
+  worksFor: { "@type": "Organization", name: site.nome, url: site.url },
+};
+---
+
+<Base title={autor.nomeExibido} description={autor.bio} path={`/autor/${autor.slug}`} crumbs={[{ nome: "Início", href: "/" }, { nome: autor.nomeExibido, href: `/autor/${autor.slug}` }]}>
+  <div class="lc-wrap" style="padding-top:28px;padding-bottom:40px">
+    <article class="lc-autor">
+      <img src={autor.foto} alt={autor.alt} width="800" height="800" />
+      <div>
+        <p class="lc-by">Redação</p>
+        <h1 style="font:800 36px/1.1 Montserrat,sans-serif;margin:8px 0">{autor.nomeExibido}</h1>
+        <p><strong>Cargo:</strong> {autor.cargo}</p>
+        <p style="margin-top:8px"><strong>Formação:</strong> {autor.formacao}</p>
+        <p style="margin-top:16px">{autor.bio}</p>
+        <p class="lc-by" style="margin-top:16px">Assina: {autor.editorias.join(", ")}</p>
+      </div>
+    </article>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(pessoa)} />
+</Base>
