@@ -1,0 +1,82 @@
+{
+  "geradoEm": "2026-12-14T16:48:53-03:00",
+  "fuso": "America/Sao_Paulo",
+  "aviso": "Cripto: Binance (dados públicos de mercado). Câmbio: AwesomeAPI; se falhar, PTAX de fechamento do Banco Central, com atraso e sem ser o câmbio de balcão. Índices e commodities não entram aqui: ficam no widget da TradingView.",
+  "itens": [
+    {
+      "id": "btc",
+      "nome": "Bitcoin",
+      "simbolo": "BTC",
+      "grupo": "cripto",
+      "preco": 46724.67,
+      "variacaoPercentual": -2.519,
+      "moeda": "USD",
+      "decimais": 2,
+      "fonte": "Binance",
+      "horaDaFonte": "2026-12-14T16:48:54-03:00",
+      "horaDaColeta": "2026-12-14T16:48:53-03:00",
+      "status": "ok",
+      "aviso": null
+    },
+    {
+      "id": "eth",
+      "nome": "Ethereum",
+      "simbolo": "ETH",
+      "grupo": "cripto",
+      "preco": 1445.36,
+      "variacaoPercentual": -2.162,
+      "moeda": "USD",
+      "decimais": 2,
+      "fonte": "Binance",
+      "horaDaFonte": "2026-12-14T16:48:54-03:00",
+      "horaDaColeta": "2026-12-14T16:48:53-03:00",
+      "status": "ok",
+      "aviso": null
+    },
+    {
+      "id": "sol",
+      "nome": "Solana",
+      "simbolo": "SOL",
+      "grupo": "cripto",
+      "preco": 56.93,
+      "variacaoPercentual": -1.573,
+      "moeda": "USD",
+      "decimais": 2,
+      "fonte": "Binance",
+      "horaDaFonte": "2026-12-14T16:48:53-03:00",
+      "horaDaColeta": "2026-12-14T16:48:53-03:00",
+      "status": "ok",
+      "aviso": null
+    },
+    {
+      "id": "usd",
+      "nome": "Dólar",
+      "simbolo": "USD/BRL",
+      "grupo": "cambio",
+      "preco": 5.7686,
+      "variacaoPercentual": 0.48600344905673193,
+      "moeda": "BRL",
+      "decimais": 4,
+      "fonte": "BCB PTAX",
+      "horaDaFonte": "2026-12-14T13:02:24-03:00",
+      "horaDaColeta": "2026-12-14T16:48:53-03:00",
+      "status": "fechamento",
+      "aviso": "PTAX de fechamento do Banco Central (venda). AwesomeAPI indisponível (HTTP 429)."
+    },
+    {
+      "id": "eur",
+      "nome": "Euro",
+      "simbolo": "EUR/BRL",
+      "grupo": "cambio",
+      "preco": 6.1961,
+      "variacaoPercentual": 0.06783055281900517,
+      "moeda": "BRL",
+      "decimais": 4,
+      "fonte": "BCB PTAX",
+      "horaDaFonte": "2026-12-14T13:02:24-03:00",
+      "horaDaColeta": "2026-12-14T16:48:53-03:00",
+      "status": "fechamento",
+      "aviso": "PTAX de fechamento do Banco Central (venda). AwesomeAPI indisponível (HTTP 429)."
+    }
+  ]
+}
