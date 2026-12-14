@@ -1,9 +1,27 @@
+export const LIMIAR_VOLTA = 0.4;
+
 export function deveReduzir(estado: {
   pronto: boolean;
   dispensado: boolean;
   visivel: boolean;
 }): boolean {
   return estado.pronto && !estado.dispensado && !estado.visivel;
+}
+
+export function slotVisivel(entrada: {
+  intersectionRatio: number;
+  intersectionRect: { height: number };
+  boundingClientRect: { height: number };
+  rootBounds: { height: number } | null;
+}): boolean {
+  if (entrada.intersectionRatio >= LIMIAR_VOLTA) return true;
+  const janela = entrada.rootBounds?.height ?? 0;
+  const caixa = entrada.boundingClientRect.height;
+  return (
+    janela > 0 &&
+    caixa > janela &&
+    entrada.intersectionRect.height >= janela * LIMIAR_VOLTA
+  );
 }
 
 function reduzMovimento(): boolean {
@@ -19,6 +37,17 @@ function botao(rotulo: string, nome: string): HTMLButtonElement {
   return el;
 }
 
+function sairDoPip(): void {
+  const doc = document as Document & {
+    pictureInPictureElement?: Element | null;
+    exitPictureInPicture?: () => Promise<void>;
+  };
+  if (!doc.pictureInPictureElement || !doc.exitPictureInPicture) return;
+  void doc.exitPictureInPicture().catch(() => {
+    /* o navegador já encerrou o PiP */
+  });
+}
+
 /** Move o mesmo nó do player para o canto, sem recriar o iframe. */
 export function ligarMiniPlayer(
   raiz: HTMLElement,
@@ -27,6 +56,7 @@ export function ligarMiniPlayer(
 ): void {
   let dispensado = false;
   let reduzido = false;
+  let visivel = true;
   const dock = document.createElement("div");
   dock.className = "omercado-mini";
   dock.hidden = true;
@@ -42,22 +72,12 @@ export function ligarMiniPlayer(
   dock.append(video, barra);
   document.body.append(dock);
 
-  const visivel = (): boolean => {
-    const rect = frame.getBoundingClientRect();
-    const altura = window.innerHeight;
-    if (rect.width <= 0 || rect.height <= 0) return true;
-    if (rect.bottom <= 0 || rect.top >= altura) return false;
-    // Player alto: reduz quando a maior parte já saiu por cima.
-    if (rect.top < 0 && rect.bottom < altura * 0.55) return false;
-    return true;
-  };
-
   const soltar = (): void => {
     if (!reduzido) return;
     frame.append(stage);
-    frame.style.minHeight = "";
-    dock.hidden = true;
     reduzido = false;
+    dock.hidden = true;
+    frame.style.minHeight = "";
   };
 
   const prender = (): void => {
@@ -70,16 +90,32 @@ export function ligarMiniPlayer(
   };
 
   const sincronizar = (): void => {
-    const reduzir = deveReduzir({
-      pronto: raiz.dataset.playerPronto === "1",
-      dispensado,
-      visivel: visivel(),
-    });
-    if (reduzir) prender();
-    else if (!dispensado) soltar();
+    if (visivel) {
+      soltar();
+      dispensado = false;
+      sairDoPip();
+      return;
+    }
+    if (
+      deveReduzir({
+        pronto: raiz.dataset.playerPronto === "1",
+        dispensado,
+        visivel: false,
+      })
+    ) {
+      prender();
+    }
   };
 
-  const observer = new IntersectionObserver(() => sincronizar());
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const entrada = entries[entries.length - 1];
+      if (!entrada) return;
+      visivel = slotVisivel(entrada);
+      sincronizar();
+    },
+    { threshold: [0, LIMIAR_VOLTA] },
+  );
   observer.observe(frame);
   raiz.addEventListener("omercado:player-pronto", sincronizar);
 
@@ -87,7 +123,6 @@ export function ligarMiniPlayer(
     dispensado = true;
     const ativo = document.activeElement;
     soltar();
-    observer.disconnect();
     dock.hidden = true;
     if (ativo instanceof Node && dock.contains(ativo)) {
       frame.tabIndex = -1;
