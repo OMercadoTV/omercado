@@ -98,7 +98,11 @@ async function responder(
   ctx: ExecutionContext,
 ): Promise<Response> {
   const url = new URL(request.url);
-  if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+  if (!url.pathname.startsWith("/api/")) {
+    const asset = await env.ASSETS.fetch(request);
+    if (!url.hostname.endsWith(".workers.dev")) return asset;
+    return marcarPreview(asset);
+  }
 
   const armazenamento = caches as CacheStorage & { default?: Cache };
   const cache = armazenamento.default ?? (await caches.open("omercado"));
@@ -283,6 +287,27 @@ async function agenda(cron: string, env: Env): Promise<void> {
     await gravarSeMudou(env, "live", live);
     await gravarSeMudou(env, "indicadores", indicadores);
   }
+}
+
+function marcarPreview(resposta: Response): Response {
+  const headers = new Headers(resposta.headers);
+  headers.set("x-robots-tag", "noindex, nofollow");
+  const marcada = new Response(resposta.body, {
+    status: resposta.status,
+    statusText: resposta.statusText,
+    headers,
+  });
+  const tipo = headers.get("content-type") ?? "";
+  if (!tipo.includes("text/html")) return marcada;
+  return new HTMLRewriter()
+    .on("head", {
+      element(elemento) {
+        elemento.append('<meta name="robots" content="noindex, nofollow">', {
+          html: true,
+        });
+      },
+    })
+    .transform(marcada);
 }
 
 function dispositivo(request: Request): string {
