@@ -2,7 +2,15 @@
 
 A contagem não usa cookie. O navegador manda um POST para `/api/evento` com a página e a referência. O clique de banner passa por `/api/clique` e só redireciona se o destino estiver em `src/data/banners.json`. O Worker grava um ponto no Workers Analytics Engine, se o binding `ANALYTICS` existir. País, estado e cidade vêm de `request.cf`. O IP não é guardado.
 
-O dataset se chama `omercado_eventos`. Ele está no `wrangler.jsonc`. No primeiro deploy a Cloudflare cria o dataset no plano Free (100 mil pontos gravados e 10 mil consultas por dia). Não marque nenhum produto pago.
+O dataset previsto se chama `omercado_eventos`. O plano Free inclui 100 mil pontos gravados e 10 mil consultas por dia. Não marque nenhum produto pago.
+
+O binding **não está** no `wrangler.jsonc`. O Workers Builds desta conta recusou o deploy quando ele foi adicionado (o erro habitual é o código 10089, Analytics Engine ainda não habilitado no painel). Sem o binding o site publica, o POST responde 204 e nenhum ponto é gravado. Quando o painel permitir, acrescente isto no topo e de novo dentro de `previews`:
+
+```jsonc
+"analytics_engine_datasets": [
+  { "binding": "ANALYTICS", "dataset": "omercado_eventos" }
+]
+```
 
 ## Relatório
 
