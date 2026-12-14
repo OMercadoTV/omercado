@@ -1,0 +1,6 @@
+---
+import PaginaSecao from "../components/PaginaSecao.astro";
+import { porCategoria } from "../data/portal.ts";
+---
+
+<PaginaSecao titulo="Tecnologia" descricao="Inteligência artificial e tecnologia na imprensa. Reportagem própria desta editoria ainda não foi publicada." path="/tecnologia" itens={porCategoria("tecnologia", 20)} slot="tecnologia" />

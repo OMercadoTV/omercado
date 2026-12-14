@@ -5,48 +5,24 @@ export interface NavItem {
 }
 
 export const navigation: NavItem[] = [
-  { label: "Início", href: "/" },
-  { label: "TV ao Vivo", href: "/tv" },
-  { label: "Últimas Notícias", href: "/noticias" },
-  {
-    label: "Mercados",
-    href: "/mercados",
-    children: [
-      { label: "Panorama", href: "/mercados" },
-      { label: "Câmbio", href: "/mercados#cambio" },
-      { label: "Índices", href: "/mercados#indices" },
-      { label: "Commodities", href: "/mercados#commodities" },
-    ],
-  },
-  {
-    label: "Economia",
-    href: "/economia",
-    children: [
-      { label: "Brasil", href: "/economia" },
-      { label: "Indicadores", href: "/economia#indicadores" },
-    ],
-  },
+  { label: "Mercados", href: "/mercados" },
+  { label: "Economia", href: "/economia" },
   { label: "Política", href: "/politica" },
   { label: "Internacional", href: "/internacional" },
-  {
-    label: "Criptomoedas",
-    href: "/criptomoedas",
-    children: [
-      { label: "Cotações", href: "/criptomoedas" },
-      { label: "Medo e ganância", href: "/criptomoedas#medo-e-ganancia" },
-    ],
-  },
+  { label: "Criptomoedas", href: "/criptomoedas" },
   { label: "Investimentos", href: "/investimentos" },
   { label: "Negócios", href: "/negocios" },
-  { label: "Calendário Econômico", href: "/calendario" },
-  { label: "Ferramentas", href: "/ferramentas" },
+  { label: "Tecnologia", href: "/tecnologia" },
+  { label: "Curiosidades", href: "/curiosidades" },
 ];
 
 export const institucional = [
   { label: "Quem somos", href: "/quem-somos" },
+  { label: "Equipe", href: "/equipe" },
   { label: "Contato", href: "/contato" },
   { label: "Anuncie conosco", href: "/anuncie" },
   { label: "Política editorial", href: "/politica-editorial" },
+  { label: "Expediente", href: "/expediente" },
   { label: "Correções", href: "/correcoes" },
   { label: "Transparência", href: "/transparencia" },
   { label: "Aviso de riscos", href: "/aviso-de-riscos" },

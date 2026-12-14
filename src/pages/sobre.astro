@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config/site.config.ts";
+---
+
+<Base title="Sobre" description={site.descricao} path="/sobre" crumbs={[{ nome: "Início", href: "/" }, { nome: "Sobre", href: "/sobre" }]}>
+  <article class="lc-wrap" style="padding:32px 28px 48px;max-width:760px">
+    <h1 style="font:800 36px/1.1 Montserrat,sans-serif">Sobre</h1>
+    <p style="margin-top:16px">{site.slogan}</p>
+    <p style="margin-top:12px">O portal publica reportagem própria e, à parte, aponta manchetes de outros veículos na seção Na imprensa. A TV retransmite o canal @OMercadoTV pelo embed do YouTube. Não hospedamos o vídeo.</p>
+    <p style="margin-top:12px">CNPJ e endereço: a preencher. Contato: a página <a href="/contato">Fale com a redação</a> indica o canal público enquanto o e-mail não é publicado.</p>
+  </article>
+</Base>

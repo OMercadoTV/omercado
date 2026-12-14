@@ -7,6 +7,8 @@ export const CATEGORIAS = [
   "criptomoedas",
   "investimentos",
   "negocios",
+  "tecnologia",
+  "curiosidades",
 ] as const;
 
 export type Categoria = (typeof CATEGORIAS)[number];

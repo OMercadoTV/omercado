@@ -1,52 +1,19 @@
 ---
-import { instrumentosTradingView } from "../config/markets.config.ts";
 import { cotacoes } from "../data/portal.ts";
-import { formatPercentual, formatPreco, horaDeIso } from "../utils/format.ts";
-import TradingView from "./TradingView.astro";
-
-const faixa = cotacoes.itens;
-const tv = instrumentosTradingView().map((item) => ({
-  proName: item.tvSymbol ?? item.codigo,
-  title: item.nome,
-}));
-const duplicada = [...faixa, ...faixa];
+import { formatPercentual, formatPreco } from "../utils/format.ts";
 ---
 
-<section class="w-full max-w-full overflow-hidden border-b border-white/15 bg-black text-white" aria-label="Cotações">
-  <div class="flex items-stretch">
-    <button type="button" data-ticker-prev class="shrink-0 border-r border-white/15 px-2 text-sm" aria-label="Cotações anteriores">‹</button>
-    <div class="ticker-viewport min-w-0 flex-1" data-ticker-viewport>
-      <div class="ticker-track flex w-max" data-ticker-track>
-        {duplicada.map((item) => (
-          <div class="flex shrink-0 items-baseline gap-2 border-r border-white/10 px-3 py-2 text-[12px]" data-quote={item.id}>
-            <span class="font-semibold">{item.nome}</span>
-            <span data-field="preco">
-              {item.preco === null ? "indisponível" : formatPreco(item.preco, item.decimais)}
-            </span>
-            <span data-field="var" class="tabular-nums">
-              {item.variacaoPercentual === null ? "" : `${item.variacaoPercentual < 0 ? "↓" : item.variacaoPercentual > 0 ? "↑" : "→"} ${formatPercentual(item.variacaoPercentual)}`}
-            </span>
-            <time data-field="hora" datetime={item.horaDaFonte ?? item.horaDaColeta ?? ""}>{horaDeIso(item.horaDaFonte ?? item.horaDaColeta)}</time>
-            {item.status !== "ok" && <span class="text-[10px] uppercase text-[#D9D9D9]" data-field="status">{item.status === "fechamento" ? "fechamento" : item.status === "atrasado" ? "atrasado" : "indisponível"}</span>}
-          </div>
-        ))}
-      </div>
-    </div>
-    <button type="button" data-ticker-next class="shrink-0 border-l border-white/15 px-2 text-sm" aria-label="Próximas cotações">›</button>
+<div class="lc-tick lc-dark" aria-label="Cotações">
+  <div class="lc-wrap">
+    {cotacoes.itens.map((item) => (
+      <span class="lc-tk" data-quote={item.id}>
+        {item.nome}
+        <b>{item.preco === null ? "indisponível" : formatPreco(item.preco, item.decimais)}</b>
+        {item.variacaoPercentual !== null && (
+          <span class={item.variacaoPercentual < 0 ? "lc-dn" : "lc-up"}>{formatPercentual(item.variacaoPercentual)}</span>
+        )}
+      </span>
+    ))}
+    <span class="lc-tk">Índices e commodities no painel da página de mercados · fonte própria só em cripto e câmbio</span>
   </div>
-  <div class="border-t border-white/10">
-    <TradingView
-      script="embed-widget-tickers.js"
-      config={{
-        symbols: tv,
-        showSymbolLogo: false,
-        isTransparent: true,
-        locale: "br",
-      }}
-      rotulo="Ibovespa, S&P 500, Nasdaq, Dow Jones, Brent, WTI e ouro via TradingView. Bolsa e commodity podem ter atraso."
-    />
-  </div>
-  <p class="px-3 py-1 text-[10px] leading-snug text-[#D9D9D9]" data-quotes-updated>
-    Atualizado {cotacoes.geradoEm.slice(11, 16)} (Brasília). Cripto na Binance. Câmbio na AwesomeAPI ou, se ela falhar, PTAX de fechamento.
-  </p>
-</section>
+</div>
