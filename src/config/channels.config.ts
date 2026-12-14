@@ -17,27 +17,8 @@ export interface ChannelConfig {
 
 export const channels: ChannelConfig[] = [
   {
-    id: "omercado",
-    numero: 1,
-    nome: "O Mercado TV",
-    descricao: "Transmissão principal do canal @OMercadoTV.",
-    habilitado: true,
-    youtubeChannelId: "UCbtfOP488HF3TZtYUhJSXIw",
-    usarLiveDetectada: true,
-    videoIdFallback: "m7zcRfHuxyI",
-  },
-  {
-    id: "bitcoin",
-    numero: 2,
-    nome: "Bitcoin ao Vivo",
-    descricao:
-      "URL ainda não definida. O canal fica oculto até o campo videoUrl ou videoIdFallback ser preenchido.",
-    habilitado: false,
-    videoUrl: "",
-  },
-  {
     id: "petroleo",
-    numero: 3,
+    numero: 1,
     nome: "Petróleo ao Vivo",
     descricao: "Petróleo (BRENT) ao vivo 24/7.",
     habilitado: true,
@@ -45,6 +26,20 @@ export const channels: ChannelConfig[] = [
     usarLiveDetectada: true,
     tituloContem: ["petroleo", "brent"],
     videoIdFallback: "m7zcRfHuxyI",
+  },
+  {
+    id: "omercado",
+    numero: 2,
+    nome: "O Mercado TV",
+    descricao: "Em breve.",
+    habilitado: false,
+  },
+  {
+    id: "bitcoin",
+    numero: 3,
+    nome: "Bitcoin ao Vivo",
+    descricao: "Em breve.",
+    habilitado: false,
   },
 ];
 

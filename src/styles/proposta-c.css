@@ -295,7 +295,7 @@ body.layout-c a {
   margin-top: 16px;
 }
 .lc-chs a,
-.lc-chs p {
+.lc-chs button {
   display: grid;
   grid-template-columns: 112px 1fr;
   gap: 12px;
@@ -305,6 +305,16 @@ body.layout-c a {
   padding: 8px;
   color: #bbb;
   margin: 0;
+}
+.lc-chs button {
+  width: 100%;
+  appearance: none;
+  text-align: left;
+  font: inherit;
+  cursor: default;
+}
+.lc-chs button:disabled {
+  opacity: 1;
 }
 .lc-chs .on {
   border-color: #fff;
