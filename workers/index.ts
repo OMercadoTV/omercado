@@ -3,7 +3,6 @@ import {
   coletarCotacoes,
   coletarIndicadores,
   coletarLive,
-  coletarLoteNoticias,
 } from "../src/services/collect.ts";
 import type {
   HomePayload,
@@ -66,31 +65,17 @@ async function gravarSeMudou(
   await env.OMERCADO_KV.put(chave, proximo);
 }
 
-async function gravarHistorico(
-  env: Env,
-  noticias: NewsSnapshot,
-): Promise<void> {
-  const db = env.DB;
-  if (!db) return;
-  const statements = noticias.itens
-    .slice(0, 40)
-    .map((item) =>
-      db
-        .prepare(
-          "INSERT OR IGNORE INTO noticias (id, titulo, fonte_id, url, publicado_em, coletado_em, categoria) VALUES (?, ?, ?, ?, ?, ?, ?)",
-        )
-        .bind(
-          item.id,
-          item.titulo,
-          item.fonteId,
-          item.url,
-          item.publicadoEm,
-          item.coletadoEm,
-          item.categoria,
-        ),
-    );
-  if (statements.length) await db.batch(statements);
-}
+const semManchetes: NewsSnapshot = {
+  geradoEm: "",
+  fuso: "America/Sao_Paulo",
+  aviso: "O portal não republica manchetes de outros veículos.",
+  itens: [],
+  fontes: [],
+  cursor: 0,
+  falhasSeguidas: {},
+  pausaAteCiclo: {},
+  ciclo: 0,
+};
 
 async function responder(
   request: Request,
@@ -115,11 +100,7 @@ async function responder(
     "cotacoes",
     "/api/cotacoes.json",
   );
-  const noticias = await lerChave<NewsSnapshot>(
-    env,
-    "noticias",
-    "/api/noticias.json",
-  );
+  const noticias = semManchetes;
   const live = await lerChave<LiveSnapshot>(env, "live", "/api/live.json");
   const indicadores = await lerChave<IndicatorsSnapshot>(
     env,
@@ -256,17 +237,6 @@ async function agenda(cron: string, env: Env): Promise<void> {
     );
     const cotacoes = await coletarCotacoes(agora, anterior?.itens ?? []);
     await gravarSeMudou(env, "cotacoes", cotacoes);
-    return;
-  }
-  if (cron === "*/10 * * * *") {
-    const anterior = await lerChave<NewsSnapshot>(
-      env,
-      "noticias",
-      "/api/noticias.json",
-    );
-    const noticias = await coletarLoteNoticias(anterior, agora);
-    await gravarSeMudou(env, "noticias", noticias);
-    await gravarHistorico(env, noticias);
     return;
   }
   if (cron === "0 * * * *") {

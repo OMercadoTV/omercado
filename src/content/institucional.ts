@@ -92,7 +92,7 @@ export const paginas: PaginaInstitucional[] = [
       {
         texto: [
           "O portal é informativo. Nada aqui é oferta, recomendação ou consultoria de investimento.",
-          "Manchetes, marcas e textos integrais pertencem aos veículos de origem. O Mercado TV mostra título, fonte e o link. Resumo curto só aparece quando a fonte autoriza e o feed traz o texto.",
+          "O Mercado TV não republica manchete, resumo nem link de feed de outro veículo. O que está no site foi escrito pela redação.",
           "Cotações de cripto vêm da Binance. Câmbio vem da AwesomeAPI ou, se ela falhar, da PTAX de fechamento do Banco Central. Índices e commodities aparecem em widgets da TradingView, com o atraso e a marca deles.",
           "O serviço pode ficar indisponível. Não há SLA nesta versão gratuita.",
         ],
@@ -106,9 +106,8 @@ export const paginas: PaginaInstitucional[] = [
     blocos: [
       {
         texto: [
-          "A home e as editorias são montadas por um agregador. Ele lê feeds RSS ligados em news-sources.config.ts, tira HTML, converte o horário para Brasília, remove duplicata de URL ou de título e classifica por palavras do título.",
-          "Não reescrevemos a matéria e não furamos paywall. Valor, Bloomberg e Financial Times entram só com título e link.",
-          "Agência Brasil e Federal Reserve podem ter um trecho curto porque a licença consultada permite o uso com crédito. As outras fontes ficam em título e link até os termos serem lidos.",
+          "A home e as editorias listam só reportagem escrita pela redação do O Mercado TV.",
+          "Cotações, índices em widget e a agenda oficial não são notícia de terceiros: são dados, com a fonte ao lado.",
           "Um dado que não veio da fonte não é preenchido. O espaço mostra indisponível ou o último valor com o horário.",
         ],
       },
@@ -122,7 +121,7 @@ export const paginas: PaginaInstitucional[] = [
       {
         texto: [
           "Se um título, uma categoria ou uma cotação estiver errada, o caminho é o contato do portal. O e-mail ainda não foi publicado; até lá, o canal público é o YouTube @OMercadoTV.",
-          "Correção de matéria de terceiro é feita no veículo original. Aqui dá para tirar uma fonte do agregador desligando o item em news-sources.config.ts.",
+          "Correção de reportagem nossa é pedida pelo contato do portal e registrada nesta página quando houver.",
           "Esta página não lista correções anteriores porque ainda não houve nenhuma registrada.",
         ],
       },
@@ -135,7 +134,7 @@ export const paginas: PaginaInstitucional[] = [
     blocos: [
       {
         texto: [
-          "Automático: leitura dos feeds, deduplicação, fuso de Brasília, preços de BTC, ETH e SOL na Binance, câmbio na AwesomeAPI com reserva na PTAX, Selic meta na série 432 do Banco Central, índice de medo e ganância da alternative.me e o ID do vídeo no feed Atom do YouTube.",
+          "Automático: preços de cripto na CoinGecko (com reserva na Binance), câmbio na AwesomeAPI com reserva na PTAX, Selic, CDI, IPCA e Focus no Banco Central, índice de medo e ganância da alternative.me e o ID do vídeo no feed do YouTube. Não há leitura de feed de notícia de outros veículos.",
           "Widget, no navegador de quem visita: índices, commodities, gráfico e calendário econômico da TradingView. O portal não extrai esses números para uma base própria.",
           "Não feito: recomendação de investimento, conta de usuário, paywall, notícia inventada, cotação simulada e medição de audiência.",
           "O uso comercial dos widgets da TradingView e o termo da Binance para exibir preço em site com anúncio não foram confirmados por escrito. Estão registrados como pendência em docs/MARKETS.md.",

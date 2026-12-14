@@ -5,17 +5,10 @@ import {
   coinGeckoUrl,
   instrumentosProprios,
 } from "../config/markets.config.ts";
-import {
-  fontesHabilitadas,
-  type NewsSource,
-  newsCollection,
-} from "../config/news-sources.config.ts";
 import type {
   IndicadorPonto,
   IndicatorsSnapshot,
   LiveSnapshot,
-  NewsItem,
-  NewsSnapshot,
   Quote,
   QuotesSnapshot,
 } from "../types/index.ts";
@@ -27,7 +20,6 @@ import {
   pontoSelic,
 } from "./indicators.ts";
 import { liveDoFeed } from "./live.ts";
-import { fonteEmPausa, ingestFeedXml, montarSnapshot } from "./news.ts";
 import {
   cotacaoAwesome,
   cotacaoBinance,
@@ -244,93 +236,6 @@ async function ptaxRecente(
   const primeiro = achados[0];
   if (!primeiro) return null;
   return { ...primeiro, anterior: achados[1]?.venda ?? null };
-}
-
-export async function coletarLoteNoticias(
-  anterior: NewsSnapshot | null,
-  agora: Date,
-): Promise<NewsSnapshot> {
-  const habilitadas = fontesHabilitadas();
-  const ciclo = (anterior?.ciclo ?? 0) + 1;
-  let index = anterior?.cursor ?? 0;
-  const lote: NewsSource[] = [];
-  let guard = 0;
-  while (lote.length < newsCollection.lote && guard < habilitadas.length) {
-    const source = habilitadas[index % habilitadas.length];
-    index += 1;
-    guard += 1;
-    if (!source || fonteEmPausa(anterior, source.id, ciclo)) continue;
-    lote.push(source);
-  }
-  const incoming: NewsItem[] = [];
-  const runs: {
-    source: NewsSource;
-    result: Awaited<ReturnType<typeof ingestFeedXml>>;
-  }[] = [];
-  for (const source of lote) {
-    const resposta = await fetchText(source.url);
-    const result = resposta.ok
-      ? await ingestFeedXml(
-          resposta.body,
-          source,
-          agora,
-          newsCollection.maxItensWorker,
-        )
-      : {
-          itens: [],
-          ok: false,
-          erro: resposta.status
-            ? `HTTP ${resposta.status}`
-            : resposta.body.slice(0, 160),
-        };
-    runs.push({ source, result });
-    if (result.ok) incoming.push(...result.itens);
-  }
-  const cursor = habilitadas.length ? index % habilitadas.length : 0;
-  return montarSnapshot(anterior, incoming, runs, agora, cursor);
-}
-
-export async function coletarTodasNoticias(
-  anterior: NewsSnapshot | null,
-  agora: Date,
-): Promise<NewsSnapshot> {
-  const habilitadas = fontesHabilitadas();
-  const incoming: NewsItem[] = [];
-  const runs: {
-    source: NewsSource;
-    result: Awaited<ReturnType<typeof ingestFeedXml>>;
-  }[] = [];
-  let cursor = 0;
-  const fila = [...habilitadas];
-  while (fila.length) {
-    const lote = fila.splice(0, 4);
-    const resultados = await Promise.all(
-      lote.map(async (source) => {
-        const resposta = await fetchText(source.url);
-        const result = resposta.ok
-          ? await ingestFeedXml(
-              resposta.body,
-              source,
-              agora,
-              newsCollection.maxItensPorFonte,
-            )
-          : {
-              itens: [],
-              ok: false,
-              erro: resposta.status
-                ? `HTTP ${resposta.status}`
-                : resposta.body.slice(0, 160),
-            };
-        return { source, result };
-      }),
-    );
-    for (const run of resultados) {
-      runs.push(run);
-      if (run.result.ok) incoming.push(...run.result.itens);
-    }
-    cursor = (cursor + lote.length) % Math.max(habilitadas.length, 1);
-  }
-  return montarSnapshot(anterior, incoming, runs, agora, cursor);
 }
 
 export async function coletarLive(

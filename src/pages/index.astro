@@ -1,17 +1,16 @@
 ---
 import { channels } from "../config/channels.config.ts";
 import { autorPorSlug } from "../data/autores.ts";
-import { live, maisRecentes } from "../data/portal.ts";
+import { live } from "../data/portal.ts";
 import calendario from "../data/calendario-oficial.json";
 import { cotacoes } from "../data/portal.ts";
 import BannerRotator from "../components/BannerRotator.astro";
 import Base from "../layouts/Base.astro";
 import { materiasPublicadas, rotuloEditoria } from "../lib/materias.ts";
-import { formatPercentual, formatPreco, horaDeIso } from "../utils/format.ts";
+import { formatPercentual, formatPreco } from "../utils/format.ts";
 
 const destaques = await materiasPublicadas();
 
-const imprensa = maisRecentes(8);
 const proximas = calendario.fomc.reunioes.filter((item) => item.fim >= "2026-12-14").slice(0, 6);
 const tituloLive = live.titulo ?? "Transmissão do canal";
 ---
@@ -69,21 +68,6 @@ const tituloLive = live.titulo ?? "Transmissão do canal";
           )}
         </div>
       </div>
-      <aside class="lc-lb" aria-label="Na imprensa">
-        <div style="padding:16px 18px;border-bottom:1px solid #222">
-          <span style="color:#e10600;font:800 11px/1 Montserrat,sans-serif;letter-spacing:.12em">NA IMPRENSA</span>
-          <h2>Manchetes de outros veículos</h2>
-          <p style="color:#8a8a8a;font-size:12px;margin-top:6px">Link externo. Não é matéria do O Mercado TV.</p>
-        </div>
-        <div style="overflow:auto">
-          {imprensa.map((item) => (
-            <a class="lc-lbi" href={item.url} target="_blank" rel="nofollow noopener noreferrer">
-              <time datetime={item.publicadoEm}>{horaDeIso(item.publicadoEm)}</time>
-              <p>{item.titulo}</p>
-            </a>
-          ))}
-        </div>
-      </aside>
     </div>
   </section>
 

@@ -4,7 +4,6 @@ import {
   coletarCotacoes,
   coletarIndicadores,
   coletarLive,
-  coletarTodasNoticias,
 } from "../src/services/collect.ts";
 import type {
   HomePayload,
@@ -43,12 +42,25 @@ const indicadoresAnterior = ler<IndicatorsSnapshot>(
   resolve(dataDir, "indicadores.json"),
 );
 
-const [cotacoes, noticias, live, indicadores] = await Promise.all([
+const [cotacoes, live, indicadores] = await Promise.all([
   coletarCotacoes(agora, cotacoesAnterior?.itens ?? []),
-  coletarTodasNoticias(noticiasAnterior, agora),
   coletarLive(agora, liveAnterior),
   coletarIndicadores(agora, indicadoresAnterior),
 ]);
+const noticias: NewsSnapshot = noticiasAnterior ?? {
+  geradoEm: "",
+  fuso: "America/Sao_Paulo",
+  aviso: "O portal não republica manchetes de outros veículos.",
+  itens: [],
+  fontes: [],
+  cursor: 0,
+  falhasSeguidas: {},
+  pausaAteCiclo: {},
+  ciclo: 0,
+};
+noticias.itens = [];
+noticias.fontes = [];
+noticias.aviso = "O portal não republica manchetes de outros veículos.";
 
 const home: HomePayload = {
   geradoEm: noticias.geradoEm,
