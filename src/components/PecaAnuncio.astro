@@ -1,0 +1,21 @@
+---
+import type { Banner } from "../data/banners.ts";
+
+interface Props {
+  item: Banner;
+}
+
+const { item } = Astro.props;
+const frases = item.frases ?? [item.anunciante];
+const formato = item.formato ?? "728x90";
+const marca = item.marca ?? "geral";
+---
+
+<span class={`om-ad om-ad-${formato} om-ad-${marca}`}>
+  <span class="om-ad-tag">{item.exemplo ? "Publicidade · exemplo" : "Publicidade"}</span>
+  <span class="om-ad-frames">
+    {frases.map((frase) => (
+      <span class="om-ad-frame">{frase}</span>
+    ))}
+  </span>
+</span>

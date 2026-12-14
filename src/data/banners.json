@@ -1,5 +1,81 @@
 {
+  "exemplosCripto": true,
   "banners": [
+    {
+      "id": "vellora-topo",
+      "espaco": "topo",
+      "anunciante": "Vellora Wallet",
+      "href": "https://appvellora.com/",
+      "imagem": null,
+      "alt": "Publicidade da Vellora Wallet",
+      "inicio": "2026-01-01",
+      "fim": "2027-12-31",
+      "exemplo": true,
+      "ativo": true,
+      "formato": "728x90",
+      "marca": "vellora",
+      "frases": ["Vellora Wallet", "Carteira de cripto", "Para o dia a dia"]
+    },
+    {
+      "id": "bingx-billboard",
+      "espaco": "meio",
+      "anunciante": "BingX",
+      "href": "https://bingx.com/",
+      "imagem": null,
+      "alt": "Publicidade da BingX",
+      "inicio": "2026-01-01",
+      "fim": "2027-12-31",
+      "exemplo": true,
+      "ativo": true,
+      "formato": "970x250",
+      "marca": "bingx",
+      "frases": ["BingX", "Exchange de cripto", "Compre e venda"]
+    },
+    {
+      "id": "bingx-meio",
+      "espaco": "meio",
+      "anunciante": "BingX",
+      "href": "https://bingx.com/",
+      "imagem": null,
+      "alt": "Publicidade da BingX",
+      "inicio": "2026-01-01",
+      "fim": "2027-12-31",
+      "exemplo": true,
+      "ativo": true,
+      "formato": "728x90",
+      "marca": "bingx",
+      "frases": ["BingX", "Exchange de cripto", "Compre e venda"]
+    },
+    {
+      "id": "vellora-lateral",
+      "espaco": "lateral",
+      "anunciante": "Vellora Wallet",
+      "href": "https://appvellora.com/",
+      "imagem": null,
+      "alt": "Publicidade da Vellora Wallet",
+      "inicio": "2026-01-01",
+      "fim": "2027-12-31",
+      "exemplo": true,
+      "ativo": true,
+      "formato": "300x250",
+      "marca": "vellora",
+      "frases": ["Vellora Wallet", "Guarde sua cripto", "No celular ou no computador"]
+    },
+    {
+      "id": "bingx-rodape",
+      "espaco": "rodape",
+      "anunciante": "BingX",
+      "href": "https://bingx.com/",
+      "imagem": null,
+      "alt": "Publicidade da BingX",
+      "inicio": "2026-01-01",
+      "fim": "2027-12-31",
+      "exemplo": true,
+      "ativo": true,
+      "formato": "320x100",
+      "marca": "bingx",
+      "frases": ["BingX", "Mercado de cripto", "No seu ritmo"]
+    },
     {
       "id": "exemplo-topo-1",
       "espaco": "topo",
@@ -9,7 +85,8 @@
       "alt": "Espaço de exemplo 970x90",
       "inicio": "2026-01-01",
       "fim": "2026-12-31",
-      "exemplo": true
+      "exemplo": true,
+      "ativo": false
     },
     {
       "id": "exemplo-topo-2",
@@ -20,7 +97,8 @@
       "alt": "Segundo espaço de exemplo 970x90",
       "inicio": "2026-01-01",
       "fim": "2026-12-31",
-      "exemplo": true
+      "exemplo": true,
+      "ativo": false
     },
     {
       "id": "exemplo-lateral",
@@ -31,7 +109,8 @@
       "alt": "Espaço de exemplo 300x250",
       "inicio": "2026-01-01",
       "fim": "2026-12-31",
-      "exemplo": true
+      "exemplo": true,
+      "ativo": false
     },
     {
       "id": "exemplo-meio",
@@ -42,7 +121,8 @@
       "alt": "Espaço de exemplo no meio da matéria",
       "inicio": "2026-01-01",
       "fim": "2026-12-31",
-      "exemplo": true
+      "exemplo": true,
+      "ativo": false
     },
     {
       "id": "exemplo-rodape",
@@ -53,7 +133,8 @@
       "alt": "Espaço de exemplo no rodapé",
       "inicio": "2026-01-01",
       "fim": "2026-12-31",
-      "exemplo": true
+      "exemplo": true,
+      "ativo": false
     }
   ]
 }
