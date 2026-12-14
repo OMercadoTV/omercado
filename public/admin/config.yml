@@ -20,10 +20,31 @@ collections:
     fields:
       - { label: Título, name: title, widget: string }
       - { label: Linha fina, name: description, widget: text }
-      - { label: Autor, name: author, widget: select, options: [alexandre-santos, sara-oliveira] }
+      - {
+          label: Autor,
+          name: author,
+          widget: select,
+          options: [alexandre-santos, sara-oliveira],
+        }
       - { label: Publicação, name: pubDate, widget: datetime }
       - { label: Atualização, name: updatedDate, widget: datetime }
-      - { label: Editoria, name: section, widget: select, options: [mercados, economia, politica, internacional, criptomoedas, investimentos, negocios, tecnologia, curiosidades] }
+      - {
+          label: Editoria,
+          name: section,
+          widget: select,
+          options:
+            [
+              mercados,
+              economia,
+              politica,
+              internacional,
+              criptomoedas,
+              investimentos,
+              negocios,
+              tecnologia,
+              curiosidades,
+            ],
+        }
       - { label: Imagem, name: image, widget: image }
       - { label: Texto alternativo, name: imageAlt, widget: string }
       - { label: Crédito da imagem, name: imageCredit, widget: string }
@@ -40,10 +61,20 @@ collections:
       - { label: Título, name: title, widget: string }
       - { label: Linha fina, name: description, widget: text }
       - { label: Anunciante, name: anunciante, widget: string }
-      - { label: Autor, name: author, widget: select, options: [alexandre-santos, sara-oliveira] }
+      - {
+          label: Autor,
+          name: author,
+          widget: select,
+          options: [alexandre-santos, sara-oliveira],
+        }
       - { label: Publicação, name: pubDate, widget: datetime }
       - { label: Atualização, name: updatedDate, widget: datetime }
-      - { label: Editoria, name: section, widget: string, default: investimentos }
+      - {
+          label: Editoria,
+          name: section,
+          widget: string,
+          default: investimentos,
+        }
       - { label: Imagem, name: image, widget: image }
       - { label: Texto alternativo, name: imageAlt, widget: string }
       - { label: Crédito, name: imageCredit, widget: string }
@@ -84,7 +115,12 @@ collections:
             widget: list
             fields:
               - { label: Id, name: id, widget: string }
-              - { label: Espaço, name: espaco, widget: select, options: [topo, lateral, meio, rodape] }
+              - {
+                  label: Espaço,
+                  name: espaco,
+                  widget: select,
+                  options: [topo, lateral, meio, rodape],
+                }
               - { label: Anunciante, name: anunciante, widget: string }
               - { label: Link, name: href, widget: string }
               - { label: Início, name: inicio, widget: string }

@@ -16,7 +16,7 @@
       "!public/logos",
       "!**/*.astro",
       "!**/*.css",
-      "!workers/cms-auth/**"
+      "!workers/cms-auth"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2 },
