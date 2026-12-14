@@ -2,6 +2,7 @@ import { liveFeedUrl } from "../config/channels.config.ts";
 import {
   awesomeUrl,
   binanceTickerUrl,
+  coinGeckoUrl,
   instrumentosProprios,
 } from "../config/markets.config.ts";
 import {
@@ -10,6 +11,7 @@ import {
   newsCollection,
 } from "../config/news-sources.config.ts";
 import type {
+  IndicadorPonto,
   IndicatorsSnapshot,
   LiveSnapshot,
   NewsItem,
@@ -18,12 +20,18 @@ import type {
   QuotesSnapshot,
 } from "../types/index.ts";
 import { brasiliaDateParts, formatBrasilia } from "../utils/timezone.ts";
-import { montarIndicadores, pontoMedo, pontoSelic } from "./indicators.ts";
+import {
+  montarIndicadores,
+  pontoMedo,
+  pontoNumero,
+  pontoSelic,
+} from "./indicators.ts";
 import { liveDoFeed } from "./live.ts";
 import { fonteEmPausa, ingestFeedXml, montarSnapshot } from "./news.ts";
 import {
   cotacaoAwesome,
   cotacaoBinance,
+  cotacaoCoinGecko,
   cotacaoPtax,
   cotacaoVazia,
   mergeQuote,
@@ -90,17 +98,49 @@ export async function coletarCotacoes(
       }
     }
   }
+  const moedasGecko: Record<string, string> = {
+    btc: "bitcoin",
+    eth: "ethereum",
+    sol: "solana",
+  };
+  const respostaGecko = await fetchText(coinGeckoUrl);
+  const gecko =
+    respostaGecko.ok && jsonSeguro(respostaGecko.body)
+      ? (jsonSeguro(respostaGecko.body) as Record<string, unknown>)
+      : null;
   const itens: Quote[] = [];
   for (const instrumento of proprios.filter(
     (item) => item.origem === "binance",
   )) {
+    const bloco = gecko?.[moedasGecko[instrumento.id] ?? ""];
+    const geckoRow =
+      bloco && typeof bloco === "object"
+        ? (bloco as Record<string, unknown>)
+        : null;
+    const vindoGecko = geckoRow
+      ? cotacaoCoinGecko(
+          instrumento,
+          typeof geckoRow.usd === "number" ? geckoRow.usd : null,
+          typeof geckoRow.usd_24h_change === "number"
+            ? geckoRow.usd_24h_change
+            : null,
+          typeof geckoRow.last_updated_at === "number"
+            ? geckoRow.last_updated_at
+            : null,
+          agora,
+        )
+      : null;
+    if (vindoGecko && vindoGecko.status === "ok") {
+      itens.push(mergeQuote(mapa.get(instrumento.id), vindoGecko));
+      continue;
+    }
     const row = porSimbolo.get(instrumento.codigo);
     const incoming = row
       ? cotacaoBinance(instrumento, row, agora)
       : cotacaoVazia(
           instrumento,
           agora,
-          `Binance sem preço (HTTP ${respostaBinance.status || "sem resposta"}).`,
+          `CoinGecko e Binance sem preço (HTTP ${respostaGecko.status || respostaBinance.status || "sem resposta"}).`,
         );
     itens.push(mergeQuote(mapa.get(instrumento.id), incoming));
   }
@@ -129,10 +169,13 @@ export async function coletarCotacoes(
     }
   }
   for (const instrumento of faltantes) {
-    const serie = await ptaxRecente(
-      instrumento.id === "eur" ? "EUR" : "USD",
-      agora,
-    );
+    const moedaPtax =
+      instrumento.id === "eur"
+        ? "EUR"
+        : instrumento.id === "gbp"
+          ? "GBP"
+          : "USD";
+    const serie = await ptaxRecente(moedaPtax, agora);
     const incoming = serie
       ? cotacaoPtax(
           instrumento,
@@ -150,12 +193,12 @@ export async function coletarCotacoes(
     itens.push(mergeQuote(mapa.get(instrumento.id), incoming));
   }
   const aviso =
-    "Cripto: Binance (dados públicos de mercado). Câmbio: AwesomeAPI; se falhar, PTAX de fechamento do Banco Central, com atraso e sem ser o câmbio de balcão. Índices e commodities não entram aqui: ficam no widget da TradingView.";
+    "Cripto: CoinGecko; se falhar, Binance. Câmbio: AwesomeAPI; se falhar, PTAX de fechamento do Banco Central, com atraso e sem ser o câmbio de balcão. Índices e commodities ficam no widget gratuito da TradingView.";
   return montarCotacoes(itens, agora, aviso);
 }
 
 async function ptaxRecente(
-  moeda: "USD" | "EUR",
+  moeda: "USD" | "EUR" | "GBP",
   agora: Date,
 ): Promise<{
   venda: number;
@@ -173,7 +216,7 @@ async function ptaxRecente(
     const url =
       moeda === "USD"
         ? `https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarDia(dataCotacao=@dataCotacao)?@dataCotacao='${param}'&$top=20&$format=json&$select=cotacaoVenda,dataHoraCotacao`
-        : `https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='EUR'&@dataCotacao='${param}'&$top=20&$format=json&$select=cotacaoVenda,dataHoraCotacao,tipoBoletim`;
+        : `https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaDia(moeda=@moeda,dataCotacao=@dataCotacao)?@moeda='${moeda}'&@dataCotacao='${param}'&$top=20&$format=json&$select=cotacaoVenda,dataHoraCotacao,tipoBoletim`;
     const resposta = await fetchText(url);
     if (resposta.ok) {
       const json = jsonSeguro(resposta.body) as {
@@ -378,5 +421,123 @@ export async function coletarIndicadores(
         "alternative.me indisponível nesta coleta. Mantido o último índice. Fonte: alternative.me.",
     };
   }
-  return montarIndicadores(selic, medo, agora);
+  const cdi = await serieSgs(
+    12,
+    "CDI diário",
+    "% ao dia",
+    "Taxa diária do CDI. Não é a taxa ao ano.",
+    agora,
+    anterior?.cdi,
+  );
+  const ipca12m = await serieSgs(
+    13522,
+    "IPCA 12 meses",
+    "%",
+    "Variação acumulada em 12 meses. A data é a do mês de referência.",
+    agora,
+    anterior?.ipca12m,
+  );
+  const focusIpca = await focusRecente(anterior?.focusIpca);
+  return montarIndicadores(selic, cdi, ipca12m, focusIpca, medo, agora);
+}
+
+async function serieSgs(
+  codigo: number,
+  nome: string,
+  unidade: string,
+  aviso: string,
+  agora: Date,
+  anterior?: IndicadorPonto,
+): Promise<IndicadorPonto> {
+  const url = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${codigo}/dados/ultimos/1?formato=json`;
+  const resposta = await fetchText(url);
+  if (!resposta.ok) {
+    return (
+      anterior ??
+      pontoNumero(
+        nome,
+        null,
+        unidade,
+        null,
+        "Banco Central do Brasil",
+        String(codigo),
+        aviso,
+      )
+    );
+  }
+  const data = jsonSeguro(resposta.body);
+  const ultimo = Array.isArray(data) ? data.at(-1) : null;
+  const bruto =
+    ultimo && typeof ultimo === "object"
+      ? (ultimo as { data?: string; valor?: string })
+      : null;
+  const valor = bruto?.valor ? Number(bruto.valor.replace(",", ".")) : null;
+  const dataPonto = bruto?.data ?? null;
+  if (dataPonto && dataPartesFuturas(dataPonto, agora)) {
+    return (
+      anterior ??
+      pontoNumero(
+        nome,
+        null,
+        unidade,
+        null,
+        "Banco Central do Brasil",
+        String(codigo),
+        "A série devolveu data futura e foi descartada.",
+      )
+    );
+  }
+  return pontoNumero(
+    nome,
+    Number.isFinite(valor) ? valor : null,
+    unidade,
+    dataPonto,
+    `Banco Central do Brasil, SGS série ${codigo}`,
+    String(codigo),
+    aviso,
+  );
+}
+
+function dataPartesFuturas(dataBr: string, agora: Date): boolean {
+  const match = dataBr.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!match) return false;
+  const iso = `${match[3]}-${match[2]}-${match[1]}T23:59:59-03:00`;
+  return Date.parse(iso) > agora.getTime() + 36 * 3600 * 1000;
+}
+
+async function focusRecente(
+  anterior?: IndicadorPonto,
+): Promise<IndicadorPonto> {
+  const url =
+    "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$top=1&$filter=Indicador%20eq%20'IPCA'&$orderby=Data%20desc&$format=json&$select=Indicador,Data,Media,DataReferencia";
+  const resposta = await fetchText(url);
+  if (!resposta.ok) {
+    return (
+      anterior ??
+      pontoNumero(
+        "Focus IPCA",
+        null,
+        "%",
+        null,
+        "Banco Central, Olinda",
+        null,
+        "Mediana do Focus para o IPCA do ano.",
+      )
+    );
+  }
+  const json = jsonSeguro(resposta.body) as {
+    value?: { Data?: string; Media?: number; DataReferencia?: string }[];
+  } | null;
+  const row = json?.value?.[0];
+  const valor = typeof row?.Media === "number" ? row.Media : null;
+  const data = row?.Data ? row.Data.split("-").reverse().join("/") : null;
+  return pontoNumero(
+    "Focus IPCA",
+    valor,
+    "%",
+    data,
+    "Banco Central, Expectativas de Mercado (Olinda)",
+    row?.DataReferencia ?? null,
+    "Mediana anual do Focus para o IPCA. Não é o índice realizado.",
+  );
 }

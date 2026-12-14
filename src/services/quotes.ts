@@ -74,6 +74,40 @@ export function cotacaoBinance(
   };
 }
 
+export function cotacaoCoinGecko(
+  instrumento: Instrumento,
+  usd: number | null,
+  variacao: number | null,
+  atualizadoEm: number | null,
+  agora: Date,
+): Quote {
+  if (usd === null || usd <= 0) {
+    return cotacaoVazia(
+      instrumento,
+      agora,
+      "A CoinGecko não devolveu preço numérico.",
+    );
+  }
+  const horaFonte = atualizadoEm
+    ? formatBrasilia(new Date(atualizadoEm * 1000)).iso
+    : null;
+  return {
+    id: instrumento.id,
+    nome: instrumento.nome,
+    simbolo: instrumento.simbolo,
+    grupo: "cripto",
+    preco: usd,
+    variacaoPercentual: variacao,
+    moeda: "USD",
+    decimais: instrumento.decimais,
+    fonte: "CoinGecko",
+    horaDaFonte: horaFonte,
+    horaDaColeta: formatBrasilia(agora).iso,
+    status: "ok",
+    aviso: null,
+  };
+}
+
 export function cotacaoAwesome(
   instrumento: Instrumento,
   row: Record<string, unknown>,

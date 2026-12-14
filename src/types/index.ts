@@ -104,6 +104,9 @@ export interface IndicatorsSnapshot {
   geradoEm: string;
   fuso: "America/Sao_Paulo";
   selic: IndicadorPonto;
+  cdi: IndicadorPonto;
+  ipca12m: IndicadorPonto;
+  focusIpca: IndicadorPonto;
   medoGanancia: IndicadorPonto;
 }
 

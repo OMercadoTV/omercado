@@ -1,47 +1,160 @@
 ---
-import PaginaSecao from "../components/PaginaSecao.astro";
 import TradingView from "../components/TradingView.astro";
 import calendario from "../data/calendario-oficial.json";
+import {
+  eventosCopom,
+  eventosFomc,
+  eventosIbge,
+  filtrarJanela,
+  proximos,
+  type JanelaAgenda,
+} from "../lib/agenda.ts";
+import Base from "../layouts/Base.astro";
 
-const reunioes = calendario.fomc.reunioes;
+const eventos = [
+  ...eventosFomc(calendario.fomc.reunioes, calendario.fomc.fonte),
+  ...eventosCopom(calendario.copom.reunioes, calendario.copom.fonte),
+  ...eventosIbge(calendario.ibge.eventos, calendario.ibge.fonte),
+];
+const hoje = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Sao_Paulo",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+}).format(new Date());
+const janelas: { id: JanelaAgenda; rotulo: string }[] = [
+  { id: "hoje", rotulo: "Hoje" },
+  { id: "amanha", rotulo: "Amanhã" },
+  { id: "semana", rotulo: "Semana" },
+];
+const listas = {
+  hoje: filtrarJanela(eventos, hoje, "hoje"),
+  amanha: filtrarJanela(eventos, hoje, "amanha"),
+  semana: filtrarJanela(eventos, hoje, "semana"),
+};
+const seguintes = proximos(eventos, hoje).slice(0, 6);
+
+function rotuloDia(iso: string): string {
+  const [ano, mes, dia] = iso.split("-").map(Number);
+  return new Intl.DateTimeFormat("pt-BR", {
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(ano ?? 2026, (mes ?? 1) - 1, dia ?? 1)));
+}
 ---
 
-<PaginaSecao
-  titulo="Calendário econômico"
-  descricao="Agenda global no widget da TradingView e as datas do FOMC copiadas do site do Federal Reserve. O calendário do Copom não foi lido: a página oficial depende de JavaScript e esta versão não inventa datas."
+<Base
+  title="Agenda"
+  description="Calendário econômico com Copom do Banco Central, FOMC do Federal Reserve, IPCA, PIB e PNAD do IBGE, e o widget gratuito da TradingView para o resto do mundo."
   path="/calendario"
-  itens={[]}
-  slot="economia"
+  crumbs={[{ nome: "Início", href: "/" }, { nome: "Agenda", href: "/calendario" }]}
 >
-  <TradingView
-    script="embed-widget-events.js"
-    altura="560px"
-    rotulo="Calendário da TradingView, com a marca deles. Não é uma base de dados do portal."
-    config={{
-      width: "100%",
-      height: "560",
-      isTransparent: true,
-      locale: "br",
-      importanceFilter: "-1,0,1",
-      countryFilter: "br,us,eu,cn,gb,jp",
-    }}
-  />
-  <section id="oficial" class="mt-6">
-    <h2 class="text-[13px] font-bold uppercase">FOMC</h2>
-    <p class="mt-1 text-[12px] text-muted">{calendario.fomc.nota}</p>
-    <p class="mt-1 text-[12px]"><a href={calendario.fomc.fonte} rel="noopener noreferrer">Fonte oficial</a></p>
-    <ul class="mt-3 divide-y divide-line border border-line">
-      {reunioes.map((reuniao) => (
-        <li class="flex flex-wrap justify-between gap-2 px-3 py-2 text-[13px]">
-          <span>{reuniao.inicio.split("-").reverse().join("/")} – {reuniao.fim.split("-").reverse().join("/")}</span>
-          <span class="text-muted">{reuniao.projecoes ? "com projeções" : "sem projeções"}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-  <section class="mt-6 border border-line p-4">
-    <h2 class="text-[13px] font-bold uppercase">Copom</h2>
-    <p class="mt-2 text-[13px] leading-relaxed text-muted">{calendario.copom.nota}</p>
-    <p class="mt-2 text-[13px]"><a href={calendario.copom.fonte} rel="noopener noreferrer">Abrir o calendário no Banco Central</a></p>
-  </section>
-</PaginaSecao>
+  <div class="lc-wrap ag-page">
+    <nav class="mk-abas" aria-label="Painéis">
+      <a href="/mercados">Mercados</a>
+      <a href="/calendario" aria-current="page">Agenda</a>
+    </nav>
+    <header class="mk-head">
+      <h1>Agenda</h1>
+      <p>Horário de Brasília. As datas saem do Banco Central, do Federal Reserve e do IBGE. Anterior, projeção e atual não são inventados: o widget abaixo é quem mostra esses três campos, com a marca da TradingView.</p>
+    </header>
+
+    <div class="ag-tags" aria-label="Destaques">
+      <span class="ag-tag ag-tag-on">Copom · Banco Central</span>
+      <span class="ag-tag ag-tag-on">FOMC · Federal Reserve</span>
+      <span class="ag-tag ag-tag-on">IPCA · IBGE</span>
+      <span class="ag-tag ag-tag-on">PIB · IBGE</span>
+      <span class="ag-tag ag-tag-on">PNAD · IBGE</span>
+      <span class="ag-tag">Payroll · no calendário da TradingView</span>
+    </div>
+
+    <input class="mk-radio" type="radio" name="ag" id="j-hoje" checked />
+    <input class="mk-radio" type="radio" name="ag" id="j-amanha" />
+    <input class="mk-radio" type="radio" name="ag" id="j-semana" />
+    <div class="mk-chips" role="radiogroup" aria-label="Janela">
+      {janelas.map((janela) => <label for={`j-${janela.id}`}>{janela.rotulo}</label>)}
+    </div>
+
+    {janelas.map((janela) => (
+      <section class="ag-janela" id={`janela-${janela.id}`}>
+        <h2>{janela.rotulo} · {janela.id === "hoje" ? rotuloDia(hoje) : "horário de Brasília"}</h2>
+        {listas[janela.id].length === 0 ? (
+          <div class="ag-vazio">
+            <p>Janela vazia</p>
+            <h3>Nenhum evento oficial {janela.rotulo === "Hoje" ? "hoje" : janela.rotulo === "Amanhã" ? "amanhã" : "nesta semana"}.</h3>
+            <p>Nesta janela não há Copom, FOMC, IPCA, PIB nem PNAD. O próximo evento oficial está em Próximos. Payroll e o restante do mundo ficam no calendário da TradingView, mais abaixo.</p>
+          </div>
+        ) : (
+          <ol class="ag-lista">
+            {listas[janela.id].map((evento) => (
+              <li class="ag-evento">
+                <time datetime={evento.dia}>{rotuloDia(evento.dia)}</time>
+                <div>
+                  <strong>{evento.nome}</strong>
+                  <span class="ag-pais"><span aria-hidden="true">{evento.pais === "EUA" ? "🇺🇸" : "🇧🇷"}</span> {evento.pais}</span>
+                  <span class="ag-imp" aria-label={`Importância ${evento.importancia} de 3`}>
+                    <i></i><i></i><i></i>
+                  </span>
+                </div>
+                <dl>
+                  <div><dt>Hora</dt><dd>{evento.hora ?? "—"}</dd></div>
+                  <div><dt>Anterior</dt><dd>—</dd></div>
+                  <div><dt>Projeção</dt><dd>—</dd></div>
+                  <div><dt>Atual</dt><dd>—</dd></div>
+                </dl>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+    ))}
+
+    <section class="ag-bloco" id="proximos">
+      <h2>Próximos oficiais</h2>
+      <p class="lc-by">O que é: as próximas divulgações que o portal leu nas fontes oficiais. Por que importa: são as datas em que juros, inflação, atividade e emprego podem mover o mercado. <a href={calendario.copom.fonte} rel="noopener noreferrer">Copom</a> · <a href={calendario.fomc.fonte} rel="noopener noreferrer">FOMC</a> · <a href={calendario.ibge.fonte} rel="noopener noreferrer">IBGE</a></p>
+      <ol class="ag-lista">
+        {seguintes.map((evento) => (
+          <li class="ag-evento">
+            <time datetime={evento.dia}>{rotuloDia(evento.dia)}</time>
+            <div>
+              <strong>{evento.nome}</strong>
+              <span class="ag-pais"><span aria-hidden="true">{evento.pais === "EUA" ? "🇺🇸" : "🇧🇷"}</span> {evento.pais}</span>
+              <span class="ag-imp" aria-label={`Importância ${evento.importancia} de 3`}><i></i><i class={evento.importancia < 2 ? "ag-off" : ""}></i><i class={evento.importancia < 3 ? "ag-off" : ""}></i></span>
+            </div>
+            <dl>
+              <div><dt>Hora</dt><dd>{evento.hora ?? "—"}</dd></div>
+              <div><dt>Anterior</dt><dd>—</dd></div>
+              <div><dt>Projeção</dt><dd>—</dd></div>
+              <div><dt>Atual</dt><dd>—</dd></div>
+            </dl>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="ag-bloco" id="copom">
+      <h2>Como ler</h2>
+      <p class="lc-by">{calendario.copom.nota} {calendario.fomc.nota} {calendario.ibge.nota} Temporada de balanços e Tesouro Direto não entraram: não há endpoint público gratuito confirmado para essas duas listas. Payroll americano aparece no widget, não numa lista nossa.</p>
+    </section>
+
+    <section class="ag-bloco" id="global">
+      <h2>Calendário global</h2>
+      <p class="lc-by">Widget gratuito da TradingView, com bandeira, importância e anterior/projeção/atual deles. Não é base do portal e não vira número nosso.</p>
+      <TradingView
+        script="embed-widget-events.js"
+        altura="560px"
+        tema="light"
+        rotulo="Calendário econômico · TradingView"
+        config={{
+          width: "100%",
+          height: "560",
+          isTransparent: true,
+          locale: "br",
+          importanceFilter: "-1,0,1",
+          countryFilter: "br,us,eu,cn,gb,jp",
+        }}
+      />
+    </section>
+  </div>
+</Base>

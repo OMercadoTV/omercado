@@ -1,0 +1,48 @@
+---
+import type { Quote } from "../types/index.ts";
+import { formatPercentual, formatPreco, horaDeIso } from "../utils/format.ts";
+
+interface Props {
+  titulo: string;
+  itens: Quote[];
+}
+
+const { titulo, itens } = Astro.props;
+
+function sinal(valor: number | null): string {
+  if (valor === null || valor === 0) return "mk-flat";
+  return valor > 0 ? "mk-up" : "mk-dn";
+}
+---
+
+<table class="mk-tabela">
+  <caption>{titulo}</caption>
+  <thead>
+    <tr>
+      <th>Ativo</th>
+      <th class="mk-num">Último</th>
+      <th class="mk-num">Variação</th>
+      <th class="mk-num">Hora</th>
+      <th>Fonte</th>
+    </tr>
+  </thead>
+  <tbody>
+    {itens.map((item) => (
+      <tr>
+        <th scope="row">
+          {item.nome}
+          <small>{item.simbolo}</small>
+        </th>
+        <td class="mk-num">{item.preco === null ? "—" : formatPreco(item.preco, item.decimais)}</td>
+        <td class:list={["mk-num", sinal(item.variacaoPercentual)]}>
+          {item.variacaoPercentual === null ? "—" : formatPercentual(item.variacaoPercentual)}
+        </td>
+        <td class="mk-num">{horaDeIso(item.horaDaFonte ?? item.horaDaColeta)}</td>
+        <td>
+          {item.fonte}
+          {item.status === "fechamento" && <small>fechamento</small>}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

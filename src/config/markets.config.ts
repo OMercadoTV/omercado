@@ -17,7 +17,10 @@ export const binanceTickerUrl =
   "https://data-api.binance.vision/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22%5D";
 
 export const awesomeUrl =
-  "https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL";
+  "https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL,GBP-BRL";
+
+export const coinGeckoUrl =
+  "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true";
 
 export const instrumentos: Instrumento[] = [
   {
@@ -67,6 +70,16 @@ export const instrumentos: Instrumento[] = [
     grupo: "cambio",
     origem: "awesomeapi",
     codigo: "EUR-BRL",
+    moeda: "BRL",
+    decimais: 4,
+  },
+  {
+    id: "gbp",
+    nome: "Libra",
+    simbolo: "GBP/BRL",
+    grupo: "cambio",
+    origem: "awesomeapi",
+    codigo: "GBP-BRL",
     moeda: "BRL",
     decimais: 4,
   },
