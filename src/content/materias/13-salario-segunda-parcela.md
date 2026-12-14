@@ -3,11 +3,11 @@
 title: "13º salário: segunda parcela deve cair até sexta, dia 18"
 description: "Prazo legal da segunda parcela do 13º é 20 de dezembro, um domingo em 2026. Por isso, o pagamento deve sair até sexta (18). Veja descontos e quem recebe."
 author: alexandre-santos
-pubDate: 2026-12-14T20:54:00-03:00
-updatedDate: 2026-12-14T20:54:00-03:00
+pubDate: 2026-12-14T19:00:00-03:00
+updatedDate: 2026-12-14T20:00:00-03:00
 section: curiosidades
 image: /images/materias/2026-12-14/13-salario-segunda-parcela.webp
-imageAlt: "Mesa decorada para o Natal com carteira, notas de real e um pequeno calendário"
+imageAlt: "Mesa decorada para o Natal com carteira, cédulas ilustrativas e um pequeno calendário"
 imageCredit: "Imagem ilustrativa gerada por IA"
 draft: false
 ---
@@ -22,23 +22,25 @@ A primeira parcela, paga até 30 de novembro, corresponde em geral à metade do 
 
 O INSS é calculado sobre o valor inteiro do 13º, separado do salário de dezembro, e descontado de uma vez na segunda parcela. O Imposto de Renda também entra nessa hora, para quem tem 13º acima da faixa de isenção. Pela regra em vigor, segundo o Jornal do Brasil, o imposto é zero para 13º de até R$ 5 mil e tem redução parcial até R$ 7.350.
 
+## Como o valor é calculado
+
+Pegue a remuneração integral, divida por 12 e multiplique pelo número de meses trabalhados em 2026. Só conta como mês o período em que a pessoa trabalhou pelo menos 15 dias.
+
+A parte variável do ganho também entra na base: horas extras, adicionais e comissões. Quando o pagamento muda de um mês para o outro, o cálculo usa a média dos 12 meses anteriores, segundo o UOL.
+
 ## Um exemplo com números
 
 O Jornal do Brasil fez a conta para quem ganha R$ 3.000 e trabalhou o ano inteiro. A primeira parcela foi de R$ 1.500. O INSS sobre o 13º inteiro soma R$ 248,60, pela tabela progressiva de 2026. A segunda parcela fica em R$ 3.000 menos R$ 1.500 menos R$ 248,60, ou seja, R$ 1.251,40. Nesse caso, não há Imposto de Renda a descontar.
 
-## Como se calcula o valor
+## Quem recebe e quem fica de fora
 
-O 13º é a remuneração dividida por 12 e multiplicada pelos meses trabalhados no ano. Cada mês com pelo menos 15 dias de trabalho conta como mês inteiro. Horas extras, adicionais e comissões entram na base, e quem não tem salário fixo usa a média dos últimos 12 meses, segundo o UOL.
+Têm direito ao 13º os empregados com carteira assinada, os domésticos formalizados, os trabalhadores rurais e os avulsos. Quem foi contratado como temporário ou está em período de experiência recebe a parte proporcional ao tempo de trabalho. Os servidores públicos também têm até sexta (18) para receber, segundo o UOL.
 
-## Quem tem direito
-
-Servidores públicos também recebem a segunda parcela até sexta (18). Recebem o 13º os trabalhadores com carteira assinada, empregados domésticos formalizados, trabalhadores rurais e avulsos, segundo o UOL. Temporários e contratados em período de experiência recebem de forma proporcional ao tempo trabalhado.
-
-Ficam de fora trabalhadores informais, autônomos, estagiários e beneficiários do Bolsa Família. Aposentados e pensionistas do INSS recebem o abono anual num calendário próprio.
+Trabalhadores sem registro, autônomos, estagiários e beneficiários do Bolsa Família não recebem. Aposentados e pensionistas do INSS têm o abono anual pago pelo instituto, em calendário próprio.
 
 ## O que isso significa para você
 
-O 13º é o maior pagamento extra do ano para muita gente. Antes de gastar, vale separar parte para as contas de janeiro, como IPTU, IPVA e material escolar. Quem tem dívida no cartão ou no cheque especial ganha mais quitando esse débito do que aplicando o dinheiro, já que esses juros superam com folga o rendimento da renda fixa, com a Selic em 13,75%. Veja [as taxas do Tesouro Direto](/investimentos/tesouro-direto-taxas-caem) e o [novo salário mínimo de 2027](/economia/salario-minimo-2027-r-1743).
+Muita gente conta com o 13º para fechar o ano. Antes de gastar, vale separar uma parte para as contas de janeiro, como IPTU, IPVA e material escolar. Dívida no cartão ou no cheque especial costuma ter juros mais altos do que qualquer renda fixa paga, então quitar esse débito deve vir antes de investir. Veja [as taxas do Tesouro Direto](/investimentos/tesouro-direto-taxas-caem) e o [novo salário mínimo de 2027](/economia/salario-minimo-2027-r-1743).
 
 ---
 
