@@ -3,8 +3,8 @@
 title: "Ata do Copom sai nesta terça com Selic em 13,75%: o que observar"
 description: "Banco Central publica às 8h de terça (15) a ata da reunião que manteve os juros. Mercado busca pistas de quando os cortes da Selic podem voltar."
 author: alexandre-santos
-pubDate: 2026-12-14T19:30:00-03:00
-updatedDate: 2026-12-14T19:30:00-03:00
+pubDate: 2026-12-14T10:54:00-03:00
+updatedDate: 2026-12-14T10:54:00-03:00
 section: economia
 image: /images/materias/2026-12-14/ata-copom-selic-13-75.webp
 imageAlt: "Sala de reunião vazia com mesa longa e documentos sob luz da manhã"

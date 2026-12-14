@@ -1,10 +1,10 @@
 ---
 
-title: "Focus: previsão de inflação sobe pela 4ª semana e vai a 5,20%"
-description: "Boletim Focus desta segunda (14) eleva o IPCA esperado para 2026 e corta pela nona semana o PIB de 2027, agora em 0,70%. Selic segue em 13,75% no ano."
+title: "Focus: inflação de 2026 sobe pela 4ª semana e vai a 5,20%"
+description: "Focus eleva o IPCA esperado para 2026 a 5,20% e corta pela nona semana o PIB de 2027, agora em 0,70%. O Copom manteve a Selic em 13,75% no dia 9."
 author: alexandre-santos
-pubDate: 2026-12-14T19:18:00-03:00
-updatedDate: 2026-12-14T19:18:00-03:00
+pubDate: 2026-12-14T09:44:00-03:00
+updatedDate: 2026-12-14T20:00:00-03:00
 section: economia
 image: /images/materias/2026-12-14/focus-inflacao-quarta-alta.webp
 imageAlt: "Nota de supermercado e caneta sobre a mesa ao lado de uma cesta com verduras"
@@ -22,13 +22,13 @@ A previsão de crescimento para 2027 caiu de 0,71% para 0,70%, a nona revisão s
 
 Para a inflação de 2027, a mediana ficou parada em 5,32%. Na prática, o mercado espera dois anos seguidos com o IPCA acima do limite da meta.
 
-## Juros e câmbio parados
+## Selic e câmbio
 
-A Selic esperada para o fim de 2026 segue em 13,75% ao ano. O Copom já fez a última reunião do ano, no dia 9, e manteve a taxa nesse nível. Para o fim de 2027, a mediana continua em 13% ao ano. O dólar projetado ficou em R$ 5,60 para o fim de 2026 e em R$ 5,50 para o fim de 2027.
+O Focus desta semana não trouxe a projeção para a Selic de 2026, segundo a CartaCapital. O que existe de concreto é a decisão do Copom: na reunião de 9 de dezembro, a última do ano, o comitê manteve a taxa em 13,75% ao ano. Para o fim de 2027, a mediana segue em 13% ao ano. O dólar projetado ficou em R$ 5,60 para o fim de 2026 e em R$ 5,50 para o fim de 2027.
 
 ## O Focus acertou novembro
 
-Na edição de 7 de dezembro, os economistas do Focus previam IPCA de 0,36% em novembro. O IBGE divulgou exatamente esse número na sexta-feira (11). O acerto dá peso às projeções para o ano, que seguem subindo semana após semana.
+Na edição de 7 de dezembro, os economistas do Focus previam IPCA de 0,36% em novembro. O IBGE divulgou exatamente esse número na sexta-feira (11).
 
 ## Por que a inflação preocupa
 

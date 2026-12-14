@@ -1,10 +1,10 @@
 ---
 
-title: "Fed: Musalem, de St. Louis, defende novas altas de juros nos EUA"
+title: "Musalem, do Fed de St. Louis, defende novas altas de juros"
 description: "Presidente do Fed de St. Louis diz que os juros americanos ainda não são restritivos e prevê mais altas até o 2º trimestre. Fed subiu a taxa na quarta (9)."
 author: alexandre-santos
-pubDate: 2026-12-14T19:54:00-03:00
-updatedDate: 2026-12-14T19:54:00-03:00
+pubDate: 2026-12-14T13:13:00-03:00
+updatedDate: 2026-12-14T20:00:00-03:00
 section: internacional
 image: /images/materias/2026-12-14/fed-musalem-juros-subir.webp
 imageAlt: "Fachada de prédio público neoclássico com colunas sob céu de inverno"
@@ -26,7 +26,7 @@ A inflação americana explica a decisão. O índice de preços PCE, o preferido
 
 No gráfico com as projeções dos dirigentes, oito dos 18 participantes esperam três altas de juros em 2027, e nove esperam duas, segundo a Forbes Brasil. Com isso, investidores passaram a considerar uma alta total de 0,75 ponto no ano que vem, o que levaria a taxa para a faixa de 4,75% a 5%.
 
-A fala de Musalem reforça o grupo que defende mais aperto.
+Musalem não vota no comitê neste ano, mas participa das reuniões e entrega suas projeções, segundo a CNBC.
 
 ## Semana de bancos centrais
 
@@ -44,4 +44,4 @@ Dólar mais forte encarece viagens, importados e produtos com preço atrelado à
 
 ---
 
-Com informações de [Reuters (via Portal do Holanda)](https://www.portaldoholanda.com.br/economia/presidente-do-fed-de-st-louis-diz-que-juros-ainda-nao-sao-restritivos-e-precisam-subir), [CNN Brasil](https://www.cnnbrasil.com.br/economia/money/macroeconomia/fed-sobe-juros-nos-eua-para-faixa-entre-4-e-425-segundo-aumento-em-2026/) e [Forbes Brasil](https://forbes.com.br/forbes-money/2026/12/pre-mercado-foco-nas-expectativas-para-a-selic-e-para-os-juros-nos-eua/).
+Com informações de [Reuters (via Portal do Holanda)](https://www.portaldoholanda.com.br/economia/presidente-do-fed-de-st-louis-diz-que-juros-ainda-nao-sao-restritivos-e-precisam-subir), [CNN Brasil](https://www.cnnbrasil.com.br/economia/money/macroeconomia/fed-sobe-juros-nos-eua-para-faixa-entre-4-e-425-segundo-aumento-em-2026/), [Forbes Brasil](https://forbes.com.br/forbes-money/2026/12/pre-mercado-foco-nas-expectativas-para-a-selic-e-para-os-juros-nos-eua/), [Times Brasil](https://timesbrasil.com.br/brasil/economia-brasileira/dolar-sobe-041-e-vai-a-r-577-com-pressao-externa/), [CNBC](https://www.cnbc.com/2026/12/14/fed-alberto-musalem-interest-rate-hikes-inflation.html) e [Terra](https://www.terra.com.br/economia/encontro-entre-trump-e-xi-no-g20-e-escala-6x1-agitam-a-semana,2e881cb8c040f61faae7be62d7f1ebf69ggbosvo.html).

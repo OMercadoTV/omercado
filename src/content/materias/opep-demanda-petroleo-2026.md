@@ -1,9 +1,9 @@
 ---
 
-title: "Opep corta pela metade previsão de alta da demanda por petróleo"
-description: "Relatório mensal da Opep reduz de 200 mil para 100 mil barris por dia o avanço do consumo global em 2026 e mantém alta de 2,6 milhões de barris em 2027."
+title: "Opep reduz à metade a alta prevista da demanda por petróleo"
+description: "Em relatório divulgado nesta segunda (14), a Opep cortou de 200 mil para 100 mil barris por dia a alta prevista do consumo mundial em 2026 e manteve 2027."
 author: alexandre-santos
-pubDate: 2026-12-14T20:00:00-03:00
+pubDate: 2026-12-14T13:47:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: internacional
 image: /images/materias/2026-12-14/opep-demanda-petroleo-2026.webp
@@ -12,17 +12,22 @@ imageCredit: "Imagem ilustrativa gerada por IA"
 draft: false
 ---
 
-A Organização dos Países Exportadores de Petróleo (Opep) reduziu a previsão de crescimento da demanda mundial por petróleo em 2026. No relatório mensal divulgado nesta segunda-feira (14), a alta esperada caiu de 200 mil para 100 mil barris por dia.
+A Opep cortou pela metade a alta que espera para o consumo mundial de petróleo em 2026. No relatório mensal divulgado nesta segunda-feira (14), o aumento previsto passou de 200 mil para 100 mil barris por dia (bpd). A leitura de dezembro mantém a projeção de 2027.
 
-Se a nova conta se confirmar, o consumo mundial vai somar 105,64 milhões de barris por dia neste ano, ante 105,72 milhões na estimativa anterior.
+## Os números do relatório
 
-## 2027 sem mudança
+Segundo a nota do Estadão Conteúdo publicada pela CNN Brasil e pelo UOL, as projeções ficaram assim:
 
-Para 2027, a Opep manteve a previsão de aumento de 2,6 milhões de barris por dia, o que levaria o consumo total a 108,2 milhões de barris diários.
+| Item                    | 2026                                          | 2027                         |
+| ----------------------- | --------------------------------------------- | ---------------------------- |
+| Alta da demanda mundial | 100 mil bpd (antes, 200 mil)                  | 2,6 milhões de bpd (mantida) |
+| Consumo mundial total   | 105,64 milhões de bpd (antes, 105,72 milhões) | 108,2 milhões de bpd         |
 
-A divisão por região mostra onde a entidade espera o crescimento. Nos países da OCDE, grupo que reúne as economias mais ricas, a demanda deve subir 300 mil barris por dia em 2026 e 500 mil em 2027. Fora da OCDE, as altas previstas são de 400 mil barris por dia em 2026 e de cerca de 2 milhões em 2027.
+## Oferta e produção
 
-No mesmo relatório, a Opep manteve as previsões de aumento da oferta de petróleo de países fora da aliança Opep+ em 2026 e 2027, segundo o InfoMoney. Demanda menor com oferta mantida é uma combinação que tende a pesar sobre o preço.
+Do lado da oferta, a Opep manteve em 600 mil bpd a previsão de aumento da produção dos países de fora da Opep+, tanto em 2026 quanto em 2027, segundo o InfoMoney. Os maiores aumentos devem vir de Brasil, Estados Unidos, Canadá e Argentina. Com isso, a produção total desses países fica em 54,84 milhões de bpd em 2026 e em 55,45 milhões de bpd em 2027, sem mudança em relação ao relatório anterior.
+
+O relatório também registra que a produção da própria Opep subiu 110 mil bpd em novembro sobre outubro, para uma média de 41,45 milhões de bpd, de acordo com fontes secundárias, segundo o InfoMoney.
 
 ## Por que a revisão importa
 
@@ -42,4 +47,4 @@ Para quem investe em petroleiras, preço do barril mais baixo pesa no lucro. Aco
 
 ---
 
-Com informações de [CNN Brasil/Estadão Conteúdo](https://www.cnnbrasil.com.br/economia/money/macroeconomia/opep-corta-previsao-de-avanco-da-demanda-global-por-petroleo-em-2026-e-mantem-para-2027/), [UOL/Estadão Conteúdo](https://economia.uol.com.br/noticias/estadao-conteudo/2026/12/14/opep-corta-previsao-de-avanco-da-demanda-global-por-petroleo-em-2026-e-mantem-para-2027.htm) [InfoMoney](https://www.infomoney.com.br/mercados/opep-mantem-previsoes-para-alta-da-oferta-de-petroleo-fora-da-opep-em-2026-e-2027-4/) e [comunicado do Copom](https://static.poder360.com.br/uploads/2026/12/Comunicados-do-Copom.pdf).
+Com informações do [relatório mensal da Opep](https://www.opec.org/monthly-oil-market-report.html) (página com a edição de dezembro de 2026), [CNN Brasil/Estadão Conteúdo](https://www.cnnbrasil.com.br/economia/money/macroeconomia/opep-corta-previsao-de-avanco-da-demanda-global-por-petroleo-em-2026-e-mantem-para-2027/), [UOL/Estadão Conteúdo](https://economia.uol.com.br/noticias/estadao-conteudo/2026/12/14/opep-corta-previsao-de-avanco-da-demanda-global-por-petroleo-em-2026-e-mantem-para-2027.htm), [InfoMoney](https://www.infomoney.com.br/mercados/opep-mantem-previsoes-para-alta-da-oferta-de-petroleo-fora-da-opep-em-2026-e-2027-4/) e [comunicado do Copom](https://static.poder360.com.br/uploads/2026/12/Comunicados-do-Copom.pdf).
