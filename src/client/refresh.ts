@@ -23,6 +23,11 @@ function aplicarCotacoes(itens: CotacaoJson[]): void {
       const variacao = root.querySelector<HTMLElement>("[data-field=var]");
       const relogio = root.querySelector<HTMLElement>("[data-field=hora]");
       const status = root.querySelector<HTMLElement>("[data-field=status]");
+      if (item.preco === null && root.dataset.grupo === "indice") {
+        root.hidden = true;
+        continue;
+      }
+      root.hidden = false;
       if (preco)
         preco.textContent =
           item.preco === null

@@ -3,7 +3,9 @@ import {
   awesomeUrl,
   binanceTickerUrl,
   coinGeckoUrl,
+  indicesDaFaixa,
   instrumentosProprios,
+  yahooChartUrl,
 } from "../config/markets.config.ts";
 import type {
   IndicadorPonto,
@@ -26,6 +28,7 @@ import {
   cotacaoCoinGecko,
   cotacaoPtax,
   cotacaoVazia,
+  cotacaoYahooChart,
   mergeQuote,
   montarCotacoes,
 } from "./quotes.ts";
@@ -186,7 +189,23 @@ export async function coletarCotacoes(
   }
   const aviso =
     "Cripto: CoinGecko; se falhar, Binance. Câmbio: AwesomeAPI; se falhar, PTAX de fechamento do Banco Central, com atraso e sem ser o câmbio de balcão. Índices e commodities ficam no widget gratuito da TradingView.";
-  return montarCotacoes(itens, agora, aviso);
+  const base = montarCotacoes(itens, agora, aviso);
+  const indices = await Promise.all(
+    indicesDaFaixa().map(async (instrumento) => {
+      const resposta = await fetchText(yahooChartUrl(instrumento.codigo));
+      const lido = resposta.ok
+        ? cotacaoYahooChart(instrumento, jsonSeguro(resposta.body), agora)
+        : null;
+      return (
+        lido ??
+        cotacaoVazia(instrumento, agora, "Índice sem preço nesta coleta.")
+      );
+    }),
+  );
+  return {
+    ...base,
+    itens: [...base.itens, ...indices],
+  };
 }
 
 async function ptaxRecente(
