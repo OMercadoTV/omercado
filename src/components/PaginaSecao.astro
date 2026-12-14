@@ -9,12 +9,13 @@ interface Props {
   path: string;
   itens: NewsItem[];
   slot?: string;
+  noindex?: boolean;
 }
 
-const { titulo, descricao, path, itens, slot = "lista" } = Astro.props;
+const { titulo, descricao, path, itens, slot = "lista", noindex = false } = Astro.props;
 ---
 
-<Base title={titulo} description={descricao} path={path} crumbs={[{ nome: "Início", href: "/" }, { nome: titulo, href: path }]}>
+<Base title={titulo} description={descricao} path={path} noindex={noindex} crumbs={[{ nome: "Início", href: "/" }, { nome: titulo, href: path }]}>
   <div class="mx-auto max-w-[1100px] px-3 py-6">
     <h1 class="text-2xl font-bold tracking-tight">{titulo}</h1>
     <p class="mt-2 max-w-3xl text-[14px] leading-relaxed text-muted">{descricao}</p>
@@ -22,9 +23,11 @@ const { titulo, descricao, path, itens, slot = "lista" } = Astro.props;
       <slot />
     </div>
     {itens.length > 0 && (
-      <div class="mt-6">
+      <section class="mt-8">
+        <h2 class="text-sm font-bold uppercase tracking-wide">Na imprensa</h2>
+        <p class="mt-1 text-[13px] text-muted">Manchetes de outros veículos, com link para a fonte. Não são matérias do O Mercado TV.</p>
         <NewsList itens={itens} slot={slot} limite={itens.length} />
-      </div>
+      </section>
     )}
   </div>
 </Base>

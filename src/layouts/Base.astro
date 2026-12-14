@@ -16,6 +16,7 @@ interface Props {
   description?: string;
   path?: string;
   crumbs?: Crumb[];
+  noindex?: boolean;
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   description = site.descricao,
   path = Astro.url.pathname,
   crumbs = [],
+  noindex = false,
 } = Astro.props;
 const canonical = new URL(path, site.url).toString();
 const titulo = title === site.nome ? site.nome : `${title} — ${site.nome}`;
@@ -59,6 +61,7 @@ const trilha =
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{titulo}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
