@@ -1,18 +1,18 @@
 export type JanelaAgenda = "hoje" | "amanha" | "semana";
+export type DestaqueAgenda = "fomc" | "copom" | "ipca" | "pib" | "pnad";
 
 export interface EventoOficial {
   id: string;
   nome: string;
   dia: string;
-  hora: null;
-  pais: "EUA";
-  importancia: 3;
+  hora: string | null;
+  pais: "EUA" | "Brasil";
+  importancia: 2 | 3;
   anterior: null;
   projecao: null;
   atual: null;
-  destaque: "fomc";
+  destaque: DestaqueAgenda;
   fonte: string;
-  projecoes: boolean;
 }
 
 export function somarDias(iso: string, dias: number): string {
@@ -48,7 +48,54 @@ export function eventosFomc(
     atual: null,
     destaque: "fomc",
     fonte,
-    projecoes: reuniao.projecoes,
+  }));
+}
+
+export function eventosCopom(
+  reunioes: { inicio: string; fim: string }[],
+  fonte: string,
+): EventoOficial[] {
+  return reunioes.map((reuniao) => ({
+    id: `copom-${reuniao.fim}`,
+    nome: "Copom",
+    dia: reuniao.fim,
+    hora: null,
+    pais: "Brasil",
+    importancia: 3,
+    anterior: null,
+    projecao: null,
+    atual: null,
+    destaque: "copom",
+    fonte,
+  }));
+}
+
+export function eventosIbge(
+  itens: {
+    id: string;
+    nome: string;
+    dia: string;
+    hora: string;
+    referencia: string;
+  }[],
+  fonte: string,
+): EventoOficial[] {
+  return itens.map((item) => ({
+    id: item.id,
+    nome: `${item.nome} · ref. ${item.referencia}`,
+    dia: item.dia,
+    hora: item.hora,
+    pais: "Brasil",
+    importancia: item.nome.startsWith("PNAD") ? 2 : 3,
+    anterior: null,
+    projecao: null,
+    atual: null,
+    destaque: item.nome.startsWith("IPCA")
+      ? "ipca"
+      : item.nome.startsWith("PIB")
+        ? "pib"
+        : "pnad",
+    fonte,
   }));
 }
 
@@ -57,12 +104,16 @@ export function filtrarJanela(
   hoje: string,
   janela: JanelaAgenda,
 ): EventoOficial[] {
-  return eventos.filter((evento) => naJanela(evento.dia, hoje, janela));
+  return eventos
+    .filter((evento) => naJanela(evento.dia, hoje, janela))
+    .sort((a, b) => a.dia.localeCompare(b.dia) || a.nome.localeCompare(b.nome));
 }
 
 export function proximos(
   eventos: EventoOficial[],
   hoje: string,
 ): EventoOficial[] {
-  return eventos.filter((evento) => evento.dia >= hoje);
+  return eventos
+    .filter((evento) => evento.dia >= hoje)
+    .sort((a, b) => a.dia.localeCompare(b.dia) || a.nome.localeCompare(b.nome));
 }

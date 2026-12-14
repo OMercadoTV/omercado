@@ -592,6 +592,7 @@ body.layout-c a {
 #g-commodities:checked ~ .mk-chips label[for="g-commodities"],
 #g-cripto:checked ~ .mk-chips label[for="g-cripto"],
 #g-juros:checked ~ .mk-chips label[for="g-juros"],
+#g-acoes:checked ~ .mk-chips label[for="g-acoes"],
 #j-hoje:checked ~ .mk-chips label[for="j-hoje"],
 #j-amanha:checked ~ .mk-chips label[for="j-amanha"],
 #j-semana:checked ~ .mk-chips label[for="j-semana"] {
@@ -718,6 +719,7 @@ body.layout-c a {
   border-radius: 50%;
   background: #e10600;
 }
+.ag-imp i.ag-off { background: #ddd; }
 .ag-evento dl {
   display: grid;
   grid-template-columns: repeat(4, 72px);
@@ -753,7 +755,8 @@ body.layout-c a {
   #g-moedas:checked ~ #moedas,
   #g-commodities:checked ~ #commodities,
   #g-cripto:checked ~ #cripto,
-  #g-juros:checked ~ #juros { display: block; }
+  #g-juros:checked ~ #juros,
+  #g-acoes:checked ~ #acoes { display: block; }
   .ag-evento, .mk-imprensa a { grid-template-columns: 1fr; }
   .ag-evento dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mk-head h1, .ag-page h1 { font-size: 32px; }

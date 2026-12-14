@@ -1,10 +1,21 @@
 ---
 import TradingView from "../components/TradingView.astro";
 import calendario from "../data/calendario-oficial.json";
-import { eventosFomc, filtrarJanela, proximos, type JanelaAgenda } from "../lib/agenda.ts";
+import {
+  eventosCopom,
+  eventosFomc,
+  eventosIbge,
+  filtrarJanela,
+  proximos,
+  type JanelaAgenda,
+} from "../lib/agenda.ts";
 import Base from "../layouts/Base.astro";
 
-const eventos = eventosFomc(calendario.fomc.reunioes, calendario.fomc.fonte);
+const eventos = [
+  ...eventosFomc(calendario.fomc.reunioes, calendario.fomc.fonte),
+  ...eventosCopom(calendario.copom.reunioes, calendario.copom.fonte),
+  ...eventosIbge(calendario.ibge.eventos, calendario.ibge.fonte),
+];
 const hoje = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Sao_Paulo",
   year: "numeric",
@@ -35,7 +46,7 @@ function rotuloDia(iso: string): string {
 
 <Base
   title="Agenda"
-  description="Linha do tempo com o FOMC copiado do Federal Reserve. Copom, payroll e IPCA não entram sem data de fonte. O calendário global é o widget gratuito da TradingView."
+  description="Calendário econômico com Copom do Banco Central, FOMC do Federal Reserve, IPCA, PIB e PNAD do IBGE, e o widget gratuito da TradingView para o resto do mundo."
   path="/calendario"
   crumbs={[{ nome: "Início", href: "/" }, { nome: "Agenda", href: "/calendario" }]}
 >
@@ -46,14 +57,16 @@ function rotuloDia(iso: string): string {
     </nav>
     <header class="mk-head">
       <h1>Agenda</h1>
-      <p>Horário de Brasília. Anterior, projeção e atual só aparecem quando há fonte. Nesta base, esses três campos estão vazios.</p>
+      <p>Horário de Brasília. As datas saem do Banco Central, do Federal Reserve e do IBGE. Anterior, projeção e atual não são inventados: o widget abaixo é quem mostra esses três campos, com a marca da TradingView.</p>
     </header>
 
     <div class="ag-tags" aria-label="Destaques">
-      <span class="ag-tag ag-tag-on">FOMC · data oficial</span>
-      <span class="ag-tag">Copom · sem data própria</span>
-      <span class="ag-tag">Payroll · sem data própria</span>
-      <span class="ag-tag">IPCA · sem data própria</span>
+      <span class="ag-tag ag-tag-on">Copom · Banco Central</span>
+      <span class="ag-tag ag-tag-on">FOMC · Federal Reserve</span>
+      <span class="ag-tag ag-tag-on">IPCA · IBGE</span>
+      <span class="ag-tag ag-tag-on">PIB · IBGE</span>
+      <span class="ag-tag ag-tag-on">PNAD · IBGE</span>
+      <span class="ag-tag">Payroll · no calendário da TradingView</span>
     </div>
 
     <input class="mk-radio" type="radio" name="ag" id="j-hoje" checked />
@@ -70,7 +83,7 @@ function rotuloDia(iso: string): string {
           <div class="ag-vazio">
             <p>Janela vazia</p>
             <h3>Nenhum evento oficial {janela.rotulo === "Hoje" ? "hoje" : janela.rotulo === "Amanhã" ? "amanhã" : "nesta semana"}.</h3>
-            <p>Copom, payroll e IPCA não foram preenchidos. A página do Copom no Banco Central depende de JavaScript, e esta versão não inventa a data. O próximo FOMC verificado está em Próximos.</p>
+            <p>Nesta janela não há Copom, FOMC, IPCA, PIB nem PNAD. O próximo evento oficial está em Próximos. Payroll e o restante do mundo ficam no calendário da TradingView, mais abaixo.</p>
           </div>
         ) : (
           <ol class="ag-lista">
@@ -79,13 +92,13 @@ function rotuloDia(iso: string): string {
                 <time datetime={evento.dia}>{rotuloDia(evento.dia)}</time>
                 <div>
                   <strong>{evento.nome}</strong>
-                  <span class="ag-pais"><span aria-hidden="true">🇺🇸</span> {evento.pais}</span>
+                  <span class="ag-pais"><span aria-hidden="true">{evento.pais === "EUA" ? "🇺🇸" : "🇧🇷"}</span> {evento.pais}</span>
                   <span class="ag-imp" aria-label={`Importância ${evento.importancia} de 3`}>
                     <i></i><i></i><i></i>
                   </span>
                 </div>
                 <dl>
-                  <div><dt>Hora</dt><dd>—</dd></div>
+                  <div><dt>Hora</dt><dd>{evento.hora ?? "—"}</dd></div>
                   <div><dt>Anterior</dt><dd>—</dd></div>
                   <div><dt>Projeção</dt><dd>—</dd></div>
                   <div><dt>Atual</dt><dd>—</dd></div>
@@ -98,19 +111,19 @@ function rotuloDia(iso: string): string {
     ))}
 
     <section class="ag-bloco" id="proximos">
-      <h2>Próximos · FOMC</h2>
-      <p class="lc-by">{calendario.fomc.nota} <a href={calendario.fomc.fonte} rel="noopener noreferrer">Fonte oficial</a></p>
+      <h2>Próximos oficiais</h2>
+      <p class="lc-by">O que é: as próximas divulgações que o portal leu nas fontes oficiais. Por que importa: são as datas em que juros, inflação, atividade e emprego podem mover o mercado. <a href={calendario.copom.fonte} rel="noopener noreferrer">Copom</a> · <a href={calendario.fomc.fonte} rel="noopener noreferrer">FOMC</a> · <a href={calendario.ibge.fonte} rel="noopener noreferrer">IBGE</a></p>
       <ol class="ag-lista">
         {seguintes.map((evento) => (
           <li class="ag-evento">
             <time datetime={evento.dia}>{rotuloDia(evento.dia)}</time>
             <div>
               <strong>{evento.nome}</strong>
-              <span class="ag-pais"><span aria-hidden="true">🇺🇸</span> {evento.pais}</span>
-              <span class="ag-imp" aria-label="Importância 3 de 3"><i></i><i></i><i></i></span>
+              <span class="ag-pais"><span aria-hidden="true">{evento.pais === "EUA" ? "🇺🇸" : "🇧🇷"}</span> {evento.pais}</span>
+              <span class="ag-imp" aria-label={`Importância ${evento.importancia} de 3`}><i></i><i class={evento.importancia < 2 ? "ag-off" : ""}></i><i class={evento.importancia < 3 ? "ag-off" : ""}></i></span>
             </div>
             <dl>
-              <div><dt>Hora</dt><dd>—</dd></div>
+              <div><dt>Hora</dt><dd>{evento.hora ?? "—"}</dd></div>
               <div><dt>Anterior</dt><dd>—</dd></div>
               <div><dt>Projeção</dt><dd>—</dd></div>
               <div><dt>Atual</dt><dd>—</dd></div>
@@ -121,13 +134,8 @@ function rotuloDia(iso: string): string {
     </section>
 
     <section class="ag-bloco" id="copom">
-      <h2>Copom</h2>
-      <div class="ag-vazio">
-        <p>Sem data própria</p>
-        <h3>O calendário do Copom não foi lido.</h3>
-        <p>{calendario.copom.nota}</p>
-        <p><a href={calendario.copom.fonte} rel="noopener noreferrer">Abrir o calendário no Banco Central</a></p>
-      </div>
+      <h2>Como ler</h2>
+      <p class="lc-by">{calendario.copom.nota} {calendario.fomc.nota} {calendario.ibge.nota} Temporada de balanços e Tesouro Direto não entraram: não há endpoint público gratuito confirmado para essas duas listas. Payroll americano aparece no widget, não numa lista nossa.</p>
     </section>
 
     <section class="ag-bloco" id="global">

@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-14T16:48:53-03:00",
+  "geradoEm": "2026-12-14T19:27:27-03:00",
   "fuso": "America/Sao_Paulo",
   "selic": {
     "nome": "Selic meta",
@@ -10,6 +10,42 @@
     "serie": "432",
     "status": "ok",
     "aviso": "Meta da Selic. Não é taxa intradiária.",
+    "classificacao": null,
+    "classificacaoOriginal": null
+  },
+  "cdi": {
+    "nome": "CDI diário",
+    "valor": 0.050788,
+    "unidade": "% ao dia",
+    "data": "11/12/2026",
+    "fonte": "Banco Central do Brasil, SGS série 12",
+    "serie": "12",
+    "status": "ok",
+    "aviso": "Taxa diária do CDI. Não é a taxa ao ano.",
+    "classificacao": null,
+    "classificacaoOriginal": null
+  },
+  "ipca12m": {
+    "nome": "IPCA 12 meses",
+    "valor": 4.82,
+    "unidade": "%",
+    "data": "01/11/2026",
+    "fonte": "Banco Central do Brasil, SGS série 13522",
+    "serie": "13522",
+    "status": "ok",
+    "aviso": "Variação acumulada em 12 meses. A data é a do mês de referência.",
+    "classificacao": null,
+    "classificacaoOriginal": null
+  },
+  "focusIpca": {
+    "nome": "Focus IPCA",
+    "valor": 5.1831,
+    "unidade": "%",
+    "data": "11/12/2026",
+    "fonte": "Banco Central, Expectativas de Mercado (Olinda)",
+    "serie": "2026",
+    "status": "ok",
+    "aviso": "Mediana anual do Focus para o IPCA. Não é o índice realizado.",
     "classificacao": null,
     "classificacaoOriginal": null
   },

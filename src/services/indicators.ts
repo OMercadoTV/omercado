@@ -64,8 +64,34 @@ export function pontoMedo(
   };
 }
 
+export function pontoNumero(
+  nome: string,
+  valor: number | null,
+  unidade: string,
+  data: string | null,
+  fonte: string,
+  serie: string | null,
+  aviso: string,
+): IndicadorPonto {
+  return {
+    nome,
+    valor,
+    unidade,
+    data,
+    fonte,
+    serie,
+    status: valor === null ? "indisponivel" : "ok",
+    aviso,
+    classificacao: null,
+    classificacaoOriginal: null,
+  };
+}
+
 export function montarIndicadores(
   selic: IndicadorPonto,
+  cdi: IndicadorPonto,
+  ipca12m: IndicadorPonto,
+  focusIpca: IndicadorPonto,
   medo: IndicadorPonto,
   agora: Date,
 ): IndicatorsSnapshot {
@@ -73,6 +99,9 @@ export function montarIndicadores(
     geradoEm: formatBrasilia(agora).iso,
     fuso: "America/Sao_Paulo",
     selic,
+    cdi,
+    ipca12m,
+    focusIpca,
     medoGanancia: medo,
   };
 }

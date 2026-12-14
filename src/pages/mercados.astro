@@ -49,7 +49,7 @@ const destaques = [
     symbol: "BINANCE:BTCUSDT",
     quoteId: "btc",
     selic: false,
-    nota: "O número é Binance. O traço é o widget da TradingView.",
+    nota: "O número é CoinGecko. O traço é o widget da TradingView.",
   },
   {
     id: "petroleo",
@@ -119,7 +119,7 @@ const panorama = {
     </nav>
     <header class="mk-head">
       <h1>Mercados</h1>
-      <p>Coleta própria às {horaColeta} em Brasília. Índice, DI futuro e petróleo ficam no widget gratuito, com a marca da TradingView.</p>
+      <p>O que é: o painel de preços do dia. Por que importa: câmbio, juros e inflação mudam o custo do dinheiro no Brasil, e os índices mostram o humor das bolsas. Coleta própria às {horaColeta}, horário de Brasília. Índice, commodity e as ações da B3 ficam em widgets gratuitos da TradingView, sem chave e sem preço inventado.</p>
     </header>
 
     <div class="mk-destaques">
@@ -159,11 +159,33 @@ const panorama = {
       })}
     </div>
 
+    <TradingView
+      script="embed-widget-ticker-tape.js"
+      altura="52px"
+      tema="light"
+      rotulo="Faixa de índices e commodities · TradingView · não é a coleta do portal"
+      config={{
+        symbols: [
+          { proName: "BMFBOVESPA:IBOV", title: "Ibovespa" },
+          { proName: "FX_IDC:USDBRL", title: "Dólar spot" },
+          { proName: "TVC:UKOIL", title: "Brent" },
+          { proName: "TVC:GOLD", title: "Ouro" },
+          { proName: "BINANCE:BTCUSDT", title: "Bitcoin" },
+        ],
+        showSymbolLogo: false,
+        colorTheme: "light",
+        isTransparent: true,
+        displayMode: "adaptive",
+        locale: "br",
+      }}
+    />
+
     <input class="mk-radio" type="radio" name="mk" id="g-indices" />
     <input class="mk-radio" type="radio" name="mk" id="g-moedas" checked />
     <input class="mk-radio" type="radio" name="mk" id="g-commodities" />
     <input class="mk-radio" type="radio" name="mk" id="g-cripto" />
     <input class="mk-radio" type="radio" name="mk" id="g-juros" />
+    <input class="mk-radio" type="radio" name="mk" id="g-acoes" />
 
     <div class="mk-chips" role="radiogroup" aria-label="Grupos">
       <label for="g-indices">Índices</label>
@@ -171,6 +193,7 @@ const panorama = {
       <label for="g-commodities">Commodities</label>
       <label for="g-cripto">Cripto</label>
       <label for="g-juros">Juros</label>
+      <label for="g-acoes">Ações</label>
     </div>
     <nav class="mk-ancoras" aria-label="Grupos">
       <a href="#indices">Índices</a>
@@ -178,11 +201,12 @@ const panorama = {
       <a href="#commodities">Commodities</a>
       <a href="#cripto">Cripto</a>
       <a href="#juros">Juros</a>
+      <a href="#acoes">Ações</a>
     </nav>
 
     <section class="mk-painel" id="indices">
       <h2>Índices</h2>
-      <p class="lc-by">Widget gratuito. O portal não grava esses preços.</p>
+      <p class="lc-by">O que é: cestas de ações que resumem uma bolsa. Por que importa: o Ibovespa é o termômetro da B3, e S&P 500, Nasdaq e Dow mostram o mercado americano. O número é do widget, não de uma base nossa.</p>
       <TradingView
         script="embed-widget-market-overview.js"
         altura="320px"
@@ -205,12 +229,13 @@ const panorama = {
 
     <section class="mk-painel" id="moedas">
       <h2>Moedas</h2>
+      <p class="lc-by">O que é: quantos reais compra um dólar, um euro ou uma libra. Por que importa: o câmbio mexe em inflação, dívida em moeda estrangeira e o lucro das exportadoras. A PTAX é o fechamento oficial do Banco Central, não o preço de balcão.</p>
       <TabelaCotacoes titulo="Câmbio coletado pelo portal. PTAX é fechamento, não é o dólar de balcão." itens={moedas} />
     </section>
 
     <section class="mk-painel" id="commodities">
       <h2>Commodities</h2>
-      <p class="lc-by">Widget gratuito. Sem preço próprio de petróleo ou ouro.</p>
+      <p class="lc-by">O que é: petróleo e ouro negociados no mercado internacional. Por que importa: o Brent entra na conta da gasolina e da Petrobras, e o ouro costuma reagir a juros e a risco. Sem série própria, o preço fica no widget.</p>
       <TradingView
         script="embed-widget-market-overview.js"
         altura="280px"
@@ -233,43 +258,102 @@ const panorama = {
 
     <section class="mk-painel" id="cripto">
       <h2>Cripto</h2>
+      <p class="lc-by">O que é: o preço em dólar de Bitcoin, Ethereum e Solana. Por que importa: são os ativos digitais de maior volume e entram na conversa de risco do dia. A fonte preferida é a CoinGecko; se ela falhar, vale a Binance.</p>
       <TabelaCotacoes titulo="Pares em USDT na Binance, dados públicos de mercado." itens={cripto} />
     </section>
 
     <section class="mk-painel" id="juros">
-      <h2>Juros</h2>
+      <h2>Juros e inflação</h2>
+      <p class="lc-by">O que é: o preço do dinheiro e a alta dos preços. Por que importa: a Selic é a meta do Copom, o CDI corrige boa parte dos investimentos de renda fixa, o IPCA é a inflação oficial e o Focus é a mediana do que o mercado espera para o IPCA do ano. O DI futuro não entrou: o símbolo gratuito testado voltou inválido.</p>
       <table class="mk-tabela">
-        <caption>Selic meta da coleta do Banco Central. O DI futuro está só no widget.</caption>
+        <caption>Séries públicas do Banco Central. Variação em branco quando a série não traz o dado anterior nesta coleta.</caption>
         <thead>
           <tr>
             <th>Indicador</th>
             <th class="mk-num">Valor</th>
-            <th class="mk-num">Variação</th>
             <th>Data</th>
             <th>Fonte</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row">
-              {indicadores.selic.nome}
-              <small>{indicadores.selic.aviso}</small>
-            </th>
-            <td class="mk-num">
-              {indicadores.selic.valor === null ? "—" : formatPreco(indicadores.selic.valor, 2)}
-              <small>{indicadores.selic.unidade}</small>
-            </td>
-            <td class="mk-num mk-flat">—</td>
-            <td>{indicadores.selic.data}</td>
-            <td>{indicadores.selic.fonte}</td>
-          </tr>
+          {[indicadores.selic, indicadores.cdi, indicadores.ipca12m, indicadores.focusIpca].map((item) => (
+            <tr>
+              <th scope="row">
+                {item.nome}
+                <small>{item.aviso}</small>
+              </th>
+              <td class="mk-num">
+                {item.valor === null ? "—" : formatPreco(item.valor, item.nome === "CDI diário" ? 4 : 2)}
+                <small>{item.unidade}</small>
+              </td>
+              <td>{item.data ?? "—"}</td>
+              <td>{item.fonte}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
-      <p class="lc-by">O contrato de DI futuro não entrou: o símbolo gratuito testado voltou inválido. Sem número de exemplo no lugar.</p>
+    </section>
+
+    <section class="mk-painel" id="acoes">
+      <h2>Ações da B3</h2>
+      <p class="lc-by">O que é: um mapa e um ranking das ações do Ibovespa. Por que importa: mostra onde o dinheiro entrou e saiu no pregão, além do índice. Os números são do widget gratuito, não de uma planilha nossa.</p>
+      <TradingView
+        script="embed-widget-stock-heatmap.js"
+        altura="460px"
+        tema="light"
+        rotulo="Mapa de calor do Ibovespa · TradingView"
+        config={{
+          dataSource: "IBOV",
+          blockSize: "market_cap_basic",
+          blockColor: "change",
+          grouping: "sector",
+          locale: "br",
+          colorTheme: "light",
+          hasTopBar: true,
+          isDataSetEnabled: false,
+          isZoomEnabled: true,
+          hasSymbolTooltip: true,
+          width: "100%",
+          height: "460",
+        }}
+      />
+      <TradingView
+        script="embed-widget-hotlists.js"
+        altura="420px"
+        tema="light"
+        rotulo="Maiores altas e baixas na B3 · TradingView"
+        config={{
+          exchange: "BMFBOVESPA",
+          dateRange: "1D",
+          showChart: true,
+          locale: "br",
+          isTransparent: true,
+          showSymbolLogo: false,
+          width: "100%",
+          height: "420",
+        }}
+      />
+      <TradingView
+        script="embed-widget-screener.js"
+        altura="490px"
+        tema="light"
+        rotulo="Filtro de ações do Brasil · TradingView"
+        config={{
+          width: "100%",
+          height: 490,
+          defaultColumn: "overview",
+          defaultScreen: "general",
+          market: "brazil",
+          showToolbar: true,
+          colorTheme: "light",
+          locale: "br",
+        }}
+      />
     </section>
 
     <section class="mk-grafico" id="grafico">
       <h2>Gráfico</h2>
+      <p class="lc-by">O que é: o gráfico interativo do Ibovespa. Por que importa: permite ver o pregão e trocar o ativo sem sair da página. É o widget gratuito da TradingView.</p>
       <TradingView
         script="embed-widget-advanced-chart.js"
         altura="420px"
