@@ -16,9 +16,16 @@ export const navigation: NavItem[] = [
   { label: "Curiosidades", href: "/curiosidades" },
 ];
 
+export const redacao = [
+  { label: "Quem somos", href: "/equipe" },
+  { label: "Sobre", href: "/sobre" },
+  { label: "Expediente", href: "/expediente" },
+  { label: "Política editorial", href: "/politica-editorial" },
+  { label: "Correções", href: "/correcoes" },
+] as const;
+
 export const institucional = [
-  { label: "Quem somos", href: "/quem-somos" },
-  { label: "Equipe", href: "/equipe" },
+  { label: "Quem somos", href: "/equipe" },
   { label: "Contato", href: "/contato" },
   { label: "Anuncie conosco", href: "/anuncie" },
   { label: "Política editorial", href: "/politica-editorial" },

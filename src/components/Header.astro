@@ -1,5 +1,5 @@
 ---
-import { navigation } from "../config/navigation.config.ts";
+import { navigation, redacao } from "../config/navigation.config.ts";
 
 const caminho = Astro.url.pathname;
 ---
@@ -14,6 +14,14 @@ const caminho = Astro.url.pathname;
         <a href={item.href} aria-current={caminho === item.href ? "page" : undefined}>{item.label}</a>
       ))}
     </nav>
+    <details class="lc-mais">
+      <summary>Mais</summary>
+      <div class="lc-mais-panel">
+        {redacao.map((item) => (
+          <a href={item.href} aria-current={caminho === item.href ? "page" : undefined}>{item.label}</a>
+        ))}
+      </div>
+    </details>
     <a class="lc-cta" href="/tv">Assista ao vivo</a>
     <button type="button" class="lc-menu" data-menu-button aria-expanded="false" aria-controls="menu-c">Menu</button>
   </div>
@@ -21,6 +29,8 @@ const caminho = Astro.url.pathname;
     {navigation.map((item) => (
       <a href={item.href} class="block py-2 text-sm font-semibold uppercase text-white">{item.label}</a>
     ))}
-    <a href="/equipe" class="block py-2 text-sm text-[#D9D9D9]">Equipe</a>
+    {redacao.map((item) => (
+      <a href={item.href} class="block py-2 text-sm text-[#D9D9D9]">{item.label}</a>
+    ))}
   </div>
 </header>

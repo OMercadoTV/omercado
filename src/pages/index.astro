@@ -1,7 +1,6 @@
 ---
 import { channels } from "../config/channels.config.ts";
 import { live, maisRecentes } from "../data/portal.ts";
-import { autores } from "../data/autores.ts";
 import calendario from "../data/calendario-oficial.json";
 import { cotacoes } from "../data/portal.ts";
 import BannerRotator from "../components/BannerRotator.astro";
@@ -88,17 +87,6 @@ const tituloLive = live.titulo ?? "Transmissão do canal";
     <div style="margin-top:24px"><BannerRotator espaco="topo" altura="90px" /></div>
     <div class="lc-sech"><h2>Destaques</h2><small>reportagens do O Mercado TV</small></div>
     <p class="lc-card" style="padding:18px">Nenhuma reportagem própria publicada. Os rascunhos de exemplo não entram no ar.</p>
-
-    <div class="lc-sech"><h2>Equipe</h2></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
-      {autores.map((autor) => (
-        <a class="lc-card" href={`/autor/${autor.slug}`} style="padding:16px">
-          <img src={autor.fotoAssinatura} alt={autor.alt} width="80" height="80" style="width:80px;height:80px;object-fit:cover" />
-          <h3>{autor.nomeExibido}</h3>
-          <p class="lc-by">{autor.editorias.join(", ")}</p>
-        </a>
-      ))}
-    </div>
 
     <div class="lc-sech"><h2>Mercados</h2><small>coleta real · {cotacoes.geradoEm.slice(11, 16)} Brasília</small></div>
     <div class="lc-mk">
