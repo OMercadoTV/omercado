@@ -1,0 +1,92 @@
+backend:
+  name: github
+  repo: OMercadoTV/omercado
+  branch: develop
+  base_url: https://omercado-cms-auth.workers.dev
+  auth_endpoint: auth
+  auth_scope: public_repo
+media_folder: public/images/materias
+public_folder: /images/materias
+locale: pt
+site_url: https://omercado.tv
+collections:
+  - name: materias
+    label: Matérias
+    folder: src/content/materias
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Linha fina, name: description, widget: text }
+      - { label: Autor, name: author, widget: select, options: [alexandre-santos, sara-oliveira] }
+      - { label: Publicação, name: pubDate, widget: datetime }
+      - { label: Atualização, name: updatedDate, widget: datetime }
+      - { label: Editoria, name: section, widget: select, options: [mercados, economia, politica, internacional, criptomoedas, investimentos, negocios, tecnologia, curiosidades] }
+      - { label: Imagem, name: image, widget: image }
+      - { label: Texto alternativo, name: imageAlt, widget: string }
+      - { label: Crédito da imagem, name: imageCredit, widget: string }
+      - { label: Rascunho, name: draft, widget: boolean, default: true }
+      - { label: Exemplo, name: exemplo, widget: boolean, default: false }
+      - { label: Corpo, name: body, widget: markdown }
+  - name: patrocinados
+    label: Patrocinados
+    folder: src/content/patrocinados
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Linha fina, name: description, widget: text }
+      - { label: Anunciante, name: anunciante, widget: string }
+      - { label: Autor, name: author, widget: select, options: [alexandre-santos, sara-oliveira] }
+      - { label: Publicação, name: pubDate, widget: datetime }
+      - { label: Atualização, name: updatedDate, widget: datetime }
+      - { label: Editoria, name: section, widget: string, default: investimentos }
+      - { label: Imagem, name: image, widget: image }
+      - { label: Texto alternativo, name: imageAlt, widget: string }
+      - { label: Crédito, name: imageCredit, widget: string }
+      - { label: Rascunho, name: draft, widget: boolean, default: true }
+      - { label: Exemplo, name: exemplo, widget: boolean, default: false }
+      - { label: Corpo, name: body, widget: markdown }
+  - name: autores
+    label: Autores
+    files:
+      - label: Alexandre Santos
+        name: alexandre
+        file: src/data/autores/alexandre-santos.json
+        fields:
+          - { label: Nome, name: nome, widget: string }
+          - { label: Nome exibido, name: nomeExibido, widget: string }
+          - { label: Cargo, name: cargo, widget: text }
+          - { label: Formação, name: formacao, widget: text }
+          - { label: Bio, name: bio, widget: text }
+      - label: Sara Oliveira
+        name: sara
+        file: src/data/autores/sara-oliveira.json
+        fields:
+          - { label: Nome, name: nome, widget: string }
+          - { label: Nome exibido, name: nomeExibido, widget: string }
+          - { label: Sufixo, name: honorificSuffix, widget: string }
+          - { label: Cargo, name: cargo, widget: string }
+          - { label: Formação, name: formacao, widget: string }
+          - { label: Bio, name: bio, widget: text }
+  - name: banners
+    label: Banners
+    files:
+      - label: Lista
+        name: banners
+        file: src/data/banners.json
+        fields:
+          - label: Peças
+            name: banners
+            widget: list
+            fields:
+              - { label: Id, name: id, widget: string }
+              - { label: Espaço, name: espaco, widget: select, options: [topo, lateral, meio, rodape] }
+              - { label: Anunciante, name: anunciante, widget: string }
+              - { label: Link, name: href, widget: string }
+              - { label: Início, name: inicio, widget: string }
+              - { label: Fim, name: fim, widget: string }
+              - { label: Exemplo, name: exemplo, widget: boolean }
