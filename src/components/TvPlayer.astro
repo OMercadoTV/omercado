@@ -65,7 +65,10 @@ const opcoes = habilitados.map((canal) => ({
       </button>
     ))}
     {ocultos.map((canal) => (
-      <p class="px-2 py-1 text-[11px] uppercase text-[#D9D9D9]">Canal {canal.numero} · {canal.nome} · em breve</p>
+      <button type="button" disabled class="cursor-default border border-white/20 px-2 py-1 text-[11px] font-semibold uppercase text-[#8a8a8a]">
+        Canal {canal.numero} · {canal.nome}
+        <span class="ml-2 border border-white/30 px-1 py-px text-[10px] tracking-wide">Em breve</span>
+      </button>
     ))}
   </div>
 </section>

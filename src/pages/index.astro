@@ -7,6 +7,7 @@ import { cotacoes } from "../data/portal.ts";
 import BannerRotator from "../components/BannerRotator.astro";
 import Base from "../layouts/Base.astro";
 import { materiasPublicadas, rotuloEditoria } from "../lib/materias.ts";
+import { resolverCanal } from "../services/live.ts";
 import {
   fonteParaLeitor,
   formatPercentual,
@@ -15,26 +16,33 @@ import {
 } from "../utils/format.ts";
 
 const destaques = await materiasPublicadas();
+const ultimas = destaques.slice(0, 10);
 
 const proximas = calendario.fomc.reunioes.filter((item) => item.fim >= "2026-12-14").slice(0, 6);
-const tituloLive = live.titulo ?? "Transmissão do canal";
+const canalAberto = channels.find((canal) => canal.habilitado);
+const playback = canalAberto ? resolverCanal(canalAberto, live) : null;
+const tituloLive = playback?.titulo ?? "Transmissão do canal";
+const videoAoVivo = playback?.videoId ?? "";
+const urlYouTube = videoAoVivo
+  ? `https://www.youtube.com/watch?v=${videoAoVivo}`
+  : "https://www.youtube.com/@OMercadoTV";
 ---
 
 <Base title="O Mercado TV" path="/" crumbs={[{ nome: "Início", href: "/" }]}>
   <section class="lc-dark" id="tv">
     <div class="lc-wrap lc-hero">
-      <div>
+      <div class="lc-stage">
         <div
           data-player
-          data-video-id={live.videoId ?? ""}
+          data-video-id={videoAoVivo}
           data-title={tituloLive}
           data-channel-url="https://www.youtube.com/@OMercadoTV"
         >
           <div class="lc-pl" data-player-frame>
             <div class="absolute inset-0" data-player-stage>
-              {live.videoId ? (
+              {videoAoVivo ? (
                 <button type="button" data-player-facade class="absolute inset-0 flex items-end bg-black text-left">
-                  {live.thumbnail && <img src={live.thumbnail} alt="" width="1280" height="720" />}
+                  <img src={`https://i.ytimg.com/vi/${videoAoVivo}/hqdefault.jpg`} alt="" width="1280" height="720" />
                   <span class="relative z-10 m-3 bg-white px-3 py-1.5 text-[12px] font-bold uppercase text-black">Assistir</span>
                 </button>
               ) : (
@@ -43,18 +51,45 @@ const tituloLive = live.titulo ?? "Transmissão do canal";
                 </div>
               )}
             </div>
-            {live.aoVivo && <span class="lc-badge">AO VIVO</span>}
+            {playback?.aoVivo && <span class="lc-badge">AO VIVO</span>}
           </div>
         </div>
+      </div>
+      <aside class="lc-lb" aria-label="Últimas notícias">
+        <header class="lc-lbh">
+          <h2>Últimas notícias</h2>
+          <a href="/noticias">Ver todas</a>
+        </header>
+        <div class="lc-lbl">
+          {ultimas.length === 0 ? (
+            <p class="lc-lbi">Nenhuma reportagem publicada.</p>
+          ) : (
+            ultimas.map((materia) => (
+              <a class="lc-lbi" href={`/${materia.data.section}/${materia.id}`}>
+                <time datetime={materia.data.pubDate.toISOString()}>
+                  {materia.data.pubDate.toLocaleTimeString("pt-BR", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    timeZone: "America/Sao_Paulo",
+                  })}
+                </time>
+                <small>{rotuloEditoria[materia.data.section]}</small>
+                <p>{materia.data.title}</p>
+              </a>
+            ))
+          )}
+        </div>
+      </aside>
+      <div class="lc-meta">
         <div class="lc-pbar">
           <h1>{tituloLive}</h1>
-          <a class="lc-ib" href={live.url ?? "https://www.youtube.com/@OMercadoTV"} rel="noopener noreferrer">Abrir no YouTube</a>
+          <a class="lc-ib" href={urlYouTube} rel="noopener noreferrer">Abrir no YouTube</a>
           <a class="lc-ib" href="/tv">Tela cheia</a>
         </div>
-        <div class="lc-chs">
+        <div class="lc-chs" role="group" aria-label="Canais">
           {channels.map((canal) =>
             canal.habilitado ? (
-              <a href="/tv" class={canal.id === "petroleo" ? "on" : ""}>
+              <a href="/tv" class="on" aria-current="true">
                 <span class="lc-soon">CANAL {canal.numero}</span>
                 <span>
                   <small>CANAL {canal.numero}</small>
@@ -62,13 +97,13 @@ const tituloLive = live.titulo ?? "Transmissão do canal";
                 </span>
               </a>
             ) : (
-              <p>
+              <button type="button" disabled>
                 <span class="lc-soon">EM BREVE</span>
                 <span>
                   <small>CANAL {canal.numero}</small>
                   <b>{canal.nome}</b>
                 </span>
-              </p>
+              </button>
             ),
           )}
         </div>
