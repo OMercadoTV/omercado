@@ -17,6 +17,10 @@ export interface Banner {
 /** Peças editáveis em /admin. O rótulo "exemplo" fica visível. Não são anunciantes reais. */
 export const banners: Banner[] = dados.banners as Banner[];
 
+export function hrefDeBanner(href: string): boolean {
+  return banners.some((item) => item.href === href);
+}
+
 export function bannersAtivos(
   espaco: EspacoBanner,
   agora = new Date(),

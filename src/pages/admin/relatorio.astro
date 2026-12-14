@@ -1,0 +1,95 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="Relatório" description="Estatísticas do O Mercado TV. Sem número inventado." path="/admin/relatorio" noindex>
+  <div class="lc-wrap" style="padding:28px 28px 48px">
+    <p class="lc-by">Painel do patrocinador · horário de Brasília</p>
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end">
+      <h1 style="font:800 32px/1.1 Montserrat,sans-serif;margin:8px 0">Relatório</h1>
+      <div style="display:flex;gap:8px">
+        <button type="button" id="csv" style="border:1px solid #000;background:#fff;padding:8px 12px;font:700 12px Montserrat,sans-serif">Exportar CSV</button>
+        <button type="button" id="pdf" style="border:0;background:#000;color:#fff;padding:8px 12px;font:700 12px Montserrat,sans-serif">Imprimir</button>
+      </div>
+    </div>
+    <form id="senha" style="margin-top:16px;display:flex;gap:8px">
+      <label class="lc-by" for="campo-senha">Senha do relatório</label>
+      <input id="campo-senha" type="password" autocomplete="current-password" style="border:1px solid #ccc;padding:8px" />
+      <button type="submit" style="background:#000;color:#fff;border:0;padding:8px 12px">Abrir</button>
+    </form>
+    <p id="estado" style="margin-top:16px">Carregando…</p>
+    <div id="tabela" hidden></div>
+  </div>
+</Base>
+<style>
+  @media print {
+    header, footer, #senha, #csv, #pdf { display: none !important; }
+    body { background: #fff; }
+  }
+</style>
+<script>
+  const estado = document.querySelector<HTMLElement>("#estado");
+  const tabela = document.querySelector<HTMLElement>("#tabela");
+  const form = document.querySelector<HTMLFormElement>("#senha");
+  const campo = document.querySelector<HTMLInputElement>("#campo-senha");
+  let linhas: Record<string, unknown>[] = [];
+
+  async function carregar(senha: string) {
+    const headers: Record<string, string> = {};
+    if (senha) headers.authorization = `Bearer ${senha}`;
+    const resposta = await fetch("/api/relatorio", { headers });
+    const json = (await resposta.json()) as { erro?: string; motivo?: string; vazio?: boolean; linhas?: Record<string, unknown>[] };
+    if (resposta.status === 401) {
+      if (estado) estado.textContent = json.motivo ?? "Relatório protegido.";
+      return;
+    }
+    linhas = json.linhas ?? [];
+    if (estado) estado.textContent = json.motivo ?? (json.vazio ? "Nenhum evento neste período." : `${linhas.length} linhas.`);
+    if (!tabela) return;
+    tabela.hidden = linhas.length === 0;
+    tabela.replaceChildren();
+    if (!linhas.length) return;
+    const table = document.createElement("table");
+    table.style.width = "100%";
+    table.style.borderCollapse = "collapse";
+    const head = document.createElement("tr");
+    for (const chave of Object.keys(linhas[0] ?? {})) {
+      const th = document.createElement("th");
+      th.textContent = chave;
+      th.style.textAlign = "left";
+      th.style.padding = "8px 0";
+      head.append(th);
+    }
+    table.append(head);
+    for (const linha of linhas) {
+      const tr = document.createElement("tr");
+      for (const valor of Object.values(linha)) {
+        const td = document.createElement("td");
+        td.textContent = String(valor ?? "");
+        td.style.padding = "8px 0";
+        td.style.borderTop = "1px solid #eee";
+        tr.append(td);
+      }
+      table.append(tr);
+    }
+    tabela.append(table);
+  }
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const senha = campo?.value ?? "";
+    sessionStorage.setItem("omercado-relatorio", senha);
+    void carregar(senha);
+  });
+  document.querySelector("#csv")?.addEventListener("click", () => {
+    const chaves = Object.keys(linhas[0] ?? {});
+    const csv = [chaves.join(","), ...linhas.map((linha) => chaves.map((chave) => JSON.stringify(linha[chave] ?? "")).join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "relatorio-omercado.csv";
+    link.click();
+  });
+  document.querySelector("#pdf")?.addEventListener("click", () => window.print());
+  void carregar(sessionStorage.getItem("omercado-relatorio") ?? "");
+</script>

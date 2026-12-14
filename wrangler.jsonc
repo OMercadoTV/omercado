@@ -18,11 +18,23 @@
   "triggers": {
     "crons": ["*/5 * * * *", "*/10 * * * *", "0 * * * *"]
   },
+  "analytics_engine_datasets": [
+    {
+      "binding": "ANALYTICS",
+      "dataset": "omercado_eventos"
+    }
+  ],
   "previews": {
     "kv_namespaces": [
       {
         "binding": "OMERCADO_KV",
         "id": "074dec3203294e53aef42cc8de974f6e"
+      }
+    ],
+    "analytics_engine_datasets": [
+      {
+        "binding": "ANALYTICS",
+        "dataset": "omercado_eventos"
       }
     ]
   }
