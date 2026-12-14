@@ -19,15 +19,14 @@ O namespace `omercado-cache` (`074dec3203294e53aef42cc8de974f6e`) já está no b
 
 Com o KV vazio, `/api/*.json` devolve o snapshot que o build colocou em `dist` (cópia de `public/api`). Não precisa semear o KV antes do primeiro deploy.
 
-São três crons no mesmo Worker (o máximo da conta grátis é 5, somando todos os Workers):
+São dois crons no mesmo Worker (o máximo da conta grátis é 5, somando todos os Workers):
 
-| Cron (UTC)     | Função             | Escritas previstas |
-| -------------- | ------------------ | ------------------ |
-| `*/5 * * * *`  | Cotações           | até 288/dia        |
-| `*/10 * * * *` | Lote de notícias   | até 144/dia        |
-| `0 * * * *`    | Indicadores e live | até 48/dia         |
+| Cron (UTC)    | Função             | Escritas previstas |
+| ------------- | ------------------ | ------------------ |
+| `*/5 * * * *` | Cotações           | até 288/dia        |
+| `0 * * * *`   | Indicadores e live | até 48/dia         |
 
-O total fica perto de 480, abaixo de 1.000. Se o JSON não mudou, a escrita é pulada.
+Não há cron de manchete de outros veículos. O total fica abaixo de 1.000. Se o JSON não mudou, a escrita é pulada.
 
 ## 3. O que não criar agora
 

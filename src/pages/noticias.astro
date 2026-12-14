@@ -1,12 +1,30 @@
 ---
-import PaginaSecao from "../components/PaginaSecao.astro";
-import { noticias } from "../data/portal.ts";
+import { autorPorSlug } from "../data/autores.ts";
+import Base from "../layouts/Base.astro";
+import { materiasPublicadas, rotuloEditoria } from "../lib/materias.ts";
+
+const itens = await materiasPublicadas();
 ---
 
-<PaginaSecao noindex
-  titulo="Últimas notícias"
-  descricao="Manchetes coletadas dos feeds configurados. Cada título abre a matéria no veículo original. Não republicamos o texto."
-  path="/noticias"
-  itens={noticias.itens}
-  slot="ultimas"
-/>
+<Base title="Reportagens" description="Todas as reportagens publicadas pelo O Mercado TV." path="/noticias" crumbs={[{ nome: "Início", href: "/" }, { nome: "Reportagens", href: "/noticias" }]}>
+  <div class="lc-wrap" style="padding-top:28px;padding-bottom:48px">
+    <h1 style="font:800 40px/1 Montserrat,sans-serif">Reportagens</h1>
+    <ul class="lc-destaques" style="margin-top:22px;list-style:none;padding:0">
+      {itens.map((materia) => {
+        const autor = autorPorSlug(materia.data.author);
+        return (
+          <li>
+            <a class="lc-card" href={`/${materia.data.section}/${materia.id}`}>
+              <img src={materia.data.image} alt="" width="168" height="104" />
+              <div>
+                <small>{rotuloEditoria[materia.data.section]}</small>
+                <h2 style="font:800 18px/1.25 Montserrat,sans-serif;margin:6px 0">{materia.data.title}</h2>
+                <p class="lc-by">{autor?.nomeExibido ?? "Redação"}</p>
+              </div>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Base>

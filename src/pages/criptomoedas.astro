@@ -1,6 +1,6 @@
 ---
 import PaginaSecao from "../components/PaginaSecao.astro";
-import { cotacoes, indicadores, porCategoria } from "../data/portal.ts";
+import { cotacoes, indicadores } from "../data/portal.ts";
 import { formatPercentual, formatPreco } from "../utils/format.ts";
 
 const moedas = cotacoes.itens.filter((item) => item.grupo === "cripto");
@@ -8,10 +8,8 @@ const moedas = cotacoes.itens.filter((item) => item.grupo === "cripto");
 
 <PaginaSecao
   titulo="Criptomoedas"
-  descricao="Preços de BTC, ETH e SOL na Binance. O índice de medo e ganância traz a fonte ao lado do número."
+  descricao="Preços de BTC, ETH e SOL e as reportagens da redação. O índice de medo e ganância traz a fonte ao lado do número."
   path="/criptomoedas"
-  itens={porCategoria("criptomoedas", 40)}
-  slot="criptomoedas"
 >
   <div class="grid gap-3 sm:grid-cols-3">
     {moedas.map((item) => (

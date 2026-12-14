@@ -16,7 +16,7 @@ O domínio canônico é `https://omercado.tv`. Enquanto ele não estiver no ar, 
 1. Abra [publishercenter.google.com](https://publishercenter.google.com).
 2. O Google News não exige inscrição para o conteúdo elegível, mas a publicação ajuda a conferir a marca.
 3. Informe o nome O Mercado TV, o site `https://omercado.tv` e as páginas de transparência: `/sobre`, `/expediente`, `/politica-editorial`, `/correcoes` e `/contato`.
-4. Não envie a seção Na imprensa como se fosse notícia própria. Ela não está no news-sitemap e `/noticias` está com `noindex`.
+4. O site não publica manchete de outros veículos. O news-sitemap só tem reportagem da redação.
 
 ## Bing Webmaster
 

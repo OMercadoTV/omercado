@@ -1,13 +1,12 @@
 ---
 import TabelaCotacoes from "../components/TabelaCotacoes.astro";
 import TradingView from "../components/TradingView.astro";
-import { cotacoes, indicadores, porCategoria } from "../data/portal.ts";
+import { cotacoes, indicadores } from "../data/portal.ts";
 import Base from "../layouts/Base.astro";
 import { formatPercentual, formatPreco, horaDeIso } from "../utils/format.ts";
 
 const moedas = cotacoes.itens.filter((item) => item.grupo === "cambio");
 const cripto = cotacoes.itens.filter((item) => item.grupo === "cripto");
-const imprensa = porCategoria("mercados", 6);
 const horaColeta = horaDeIso(cotacoes.geradoEm);
 
 const destaques = [
@@ -374,17 +373,6 @@ const panorama = {
       />
     </section>
 
-    <section class="mk-imprensa">
-      <h2>Na imprensa</h2>
-      <p class="lc-by">Manchetes de outros veículos. Não são matérias do O Mercado TV.</p>
-      {imprensa.map((item) => (
-        <a href={item.url} target="_blank" rel="nofollow noopener noreferrer">
-          <time datetime={item.publicadoEm}>{horaDeIso(item.publicadoEm)}</time>
-          <span>{item.titulo}</span>
-          <small>{item.fonte}</small>
-        </a>
-      ))}
-    </section>
     <p class="lc-by mk-aviso">{cotacoes.aviso}</p>
   </div>
 </Base>

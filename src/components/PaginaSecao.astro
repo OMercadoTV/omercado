@@ -2,19 +2,15 @@
 import { autorPorSlug } from "../data/autores.ts";
 import Base from "../layouts/Base.astro";
 import { materiasPublicadas } from "../lib/materias.ts";
-import type { NewsItem } from "../types/index.ts";
-import NewsList from "./NewsList.astro";
 
 interface Props {
   titulo: string;
   descricao: string;
   path: string;
-  itens: NewsItem[];
-  slot?: string;
   noindex?: boolean;
 }
 
-const { titulo, descricao, path, itens, slot = "lista", noindex = false } = Astro.props;
+const { titulo, descricao, path, noindex = false } = Astro.props;
 const editoria = path.replace(/^\//, "");
 const proprias = (await materiasPublicadas()).filter(
   (item) => item.data.section === editoria,
@@ -47,13 +43,6 @@ const proprias = (await materiasPublicadas()).filter(
             );
           })}
         </ul>
-      </section>
-    )}
-    {itens.length > 0 && (
-      <section class="mt-8">
-        <h2 class="text-sm font-bold uppercase tracking-wide">Na imprensa</h2>
-        <p class="mt-1 text-[13px] text-muted">Manchetes de outros veículos, com link para a fonte. Não são matérias do O Mercado TV.</p>
-        <NewsList itens={itens} slot={slot} limite={itens.length} />
       </section>
     )}
   </div>
