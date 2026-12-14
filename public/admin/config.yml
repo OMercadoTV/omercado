@@ -125,7 +125,12 @@ collections:
         file: src/data/banners.json
         format: json
         fields:
-          - { label: Exemplos de cripto, name: exemplosCripto, widget: boolean, default: true }
+          - {
+              label: Exemplos de cripto,
+              name: exemplosCripto,
+              widget: boolean,
+              default: true,
+            }
           - label: Peças
             name: banners
             widget: list
@@ -150,7 +155,8 @@ collections:
                   name: formato,
                   widget: select,
                   required: false,
-                  options: ["728x90", "970x250", "970x90", "300x250", "320x100"],
+                  options:
+                    ["728x90", "970x250", "970x90", "300x250", "320x100"],
                 }
               - { label: Marca, name: marca, widget: string, required: false }
               - { label: Frases, name: frases, widget: list, required: false }

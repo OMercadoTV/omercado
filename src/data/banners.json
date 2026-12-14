@@ -59,7 +59,11 @@
       "ativo": true,
       "formato": "300x250",
       "marca": "vellora",
-      "frases": ["Vellora Wallet", "Guarde sua cripto", "No celular ou no computador"]
+      "frases": [
+        "Vellora Wallet",
+        "Guarde sua cripto",
+        "No celular ou no computador"
+      ]
     },
     {
       "id": "bingx-rodape",
