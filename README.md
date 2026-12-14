@@ -54,4 +54,4 @@ npm run preview
 | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Estado e pendências                         |
 | [AGENTS.md](AGENTS.md)                           | Regras para quem for alterar o código       |
 
-O domínio em `src/config/site.config.ts` (`https://omercadotv.com.br`) é provisório. Troque antes de apontar o DNS.
+O domínio público em `src/config/site.config.ts` é `https://omercado.tv`. Ele ainda não foi comprado; o passo para ligá-lo ao Worker está em `docs/DEPLOY.md`. O `wrangler.jsonc` não declara essa rota.
