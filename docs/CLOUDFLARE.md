@@ -22,6 +22,6 @@ Recomendação seguida: **Workers com static assets**, não Pages. Pages continu
 - Branch de produção `develop` nesta fase. `main` fica para o lançamento.
 - Build `npm run build` e deploy `npx wrangler deploy`.
 - Nenhuma variável de ambiente. O KV `omercado-cache` já está no `wrangler.jsonc`, inclusive em `previews`.
-- O domínio definitivo, se for diferente de `omercadotv.com.br`.
+- O domínio `omercado.tv` já está nos canonicals. A compra e o DNS ficam para depois; o `wrangler.jsonc` não tem custom domain. O passo a passo está em `docs/DEPLOY.md`.
 
 Não é necessário cartão para o desenho atual. Não ativar R2 nem o plano Workers de US$ 5 sem uma decisão explícita.

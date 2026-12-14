@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://omercadotv.com.br/sitemap-index.xml
+Sitemap: https://omercado.tv/sitemap-index.xml
