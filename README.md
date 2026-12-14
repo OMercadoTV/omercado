@@ -37,17 +37,9 @@ npm run preview
 - Páginas institucionais em rascunho, sem e-mail, preço ou audiência inventados.
 - Espaço de anúncio só aparece quando `advertising.config.ts` tem anunciante, imagem e link.
 
-## Publicação agendada
+## Matéria com data futura
 
-As matérias saem uma a cada 30 minutos, das 06:00 às 23:30 no horário de Rio Branco (UTC−5). Entre 00:00 e 06:00 não sai nada. O lote pode chegar com `pubDate` no futuro: o build só gera página, lista, RSS, sitemap e news-sitemap para matéria com `draft: false` e `pubDate` já vencido na hora daquele build.
-
-O Worker `omercado` dispara o rebuild nesses horários. Em UTC, os crons são `0,30 11-23 * * *` e `0,30 0-4 * * *` (06:00 e 23:30 de Rio Branco). O endereço do deploy hook não fica no git. No painel da Cloudflare, em Workers Builds do projeto, crie um hook da branch `develop` e grave o URL no Worker:
-
-```bash
-npx wrangler secret put DEPLOY_HOOK_URL
-```
-
-Sem esse secret o cron não chama nada. Para pausar, apague o secret (`npx wrangler secret delete DEPLOY_HOOK_URL`) ou desative o hook no painel. O cron continua, mas não há build novo e nenhuma matéria futura entra no ar.
+O build só gera página, lista, RSS, sitemap e news-sitemap para matéria com `draft: false` e `pubDate` já vencido na hora daquele build. Uma data futura fica de fora até o commit dela entrar em `develop` e o build rodar depois do horário.
 
 ## Documentação
 

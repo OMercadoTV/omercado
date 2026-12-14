@@ -1,5 +1,4 @@
 import { hrefDeBanner } from "../src/data/banners.ts";
-import { ehCronPublicacao } from "../src/lib/publicacao.ts";
 import {
   coletarCotacoes,
   coletarIndicadores,
@@ -21,7 +20,6 @@ export interface Env {
   RELATORIO_SENHA?: string;
   CLOUDFLARE_ACCOUNT_ID?: string;
   ANALYTICS_API_TOKEN?: string;
-  DEPLOY_HOOK_URL?: string;
 }
 
 const JSON_HEADERS = {
@@ -229,18 +227,7 @@ async function responder(
   return response;
 }
 
-async function dispararBuild(env: Env): Promise<void> {
-  const url = env.DEPLOY_HOOK_URL;
-  if (!url) return;
-  const resposta = await fetch(url, { method: "POST" });
-  if (!resposta.ok) throw new Error(`deploy hook HTTP ${resposta.status}`);
-}
-
 async function agenda(cron: string, env: Env): Promise<void> {
-  if (ehCronPublicacao(cron)) {
-    await dispararBuild(env);
-    return;
-  }
   const agora = new Date();
   if (cron === "*/5 * * * *") {
     const anterior = await lerChave<QuotesSnapshot>(
