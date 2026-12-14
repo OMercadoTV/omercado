@@ -11,6 +11,8 @@ Nada foi publicado daqui. O dono liga o repositório no painel, no plano Free. N
 
 O Worker se chama `omercado`. Os assets saem em `dist/` (`assets.directory` no `wrangler.jsonc`). O Wrangler do projeto é `^4.173.1`, acima do 4.135.0 exigido pelos Worker Previews. O workflow em `.github/workflows/ci.yml` só testa e compila; quem publica é o Workers Builds.
 
+Enquanto o host for `*.workers.dev`, o Worker acrescenta `X-Robots-Tag: noindex, nofollow` e uma meta `robots` no HTML. O domínio `omercado.tv`, quando estiver ligado no painel, não recebe essa marca. `run_worker_first` fica ligado para essa checagem existir em toda resposta.
+
 ## 2. KV
 
 O namespace `omercado-cache` (`074dec3203294e53aef42cc8de974f6e`) já está no binding `OMERCADO_KV`, no topo e no bloco `previews`. Previews por branch não herdam binding, então o bloco repete o mesmo id para a pré-visualização também ler esse KV. Cron fica só no topo: preview não recebe Cron Trigger.
