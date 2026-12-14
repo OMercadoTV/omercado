@@ -17,9 +17,27 @@ const tituloLive = live.titulo ?? "Transmissão do canal";
   <section class="lc-dark" id="tv">
     <div class="lc-wrap lc-hero">
       <div>
-        <div class="lc-pl">
-          {live.thumbnail && <img src={live.thumbnail} alt="" width="1280" height="720" />}
-          {live.aoVivo && <span class="lc-badge">AO VIVO</span>}
+        <div
+          data-player
+          data-video-id={live.videoId ?? ""}
+          data-title={tituloLive}
+          data-channel-url="https://www.youtube.com/@OMercadoTV"
+        >
+          <div class="lc-pl" data-player-frame>
+            <div class="absolute inset-0" data-player-stage>
+              {live.videoId ? (
+                <button type="button" data-player-facade class="absolute inset-0 flex items-end bg-black text-left">
+                  {live.thumbnail && <img src={live.thumbnail} alt="" width="1280" height="720" />}
+                  <span class="relative z-10 m-3 bg-white px-3 py-1.5 text-[12px] font-bold uppercase text-black">Assistir</span>
+                </button>
+              ) : (
+                <div class="flex h-full items-center justify-center px-6 text-center text-white">
+                  <p class="text-lg font-semibold">Transmissão indisponível</p>
+                </div>
+              )}
+            </div>
+            {live.aoVivo && <span class="lc-badge">AO VIVO</span>}
+          </div>
         </div>
         <div class="lc-pbar">
           <h1>{tituloLive}</h1>
