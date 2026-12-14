@@ -1,26 +1,21 @@
 # Deploy
 
-Nada foi publicado. A conta Cloudflare ainda não está ligada a este repositório. Os passos abaixo são para quando a conta existir. Não rode `wrangler deploy` antes de trocar o id do KV.
+Nada foi publicado daqui. O dono liga o repositório no painel, no plano Free. Não há variável de ambiente para preencher.
 
-## 1. Conta e repositório
+## 1. Workers Builds
 
-1. Entre em [dash.cloudflare.com](https://dash.cloudflare.com) com o plano grátis.
-2. Workers e Pages → Create → importe o GitHub `OMercadoTV/omercado`.
-3. Branch de produção: **`develop`**. Não use `main`. Esta fase não faz merge em `main`.
-4. Comando de build: `npm run build`.
-5. O deploy usa `wrangler.jsonc` (`npx wrangler deploy` no passo de publicação do Workers Builds). O diretório de assets é `dist/`.
+1. Em [dash.cloudflare.com](https://dash.cloudflare.com), Workers Builds → conecte o GitHub `OMercadoTV/omercado`.
+2. Branch de produção nesta fase: **`develop`**. `main` fica para o lançamento.
+3. Build: `npm run build`.
+4. Deploy: `npx wrangler deploy`.
 
-Workers Builds está no plano grátis com limite de minutos. O workflow em `.github/workflows/ci.yml` só testa e compila; não publica.
+O Worker se chama `omercado`. Os assets saem em `dist/` (`assets.directory` no `wrangler.jsonc`). O Wrangler do projeto é `^4.173.1`, acima do 4.135.0 exigido pelos Worker Previews. O workflow em `.github/workflows/ci.yml` só testa e compila; quem publica é o Workers Builds.
 
 ## 2. KV
 
-No computador, com `npx wrangler login` feito na conta certa:
+O namespace `omercado-cache` (`074dec3203294e53aef42cc8de974f6e`) já está no binding `OMERCADO_KV`, no topo e no bloco `previews`. Previews por branch não herdam binding, então o bloco repete o mesmo id para a pré-visualização também ler esse KV. Cron fica só no topo: preview não recebe Cron Trigger.
 
-```bash
-npx wrangler kv namespace create OMERCADO_KV
-```
-
-Copie o id para `wrangler.jsonc`, no lugar de `SUBSTITUA_PELO_ID_DO_KV`. Sem esse id o `wrangler deploy` não deve ser tentado.
+Com o KV vazio, `/api/*.json` devolve o snapshot que o build colocou em `dist` (cópia de `public/api`). Não precisa semear o KV antes do primeiro deploy.
 
 São três crons no mesmo Worker (o máximo da conta grátis é 5, somando todos os Workers):
 

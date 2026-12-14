@@ -15,7 +15,7 @@ Data: 14/12/2026. Versão 0.1.0. Sem deploy.
 
 ## Pendências
 
-- Conta Cloudflare conectada ao GitHub, KV criado, id no `wrangler.jsonc`, branch de produção `develop`.
+- Ligar o GitHub no Workers Builds, branch de produção `develop`, build `npm run build`, deploy `npx wrangler deploy`. O KV `omercado-cache` já está no `wrangler.jsonc`. Nenhuma variável de ambiente.
 - Domínio real em `site.config.ts`.
 - AwesomeAPI estava em 429; o câmbio exibido é PTAX de fechamento, com esse aviso na barra.
 - Termos comerciais da TradingView e da Binance não confirmados.

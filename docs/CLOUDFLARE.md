@@ -18,10 +18,10 @@ Recomendação seguida: **Workers com static assets**, não Pages. Pages continu
 
 ## O que a conta do usuário precisa fornecer
 
-- Acesso à conta Cloudflare (plano grátis basta).
-- Autorização para conectar o GitHub `OMercadoTV/omercado`.
-- Um namespace KV e o id colado no `wrangler.jsonc`.
-- A branch de produção apontando para `develop`.
+- Ligar o GitHub `OMercadoTV/omercado` no Workers Builds (plano Free).
+- Branch de produção `develop` nesta fase. `main` fica para o lançamento.
+- Build `npm run build` e deploy `npx wrangler deploy`.
+- Nenhuma variável de ambiente. O KV `omercado-cache` já está no `wrangler.jsonc`, inclusive em `previews`.
 - O domínio definitivo, se for diferente de `omercadotv.com.br`.
 
 Não é necessário cartão para o desenho atual. Não ativar R2 nem o plano Workers de US$ 5 sem uma decisão explícita.

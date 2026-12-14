@@ -12,10 +12,18 @@
   "kv_namespaces": [
     {
       "binding": "OMERCADO_KV",
-      "id": "SUBSTITUA_PELO_ID_DO_KV"
+      "id": "074dec3203294e53aef42cc8de974f6e"
     }
   ],
   "triggers": {
     "crons": ["*/5 * * * *", "*/10 * * * *", "0 * * * *"]
+  },
+  "previews": {
+    "kv_namespaces": [
+      {
+        "binding": "OMERCADO_KV",
+        "id": "074dec3203294e53aef42cc8de974f6e"
+      }
+    ]
   }
 }
