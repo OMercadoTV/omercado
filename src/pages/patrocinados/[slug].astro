@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from "astro:content";
+import { visivel } from "../../lib/materias.ts";
+import Base from "../../layouts/Base.astro";
+import { site } from "../../config/site.config.ts";
+import BannerRotator from "../../components/BannerRotator.astro";
+
+export async function getStaticPaths() {
+  const itens = (await getCollection("patrocinados")).filter(visivel);
+  return itens.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const url = new URL(`/patrocinados/${item.id}`, site.url).toString();
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AdvertiserContentArticle",
+  headline: item.data.title,
+  description: item.data.description,
+  datePublished: item.data.pubDate.toISOString(),
+  dateModified: item.data.updatedDate.toISOString(),
+  mainEntityOfPage: url,
+};
+---
+
+<Base title={item.data.title} description={item.data.description} path={`/patrocinados/${item.id}`} noindex crumbs={[{ nome: "Início", href: "/" }, { nome: "Patrocinados", href: "/patrocinados" }, { nome: item.data.title, href: `/patrocinados/${item.id}` }]}>
+  <article class="lc-wrap" style="padding:28px 28px 48px;max-width:820px">
+    <p style="background:#1a1a1a;color:#fff;display:inline-block;font:800 11px/1 Montserrat,sans-serif;letter-spacing:.12em;padding:6px 8px">PATROCINADO</p>
+    {item.data.exemplo && <p class="lc-by" style="margin-top:10px">Texto de exemplo. Não é anúncio de uma empresa real.</p>}
+    <h1 style="font:800 36px/1.1 Montserrat,sans-serif;margin:10px 0">{item.data.title}</h1>
+    <p>Por {item.data.anunciante}</p>
+    <div style="margin:18px 0"><BannerRotator espaco="meio" altura="120px" /></div>
+    <Content />
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
