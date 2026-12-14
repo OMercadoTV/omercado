@@ -92,6 +92,36 @@
       "horaDaColeta": "2026-12-14T19:27:27-03:00",
       "status": "fechamento",
       "aviso": "PTAX de fechamento do Banco Central (venda). AwesomeAPI indisponível (HTTP 429)."
+    },
+    {
+      "id": "ibov",
+      "nome": "Ibovespa",
+      "simbolo": "IBOV",
+      "grupo": "indice",
+      "preco": 163550.44,
+      "variacaoPercentual": -0.9829392035066038,
+      "moeda": "BRL",
+      "decimais": 0,
+      "fonte": "Yahoo Finance",
+      "horaDaFonte": "2026-12-14T18:18:00-03:00",
+      "horaDaColeta": "2026-12-14T20:35:31-03:00",
+      "status": "ok",
+      "aviso": null
+    },
+    {
+      "id": "spx",
+      "nome": "S&P 500",
+      "simbolo": "S&P 500",
+      "grupo": "indice",
+      "preco": 6984.58,
+      "variacaoPercentual": -1.1546555315973817,
+      "moeda": "USD",
+      "decimais": 2,
+      "fonte": "Yahoo Finance",
+      "horaDaFonte": "2026-12-14T18:53:31-03:00",
+      "horaDaColeta": "2026-12-14T20:35:31-03:00",
+      "status": "ok",
+      "aviso": null
     }
   ]
 }

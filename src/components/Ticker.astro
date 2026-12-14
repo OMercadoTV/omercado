@@ -6,11 +6,11 @@ import { formatPercentual, formatPreco } from "../utils/format.ts";
 <div class="lc-tick lc-dark" aria-label="Cotações">
   <div class="lc-wrap">
     {cotacoes.itens.map((item) => (
-      <span class="lc-tk" data-quote={item.id}>
+      <span class="lc-tk" data-quote={item.id} data-grupo={item.grupo} hidden={item.grupo === "indice" && item.preco === null}>
         {item.nome}
-        <b>{item.preco === null ? "indisponível" : formatPreco(item.preco, item.decimais)}</b>
+        <b data-field="preco">{item.preco === null ? "indisponível" : formatPreco(item.preco, item.decimais)}</b>
         {item.variacaoPercentual !== null && (
-          <span class={item.variacaoPercentual < 0 ? "lc-dn" : "lc-up"}>{formatPercentual(item.variacaoPercentual)}</span>
+          <span data-field="var" class={item.variacaoPercentual < 0 ? "lc-dn" : "lc-up"}>{formatPercentual(item.variacaoPercentual)}</span>
         )}
       </span>
     ))}

@@ -139,7 +139,7 @@ const urlYouTube = videoAoVivo
     <div class="lc-mk">
       <table>
         <tbody>
-          {cotacoes.itens.map((item) => (
+          {cotacoes.itens.filter((item) => item.grupo === "cripto" || item.grupo === "cambio").map((item) => (
             <tr>
               <td>{item.nome}</td>
               <td>{item.preco === null ? "indisponível" : formatPreco(item.preco, item.decimais)}</td>

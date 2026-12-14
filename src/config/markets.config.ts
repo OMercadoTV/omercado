@@ -171,3 +171,15 @@ export function instrumentosProprios(): Instrumento[] {
 export function instrumentosTradingView(): Instrumento[] {
   return instrumentos.filter((item) => item.origem === "tradingview");
 }
+
+/** Ibovespa e S&P 500 na faixa do topo. O preço vem de um gráfico público, sem chave. */
+export function indicesDaFaixa(): Instrumento[] {
+  const yahoo: Record<string, string> = { ibov: "^BVSP", spx: "^GSPC" };
+  return instrumentos
+    .filter((item) => item.id === "ibov" || item.id === "spx")
+    .map((item) => ({ ...item, codigo: yahoo[item.id] ?? item.codigo }));
+}
+
+export function yahooChartUrl(simbolo: string): string {
+  return `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(simbolo)}?interval=1d&range=5d`;
+}

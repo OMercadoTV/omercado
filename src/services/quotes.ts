@@ -173,6 +173,57 @@ export function cotacaoPtax(
   };
 }
 
+export function cotacaoYahooChart(
+  instrumento: Instrumento,
+  payload: unknown,
+  agora: Date,
+): Quote | null {
+  if (!payload || typeof payload !== "object") return null;
+  const result = (
+    payload as { chart?: { result?: Array<Record<string, unknown>> } }
+  ).chart?.result?.[0];
+  if (!result) return null;
+  const meta =
+    result.meta && typeof result.meta === "object"
+      ? (result.meta as Record<string, unknown>)
+      : null;
+  const preco = numero(meta?.regularMarketPrice);
+  if (preco === null || preco <= 0) return null;
+  const serie = (
+    result.indicators as { quote?: Array<{ close?: unknown[] }> } | undefined
+  )?.quote?.[0]?.close;
+  const fechamentos = Array.isArray(serie)
+    ? serie
+        .map(numero)
+        .filter((valor): valor is number => valor !== null && valor > 0)
+    : [];
+  const ultimo = fechamentos.at(-1) ?? null;
+  const anterior =
+    ultimo !== null && Math.abs(ultimo - preco) < 0.05
+      ? (fechamentos.at(-2) ?? null)
+      : ultimo;
+  const variacao =
+    anterior !== null && anterior > 0
+      ? ((preco - anterior) / anterior) * 100
+      : null;
+  const epoch = numero(meta?.regularMarketTime);
+  return {
+    id: instrumento.id,
+    nome: instrumento.nome,
+    simbolo: instrumento.simbolo,
+    grupo: "indice",
+    preco,
+    variacaoPercentual: variacao,
+    moeda: instrumento.moeda,
+    decimais: instrumento.decimais,
+    fonte: "Yahoo Finance",
+    horaDaFonte: epoch ? formatBrasilia(new Date(epoch * 1000)).iso : null,
+    horaDaColeta: formatBrasilia(agora).iso,
+    status: "ok",
+    aviso: null,
+  };
+}
+
 /** Se a coleta nova não tem preço, conserva o último valor e marca atraso. Nunca inventa número. */
 export function mergeQuote(
   previous: Quote | undefined,
