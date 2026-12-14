@@ -3,12 +3,12 @@
 title: "Salário mínimo de 2027 deve ir a R$ 1.743 após INPC de 4,89%"
 description: "Com a inflação de novembro, a regra de reajuste leva o piso de R$ 1.621 para R$ 1.743 em janeiro, alta de 7,5%. Valor ainda depende de decreto."
 author: alexandre-santos
-pubDate: 2026-12-14T19:36:00-03:00
-updatedDate: 2026-12-14T19:36:00-03:00
+pubDate: 2026-12-14T11:28:00-03:00
+updatedDate: 2026-12-14T20:00:00-03:00
 section: economia
 image: /images/materias/2026-12-14/salario-minimo-2027-r-1743.webp
-imageAlt: "Mãos segurando um documento azul e notas de real"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Arte gráfica com dois cartões lado a lado: salário mínimo de R$ 1.621 em 2026 e de R$ 1.743 em 2027, com aumento de R$ 122"
+imageCredit: "Arte gráfica: O Mercado TV, com dados da CNN Brasil e do Contábeis"
 draft: false
 ---
 
@@ -38,10 +38,10 @@ O microempreendedor individual (MEI) também é afetado. A contribuição mensal
 
 ## O que isso significa para você
 
-Quem ganha um salário mínimo terá R$ 122 a mais por mês a partir de janeiro. O reajuste de 7,5% fica acima da inflação de 5,20% que o mercado prevê para 2026, segundo o Boletim Focus.
+Quem ganha um salário mínimo terá R$ 122 a mais por mês a partir de janeiro. O reajuste de 7,5% fica acima da inflação de 5,20% que o mercado prevê para 2026, segundo o [Boletim Focus desta segunda (14)](https://www.cartacapital.com.br/economia/boletim-focus-mercado-financeiro-eleva-previsao-da-inflacao-pela-4a-semana-seguida/).
 
 Para quem é MEI, vale reservar os R$ 6,10 a mais por mês no guia do DAS a partir de 2027. Para empresas com muitos funcionários no piso, o reajuste entra na conta de custos do ano que vem. Leia também sobre a [segunda parcela do 13º salário](/curiosidades/13-salario-segunda-parcela).
 
 ---
 
-Com informações de [CNN Brasil](https://www.cnnbrasil.com.br/economia/money/macroeconomia/salario-minimo-deve-ter-alta-de-75-e-chegar-a-r-1-743-em-2027/) e [Contábeis](https://www.contabeis.com.br/noticias/81757/salario-minimo-2027-sera-de-r-1-743/).
+Com informações de [CNN Brasil](https://www.cnnbrasil.com.br/economia/money/macroeconomia/salario-minimo-deve-ter-alta-de-75-e-chegar-a-r-1-743-em-2027/), [Contábeis](https://www.contabeis.com.br/noticias/81757/salario-minimo-2027-sera-de-r-1-743/) e [CartaCapital](https://www.cartacapital.com.br/economia/boletim-focus-mercado-financeiro-eleva-previsao-da-inflacao-pela-4a-semana-seguida/).

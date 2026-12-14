@@ -3,8 +3,8 @@
 title: "G20 em Miami: Xi e Lula criticam tarifas na cúpula de Trump"
 description: "Na abertura do G20 no resort de Trump, Xi Jinping diz que protecionismo não torna países mais competitivos, e Lula compara tarifas a usar o comércio como arma."
 author: alexandre-santos
-pubDate: 2026-12-14T20:06:00-03:00
-updatedDate: 2026-12-14T20:06:00-03:00
+pubDate: 2026-12-14T14:22:00-03:00
+updatedDate: 2026-12-14T14:22:00-03:00
 section: internacional
 image: /images/materias/2026-12-14/g20-miami-xi-lula-tarifas.webp
 imageAlt: "Sala de conferência internacional vazia com mesa redonda e microfones"

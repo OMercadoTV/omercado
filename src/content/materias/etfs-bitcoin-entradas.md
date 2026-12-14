@@ -1,10 +1,10 @@
 ---
 
-title: "ETFs de bitcoin voltam a atrair dinheiro: US$ 571 milhões na semana"
-description: "Fundos de bitcoin nos EUA têm a primeira entrada semanal após seis semanas de saídas que somaram US$ 7,8 bilhões. Alta do Fed esfriou a procura na sexta."
+title: "ETFs de bitcoin voltam a ter entrada: US$ 571 milhões"
+description: "Fundos de bitcoin nos EUA têm a primeira entrada semanal após seis semanas de saídas de US$ 7,8 bi. A alta do Fed esfriou a procura na quinta e na sexta."
 author: alexandre-santos
-pubDate: 2026-12-14T20:18:00-03:00
-updatedDate: 2026-12-14T20:18:00-03:00
+pubDate: 2026-12-14T15:32:00-03:00
+updatedDate: 2026-12-14T20:00:00-03:00
 section: criptomoedas
 image: /images/materias/2026-12-14/etfs-bitcoin-entradas.webp
 imageAlt: "Ilustração de moedas fluindo para um recipiente de vidro iluminado em fundo azul"
@@ -24,20 +24,20 @@ A recuperação começou forte. Nos três primeiros dias da semana, os fundos re
 
 O volume negociado nos ETFs de bitcoin caiu 22,7% na semana. Nos ETFs de ether, a sequência de saídas chegou a 11 semanas, segundo o Bitcoin.com News.
 
-As contas variam conforme a fonte de dados. A SoSoValue conta seis semanas de saídas antes da virada; por isso, o Cointelegraph descreveu o resultado como a primeira entrada semanal em sete semanas. O Estadão informou que foi o primeiro saldo positivo desde outubro.
+As contas variam conforme a fonte de dados. A SoSoValue conta seis semanas de saídas antes da virada; por isso, o Cointelegraph descreveu o resultado como a primeira entrada semanal em sete semanas. O Estadão E-Investidor, citando o Mercado Bitcoin, informou que foi a primeira semana com entradas líquidas desde meados de outubro.
 
 ## Por que os ETFs importam
 
-Os ETFs são a principal porta de entrada de gestoras e investidores institucionais no bitcoin. Quando o dinheiro entra nesses fundos, as gestoras precisam comprar a criptomoeda no mercado, o que ajuda a sustentar o preço. Quando sai, acontece o contrário.
+Os ETFs são uma das principais portas de entrada de gestoras e investidores institucionais no bitcoin. Quando o dinheiro entra nesses fundos, as gestoras precisam comprar a criptomoeda no mercado, o que tende a sustentar o preço. Quando sai, acontece o contrário.
 
 Nesta segunda-feira (14), o bitcoin caiu cerca de 3% e voltou para baixo de US$ 47 mil. Leia [a cobertura do preço](/criptomoedas/bitcoin-abaixo-47-mil).
 
 ## O que isso significa para você
 
-Uma semana de entradas ainda não muda a tendência. A virada de quinta e sexta mostra que a procura institucional segue sensível aos juros americanos, e o Fed indica mais altas em 2027. Veja [o que disse Alberto Musalem, do Fed de St. Louis](/internacional/fed-musalem-juros-subir).
+Uma semana de entradas ainda não muda a tendência. Na quinta e na sexta, os investidores voltaram a tirar dinheiro dos fundos, e o Fed indica mais altas em 2027. Veja [o que disse Alberto Musalem, do Fed de St. Louis](/internacional/fed-musalem-juros-subir).
 
 No Brasil, o investidor pode comprar ETFs de bitcoin listados na B3 pela corretora, sem precisar guardar a criptomoeda por conta própria. As regras de tributação e as taxas de administração variam de fundo para fundo e devem ser comparadas antes da compra.
 
 ---
 
-Com informações de [Cointelegraph Brasil](https://cointelegraph.com.br/markets/bitcoin-etfs-first-weekly-inflows-seven-weeks) e [Bitcoin.com News](https://news.bitcoin.com/pt/bitcoin-etf/us-571-milhoes-entram-em-etfs-de-bitcoin-apos-saida-de-us-78-bi/).
+Com informações de [Cointelegraph Brasil](https://cointelegraph.com.br/markets/bitcoin-etfs-first-weekly-inflows-seven-weeks), [Bitcoin.com News](https://news.bitcoin.com/pt/bitcoin-etf/us-571-milhoes-entram-em-etfs-de-bitcoin-apos-saida-de-us-78-bi/) e [Estadão E-Investidor](https://www.estadao.com.br/einvestidor/cripto/bitcoin-sob-pressao-forca-do-dolar-alimenta-temor-de-nova-onda-de-vendas/).

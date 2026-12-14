@@ -3,8 +3,8 @@
 title: "Pacote fiscal aprovado: o que muda em gastos, bancos e big techs"
 description: "Congresso conclui PEC que limita despesas e projeto que taxa big techs, bancos e LCI e LCA novas. Governo calcula efeito de R$ 92 bilhões em 2027."
 author: sara-oliveira
-pubDate: 2026-12-14T19:48:00-03:00
-updatedDate: 2026-12-14T19:48:00-03:00
+pubDate: 2026-12-14T12:38:00-03:00
+updatedDate: 2026-12-14T12:38:00-03:00
 section: politica
 image: /images/materias/2026-12-14/pacote-fiscal-o-que-muda.webp
 imageAlt: "Pilha de documentos, martelo de juiz e calculadora sobre mesa escura"
