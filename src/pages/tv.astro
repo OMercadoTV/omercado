@@ -1,6 +1,5 @@
 ---
 import TvPlayer from "../components/TvPlayer.astro";
-import { site } from "../config/site.config.ts";
 import Base from "../layouts/Base.astro";
 ---
 
@@ -9,8 +8,7 @@ import Base from "../layouts/Base.astro";
     <h1 class="mb-3 text-2xl font-bold">TV ao vivo</h1>
     <TvPlayer />
     <p class="mt-4 max-w-3xl text-[13px] leading-relaxed text-muted">
-      O vídeo permanece no YouTube. O player usa o embed oficial em youtube-nocookie, com carregamento sob demanda e áudio mudo até você liberar o som no próprio player.
-      A live ativa é lida do feed público do canal {site.youtube}. O Canal 2 fica fora do seletor até existir uma URL em channels.config.ts.
+      A transmissão é a do canal no YouTube. O som começa mudo até você liberar no player.
     </p>
   </div>
 </Base>

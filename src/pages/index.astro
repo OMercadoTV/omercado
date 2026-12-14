@@ -7,7 +7,12 @@ import { cotacoes } from "../data/portal.ts";
 import BannerRotator from "../components/BannerRotator.astro";
 import Base from "../layouts/Base.astro";
 import { materiasPublicadas, rotuloEditoria } from "../lib/materias.ts";
-import { formatPercentual, formatPreco } from "../utils/format.ts";
+import {
+  fonteParaLeitor,
+  formatPercentual,
+  formatPreco,
+  horaPortal,
+} from "../utils/format.ts";
 
 const destaques = await materiasPublicadas();
 
@@ -86,7 +91,7 @@ const tituloLive = live.titulo ?? "Transmissão do canal";
               <div>
                 <small>{rotuloEditoria[materia.data.section]}</small>
                 <h3>{materia.data.title}</h3>
-                <p class="lc-by">{autor?.nomeExibido ?? "Redação"} · {materia.data.pubDate.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" })}</p>
+                <p class="lc-by">{autor?.nomeExibido ?? "Redação"}, {materia.data.pubDate.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" })}</p>
               </div>
             </a>
           );
@@ -94,7 +99,7 @@ const tituloLive = live.titulo ?? "Transmissão do canal";
       </div>
     )}
 
-    <div class="lc-sech"><h2>Mercados</h2><small>coleta real · {cotacoes.geradoEm.slice(11, 16)} Brasília</small></div>
+    <div class="lc-sech"><h2>Mercados</h2><small>Atualizado às {horaPortal(cotacoes.geradoEm)}</small></div>
     <div class="lc-mk">
       <table>
         <tbody>
@@ -105,15 +110,14 @@ const tituloLive = live.titulo ?? "Transmissão do canal";
               <td class={item.variacaoPercentual !== null && item.variacaoPercentual < 0 ? "lc-dn" : "lc-up"}>
                 {item.variacaoPercentual === null ? "—" : formatPercentual(item.variacaoPercentual)}
               </td>
-              <td>{item.fonte}</td>
+              <td>{fonteParaLeitor(item.fonte)}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p class="lc-by" style="padding-bottom:10px">{cotacoes.aviso}</p>
     </div>
 
-    <div class="lc-sech"><h2>Agenda</h2><small>FOMC · Federal Reserve · não é projeção nossa</small></div>
+    <div class="lc-sech"><h2>Agenda</h2><small>Federal Reserve</small></div>
     <div class="lc-cal">
       <table>
         <thead><tr><th>Fim</th><th>Reunião</th></tr></thead>
@@ -121,7 +125,7 @@ const tituloLive = live.titulo ?? "Transmissão do canal";
           {proximas.map((item) => (
             <tr>
               <td>{item.fim.split("-").reverse().join("/")}</td>
-              <td>FOMC{item.projecoes ? " · com projeções" : ""}</td>
+              <td>FOMC{item.projecoes ? ", com projeções" : ""}</td>
             </tr>
           ))}
         </tbody>

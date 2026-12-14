@@ -5,7 +5,7 @@ import { indicadores } from "../data/portal.ts";
 
 <PaginaSecao
   titulo="Economia"
-  descricao="Inflação, juros e o último ponto válido da Selic meta. Indicador de reunião, não é cotação intradiária."
+  descricao="Inflação, juros e a Selic."
   path="/economia"
 >
   <div id="indicadores" class="border border-line p-4">
@@ -16,7 +16,7 @@ import { indicadores } from "../data/portal.ts";
       <p class="mt-2 text-3xl font-bold tabular-nums">{indicadores.selic.valor.toLocaleString("pt-BR")}<span class="ml-1 text-base font-medium">% a.a.</span></p>
     )}
     <p class="mt-2 text-[12px] text-muted">
-      {indicadores.selic.fonte}{indicadores.selic.data ? ` · data da série ${indicadores.selic.data}` : ""}. {indicadores.selic.aviso}
+      Fonte: Banco Central{indicadores.selic.data ? `, ${indicadores.selic.data}` : ""}.
     </p>
   </div>
 </PaginaSecao>

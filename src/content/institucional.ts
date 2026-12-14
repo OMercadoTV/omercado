@@ -9,13 +9,12 @@ export const paginas: PaginaInstitucional[] = [
   {
     slug: "quem-somos",
     titulo: "Quem somos",
-    descricao: "O que é o portal O Mercado TV nesta primeira versão.",
+    descricao: "O portal O Mercado TV.",
     blocos: [
       {
         texto: [
-          "O Mercado TV é um portal brasileiro de notícias financeiras com uma TV ao vivo em cima do canal de YouTube @OMercadoTV. O slogan é: O Brasil em pauta. O mercado em foco.",
-          "Esta página é o rascunho institucional da primeira versão. Não há CNPJ, endereço, redação ou audiência publicados aqui, porque esses dados ainda não foram informados. Quando existirem, entram neste texto com fonte.",
-          "O portal não grava vídeo. A transmissão continua no YouTube. As manchetes são títulos de feeds públicos, com link para o veículo que publicou a matéria.",
+          "O Mercado TV é um portal de notícias de economia, com transmissão ao vivo do canal @OMercadoTV.",
+          "As reportagens são da redação. O vídeo continua no YouTube.",
         ],
       },
     ],
@@ -23,13 +22,12 @@ export const paginas: PaginaInstitucional[] = [
   {
     slug: "contato",
     titulo: "Contato",
-    descricao: "Como falar com o portal quando houver um canal publicado.",
+    descricao: "Como falar com a redação.",
     blocos: [
       {
         texto: [
-          "O e-mail de contato ainda não foi definido em site.config.ts. Por isso não há formulário: um botão de envio sem destino seria um beco.",
-          "O canal público que já existe é o YouTube @OMercadoTV. O endereço está no rodapé e no cabeçalho.",
-          "Quando um e-mail for preenchido na configuração, esta página passa a exibi-lo.",
+          "O canal da redação é o YouTube @OMercadoTV.",
+          "O e-mail de contato será publicado nesta página quando estiver definido.",
         ],
       },
     ],
@@ -37,14 +35,12 @@ export const paginas: PaginaInstitucional[] = [
   {
     slug: "anuncie",
     titulo: "Anuncie conosco",
-    descricao:
-      "Formatos de anúncio previstos. Sem tabela de preço e sem número de audiência.",
+    descricao: "Como anunciar no O Mercado TV.",
     blocos: [
       {
         texto: [
-          "Os espaços previstos são 970×250, 970×90, 728×90, 300×250, 300×600 e 320×100. Eles ficam no arquivo advertising.config.ts.",
-          "Nenhum anunciante está ativo. O espaço vazio não aparece no site.",
-          "Não há tabela comercial, CPM ou audiência nesta versão. Esses números só entram quando forem reais. O e-mail comercial também ainda não foi publicado.",
+          "Os espaços de anúncio ficam no topo, no meio da matéria, na lateral e no rodapé.",
+          "A tabela comercial e o e-mail de publicidade serão publicados quando estiverem definidos.",
         ],
       },
     ],
@@ -52,20 +48,20 @@ export const paginas: PaginaInstitucional[] = [
   {
     slug: "privacidade",
     titulo: "Privacidade",
-    descricao: "O que esta versão guarda no navegador e o que não coleta.",
+    descricao: "O que o site guarda no navegador.",
     blocos: [
       {
         titulo: "O que o portal guarda",
         texto: [
-          "O tema (claro ou escuro) fica no localStorage do navegador, na chave omercado-tema. A última resposta de /api/home.json também pode ficar no localStorage se a atualização automática funcionar, para o caso de a rede cair.",
-          "Não há conta, senha, cadastro nem newsletter nesta versão. O portal não pede nome, e-mail ou documento.",
+          "O navegador pode guardar a preferência de tema claro ou escuro e a última atualização de cotações, para o caso de a conexão cair.",
+          "Não há cadastro, senha nem newsletter. O portal não pede nome, e-mail ou documento.",
         ],
       },
       {
         titulo: "Terceiros",
         texto: [
-          "O player do YouTube e os widgets da TradingView são carregados do domínio deles. Esses serviços podem definir cookies quando o embed entra na página. O player só troca a fachada pelo iframe quando o bloco entra na tela ou quando você aperta Assistir.",
-          "Não há ferramenta de audiência ligada. Se o Web Analytics da Cloudflare for ativado depois, a página de privacidade será atualizada.",
+          "O vídeo do YouTube e os gráficos de mercado podem gravar cookies desses serviços quando aparecem na página.",
+          "Não há medição de audiência ligada. Se isso mudar, esta página será atualizada.",
         ],
       },
     ],
@@ -73,13 +69,13 @@ export const paginas: PaginaInstitucional[] = [
   {
     slug: "cookies",
     titulo: "Cookies",
-    descricao: "Cookies desta versão e o que os embeds podem gravar.",
+    descricao: "Cookies do site e de serviços de vídeo e gráficos.",
     blocos: [
       {
         texto: [
-          "O portal, nesta versão, não grava cookie próprio. A preferência de tema usa localStorage, que não é cookie.",
-          "YouTube e TradingView podem gravar cookies quando os embeds carregam. Isso está descrito na política de privacidade.",
-          "Não há banner de consentimento de marketing porque não há cookie de publicidade próprio. Se um anunciante passar a usar rastreador, esta página e o banner precisam ser revistos antes.",
+          "O portal não grava cookie próprio. A preferência de tema fica guardada no navegador, sem cookie.",
+          "YouTube e os gráficos de mercado podem gravar cookies quando aparecem na página. Isso também está na política de privacidade.",
+          "Não há aviso de cookies de publicidade porque o site não usa rastreador próprio de anúncio.",
         ],
       },
     ],
@@ -93,8 +89,8 @@ export const paginas: PaginaInstitucional[] = [
         texto: [
           "O portal é informativo. Nada aqui é oferta, recomendação ou consultoria de investimento.",
           "O Mercado TV não republica manchete, resumo nem link de feed de outro veículo. O que está no site foi escrito pela redação.",
-          "Cotações de cripto vêm da Binance. Câmbio vem da AwesomeAPI ou, se ela falhar, da PTAX de fechamento do Banco Central. Índices e commodities aparecem em widgets da TradingView, com o atraso e a marca deles.",
-          "O serviço pode ficar indisponível. Não há SLA nesta versão gratuita.",
+          "Cotações de câmbio e de criptomoedas podem ter atraso. Gráficos de bolsa e de commodities também.",
+          "O site pode ficar fora do ar sem aviso prévio.",
         ],
       },
     ],
@@ -107,7 +103,7 @@ export const paginas: PaginaInstitucional[] = [
       {
         texto: [
           "A home e as editorias listam só reportagem escrita pela redação do O Mercado TV.",
-          "Cotações, índices em widget e a agenda oficial não são notícia de terceiros: são dados, com a fonte ao lado.",
+          "Cotações e a agenda trazem a fonte ao lado do número ou da data.",
           "Um dado que não veio da fonte não é preenchido. O espaço mostra indisponível ou o último valor com o horário.",
         ],
       },
@@ -130,14 +126,14 @@ export const paginas: PaginaInstitucional[] = [
   {
     slug: "transparencia",
     titulo: "Transparência",
-    descricao: "O que é automático, o que é widget e o que o portal não faz.",
+    descricao: "De onde vêm os números e o vídeo.",
     blocos: [
       {
         texto: [
-          "Automático: preços de cripto na CoinGecko (com reserva na Binance), câmbio na AwesomeAPI com reserva na PTAX, Selic, CDI, IPCA e Focus no Banco Central, índice de medo e ganância da alternative.me e o ID do vídeo no feed do YouTube. Não há leitura de feed de notícia de outros veículos.",
-          "Widget, no navegador de quem visita: índices, commodities, gráfico e calendário econômico da TradingView. O portal não extrai esses números para uma base própria.",
-          "Não feito: recomendação de investimento, conta de usuário, paywall, notícia inventada, cotação simulada e medição de audiência.",
-          "O uso comercial dos widgets da TradingView e o termo da Binance para exibir preço em site com anúncio não foram confirmados por escrito. Estão registrados como pendência em docs/MARKETS.md.",
+          "Câmbio, criptomoedas, Selic, CDI e IPCA são atualizados automaticamente. A fonte aparece ao lado do número.",
+          "Gráficos de bolsa, commodities e o calendário internacional aparecem na própria página, com a fonte indicada.",
+          "O vídeo ao vivo é o do canal no YouTube.",
+          "O portal não faz recomendação de investimento e não publica cotação inventada.",
         ],
       },
     ],
@@ -151,8 +147,8 @@ export const paginas: PaginaInstitucional[] = [
         texto: [
           "Informação de mercado não é recomendação de compra, venda ou manutenção de ativo. Decisão de investimento é de quem lê, com a análise e o perfil de risco da própria pessoa.",
           "Cripto, câmbio, bolsa e commodity oscilam e podem gerar perda. Preço atrasado ou de fechamento não serve como ordem de mercado.",
-          "A PTAX é a taxa oficial de fechamento do Banco Central, não o dólar de balcão. O widget da TradingView pode mostrar índice e commodity com atraso.",
-          "O player ao vivo é o do YouTube. O que é dito na transmissão não é endossado automaticamente por este texto.",
+          "O dólar em reais pode ser o fechamento do Banco Central, diferente do preço de balcão. Bolsa e commodities também podem aparecer com atraso.",
+          "A transmissão ao vivo é a do canal no YouTube. O que é dito nela não é posição do portal.",
         ],
       },
     ],

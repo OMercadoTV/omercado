@@ -1,6 +1,11 @@
 ---
 import type { Quote } from "../types/index.ts";
-import { formatPercentual, formatPreco, horaDeIso } from "../utils/format.ts";
+import {
+  fonteParaLeitor,
+  formatPercentual,
+  formatPreco,
+  horaPortal,
+} from "../utils/format.ts";
 
 interface Props {
   titulo: string;
@@ -37,9 +42,9 @@ function sinal(valor: number | null): string {
         <td class:list={["mk-num", sinal(item.variacaoPercentual)]}>
           {item.variacaoPercentual === null ? "—" : formatPercentual(item.variacaoPercentual)}
         </td>
-        <td class="mk-num">{horaDeIso(item.horaDaFonte ?? item.horaDaColeta)}</td>
+        <td class="mk-num">{horaPortal(item.horaDaFonte ?? item.horaDaColeta)}</td>
         <td>
-          {item.fonte}
+          {fonteParaLeitor(item.fonte)}
           {item.status === "fechamento" && <small>fechamento</small>}
         </td>
       </tr>

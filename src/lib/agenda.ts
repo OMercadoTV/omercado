@@ -38,7 +38,7 @@ export function eventosFomc(
 ): EventoOficial[] {
   return reunioes.map((reuniao) => ({
     id: `fomc-${reuniao.fim}`,
-    nome: reuniao.projecoes ? "FOMC · com projeções" : "FOMC",
+    nome: reuniao.projecoes ? "FOMC, com projeções" : "FOMC",
     dia: reuniao.fim,
     hora: null,
     pais: "EUA",
@@ -82,7 +82,7 @@ export function eventosIbge(
 ): EventoOficial[] {
   return itens.map((item) => ({
     id: item.id,
-    nome: `${item.nome} · ref. ${item.referencia}`,
+    nome: `${item.nome}, referência ${item.referencia}`,
     dia: item.dia,
     hora: item.hora,
     pais: "Brasil",
