@@ -1,27 +1,35 @@
 ---
-import { bannersAtivos, type EspacoBanner } from "../data/banners.ts";
+import PecaAnuncio from "./PecaAnuncio.astro";
+import { bannersAtivos, type EspacoBanner, type FormatoBanner } from "../data/banners.ts";
 
 interface Props {
   espaco: EspacoBanner;
+  formato?: FormatoBanner;
   altura?: string;
 }
 
-const { espaco, altura = "90px" } = Astro.props;
-const itens = bannersAtivos(espaco);
+const { espaco, formato, altura = "90px" } = Astro.props;
+const itens = bannersAtivos(espaco, new Date(), formato);
 ---
 
 {itens.length > 0 && (
-  <div class="lc-rotator" data-rotator style={`min-height:${altura}`}>
+  <div class="lc-rotator" data-rotator>
     {itens.map((item, index) => (
       <a
         href={`/api/clique?id=${item.id}&to=${encodeURIComponent(item.href)}`}
         rel="sponsored noopener"
         data-banner={item.id}
         data-rotator-item
+        data-rotator-display={item.frases?.length ? "block" : "flex"}
         hidden={index > 0}
-        style={`min-height:${altura};display:${index === 0 ? "flex" : "none"};align-items:center;justify-content:center;background:#e8e8e8;color:#6b6b6b;font:700 11px/1.3 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:12px`}
+        class:list={[item.frases?.length ? "om-ad-link" : "om-ad-caixa"]}
+        style={item.frases?.length ? `display:${index === 0 ? "block" : "none"}` : `min-height:${altura};display:${index === 0 ? "flex" : "none"}`}
       >
-        {item.exemplo ? "Publicidade · exemplo" : "Publicidade"} · {item.anunciante}
+        {item.frases?.length ? (
+          <PecaAnuncio item={item} />
+        ) : (
+          <span>{item.exemplo ? "Publicidade · exemplo" : "Publicidade"} · {item.anunciante}</span>
+        )}
       </a>
     ))}
   </div>
@@ -37,7 +45,7 @@ const itens = bannersAtivos(espaco);
       itens[atual]?.style.setProperty("display", "none");
       atual = (atual + 1) % itens.length;
       const proximo = itens[atual];
-      if (proximo) proximo.style.display = "flex";
+      if (proximo) proximo.style.display = proximo.dataset.rotatorDisplay || "flex";
     }, 8000);
   }
 </script>

@@ -112,7 +112,7 @@ const urlYouTube = videoAoVivo
   </section>
 
   <div class="lc-wrap">
-    <div style="margin-top:24px"><BannerRotator espaco="topo" altura="90px" /></div>
+    <div style="margin-top:24px"><BannerRotator espaco="topo" formato="728x90" /></div>
     <div class="lc-sech"><h2>Destaques</h2><small>reportagens do O Mercado TV</small></div>
     {destaques.length === 0 ? (
       <p class="lc-card" style="padding:18px">Nenhuma reportagem própria publicada.</p>
@@ -134,6 +134,7 @@ const urlYouTube = videoAoVivo
       </div>
     )}
 
+    <div style="margin-top:28px"><BannerRotator espaco="meio" formato="970x250" /></div>
     <div class="lc-sech"><h2>Mercados</h2><small>Atualizado às {horaPortal(cotacoes.geradoEm)}</small></div>
     <div class="lc-mk">
       <table>
@@ -152,6 +153,7 @@ const urlYouTube = videoAoVivo
       </table>
     </div>
 
+    <div style="margin-top:28px"><BannerRotator espaco="lateral" formato="300x250" /></div>
     <div class="lc-sech"><h2>Agenda</h2><small>Federal Reserve</small></div>
     <div class="lc-cal">
       <table>
@@ -166,5 +168,6 @@ const urlYouTube = videoAoVivo
         </tbody>
       </table>
     </div>
+    <div style="margin:28px 0 8px"><BannerRotator espaco="rodape" formato="320x100" /></div>
   </div>
 </Base>
