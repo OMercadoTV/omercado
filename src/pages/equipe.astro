@@ -12,10 +12,9 @@ import Base from "../layouts/Base.astro";
           <img src={autor.fotoAssinatura} alt={autor.alt} width="96" height="96" style="width:96px;height:96px;object-fit:cover" />
           <span>
             <strong>{autor.nomeExibido}</strong>
-            <span class="lc-by" style="display:block">{autor.cargo}</span>
-            {autor.slug === "sara-oliveira" && (
-              <span style="display:block;margin-top:6px;font:400 14px/1.45 Inter,sans-serif">{autor.bio}</span>
-            )}
+            <span class="lc-by" style="display:block">
+              {autor.slug === "sara-oliveira" ? autor.bio : autor.cargo}
+            </span>
           </span>
         </a>
       ))}
