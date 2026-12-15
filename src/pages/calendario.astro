@@ -1,7 +1,6 @@
 ---
 import agenda from "../data/snapshot/agenda.json";
 import {
-  BANDEIRA,
   JANELAS,
   PAISES,
   filtrarAgenda,
@@ -10,8 +9,6 @@ import {
   rotuloDia,
   textoCalendario,
   type EventoAgenda,
-  type MoedaAgenda,
-  type PaisAgenda,
 } from "../lib/agenda.ts";
 import Base from "../layouts/Base.astro";
 
@@ -34,14 +31,6 @@ for (const evento of visiveis) {
     ultimo.linhas.push(evento);
   }
 }
-const moedaDoPais: Record<PaisAgenda, MoedaAgenda> = {
-  Brasil: "BRL",
-  EUA: "USD",
-  "Zona do Euro": "EUR",
-  China: "CNY",
-  "Reino Unido": "GBP",
-  Japão: "JPY",
-};
 ---
 
 <Base
@@ -73,10 +62,7 @@ const moedaDoPais: Record<PaisAgenda, MoedaAgenda> = {
     </div>
     <div class="ag-filtros ag-filtros-sec" aria-label="País">
       {PAISES.map((pais) => (
-        <button type="button" data-pais={pais} aria-pressed="true">
-          <span aria-hidden="true">{BANDEIRA[moedaDoPais[pais]]}</span>
-          {pais}
-        </button>
+        <button type="button" data-pais={pais} aria-pressed="true">{pais}</button>
       ))}
     </div>
     <div class="ag-filtros ag-filtros-sec" aria-label="Importância">
@@ -111,19 +97,16 @@ const moedaDoPais: Record<PaisAgenda, MoedaAgenda> = {
                       <time>{horaPortalDe(evento.hora)}</time>
                       {evento.horaRioBranco && <small class="ag-rio">{horaPortalDe(evento.horaRioBranco)}</small>}
                     </td>
-                    <td class="ag-moeda">
-                      <span aria-hidden="true">{BANDEIRA[evento.moeda]}</span>
-                      <span>{evento.moeda}</span>
-                    </td>
+                    <td class="ag-moeda">{evento.moeda}</td>
                     <td class="ag-imp" aria-label={`Importância ${evento.importancia} de 3`}>
                       <i class={evento.importancia >= 1 ? "ag-on" : ""}></i>
                       <i class={evento.importancia >= 2 ? "ag-on" : ""}></i>
                       <i class={evento.importancia >= 3 ? "ag-on" : ""}></i>
                     </td>
                     <td class="ag-nome">{evento.nome}</td>
-                    <td class="ag-num">{textoCalendario(evento.atual)}</td>
-                    <td class="ag-num">{textoCalendario(evento.projecao)}</td>
-                    <td class="ag-num">{textoCalendario(evento.anterior)}</td>
+                    <td class:list={["ag-num", evento.atual ? "" : "ag-traco"]}>{textoCalendario(evento.atual)}</td>
+                    <td class:list={["ag-num", evento.projecao ? "" : "ag-traco"]}>{textoCalendario(evento.projecao)}</td>
+                    <td class:list={["ag-num", evento.anterior ? "" : "ag-traco"]}>{textoCalendario(evento.anterior)}</td>
                   </tr>
                 ))}
               </>
