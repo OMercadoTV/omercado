@@ -1,52 +1,52 @@
 ---
-import TradingView from "../components/TradingView.astro";
-import calendario from "../data/calendario-oficial.json";
+import agenda from "../data/snapshot/agenda.json";
 import {
-  eventosCopom,
-  eventosFomc,
-  eventosIbge,
-  filtrarJanela,
-  proximos,
-  type JanelaAgenda,
+  BANDEIRA,
+  JANELAS,
+  PAISES,
+  filtrarAgenda,
+  horaPortalDe,
+  idDoProximo,
+  rotuloDia,
+  textoCalendario,
+  type EventoAgenda,
+  type MoedaAgenda,
+  type PaisAgenda,
 } from "../lib/agenda.ts";
 import Base from "../layouts/Base.astro";
 
-const eventos = [
-  ...eventosFomc(calendario.fomc.reunioes, calendario.fomc.fonte),
-  ...eventosCopom(calendario.copom.reunioes, calendario.copom.fonte),
-  ...eventosIbge(calendario.ibge.eventos, calendario.ibge.fonte),
-];
+const eventos = agenda.eventos as EventoAgenda[];
+const agora = new Date();
 const hoje = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Sao_Paulo",
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
-}).format(new Date());
-const janelas: { id: JanelaAgenda; rotulo: string }[] = [
-  { id: "hoje", rotulo: "Hoje" },
-  { id: "amanha", rotulo: "Amanhã" },
-  { id: "semana", rotulo: "Semana" },
-];
-const listas = {
-  hoje: filtrarJanela(eventos, hoje, "hoje"),
-  amanha: filtrarJanela(eventos, hoje, "amanha"),
-  semana: filtrarJanela(eventos, hoje, "semana"),
-};
-const seguintes = proximos(eventos, hoje).slice(0, 6);
-
-function rotuloDia(iso: string): string {
-  const [ano, mes, dia] = iso.split("-").map(Number);
-  return new Intl.DateTimeFormat("pt-BR", {
-    day: "numeric",
-    month: "long",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(ano ?? 2026, (mes ?? 1) - 1, dia ?? 1)));
+}).format(agora);
+const visiveis = filtrarAgenda(eventos, hoje, "hoje", PAISES, [1, 2, 3]);
+const proximo = idDoProximo(visiveis, agora);
+const grupos: { dia: string; rotulo: string; linhas: EventoAgenda[] }[] = [];
+for (const evento of visiveis) {
+  const ultimo = grupos[grupos.length - 1];
+  if (!ultimo || ultimo.dia !== evento.dia) {
+    grupos.push({ dia: evento.dia, rotulo: rotuloDia(evento.dia), linhas: [evento] });
+  } else {
+    ultimo.linhas.push(evento);
+  }
 }
+const moedaDoPais: Record<PaisAgenda, MoedaAgenda> = {
+  Brasil: "BRL",
+  EUA: "USD",
+  "Zona do Euro": "EUR",
+  China: "CNY",
+  "Reino Unido": "GBP",
+  Japão: "JPY",
+};
 ---
 
 <Base
   title="Agenda"
-  description="Agenda econômica do Brasil, dos Estados Unidos e dos principais indicadores."
+  description="Calendário econômico com hora, projeção e resultado anterior."
   path="/calendario"
   crumbs={[{ nome: "Início", href: "/" }, { nome: "Agenda", href: "/calendario" }]}
 >
@@ -57,98 +57,85 @@ function rotuloDia(iso: string): string {
     </nav>
     <header class="mk-head">
       <h1>Agenda</h1>
-      <p>Horário de Brasília.</p>
+      <p>Horários de Brasília.</p>
     </header>
 
-    <div class="ag-tags" aria-label="Destaques">
-      <span class="ag-tag ag-tag-on">Copom</span>
-      <span class="ag-tag ag-tag-on">FOMC</span>
-      <span class="ag-tag ag-tag-on">IPCA</span>
-      <span class="ag-tag ag-tag-on">PIB</span>
-      <span class="ag-tag ag-tag-on">PNAD</span>
+    <div class="ag-filtros" role="toolbar" aria-label="Período">
+      {JANELAS.map((janela) => (
+        <button
+          type="button"
+          data-janela={janela.id}
+          aria-pressed={janela.id === "hoje" ? "true" : "false"}
+        >
+          {janela.rotulo}
+        </button>
+      ))}
+    </div>
+    <div class="ag-filtros ag-filtros-sec" aria-label="País">
+      {PAISES.map((pais) => (
+        <button type="button" data-pais={pais} aria-pressed="true">
+          <span aria-hidden="true">{BANDEIRA[moedaDoPais[pais]]}</span>
+          {pais}
+        </button>
+      ))}
+    </div>
+    <div class="ag-filtros ag-filtros-sec" aria-label="Importância">
+      <button type="button" data-imp="3" aria-pressed="true">Alta</button>
+      <button type="button" data-imp="2" aria-pressed="true">Média</button>
+      <button type="button" data-imp="1" aria-pressed="true">Baixa</button>
     </div>
 
-    <input class="mk-radio" type="radio" name="ag" id="j-hoje" checked />
-    <input class="mk-radio" type="radio" name="ag" id="j-amanha" />
-    <input class="mk-radio" type="radio" name="ag" id="j-semana" />
-    <div class="mk-chips" role="radiogroup" aria-label="Janela">
-      {janelas.map((janela) => <label for={`j-${janela.id}`}>{janela.rotulo}</label>)}
+    <div class="ag-tabela-wrap">
+      <table class="ag-tabela">
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Moeda</th>
+            <th>Imp.</th>
+            <th>Evento</th>
+            <th class="ag-num">Atual</th>
+            <th class="ag-num">Projeção</th>
+            <th class="ag-num">Anterior</th>
+          </tr>
+        </thead>
+        <tbody id="agenda-corpo">
+          {grupos.length === 0 ? (
+            <tr class="ag-vazio"><td colspan="7">Nenhum evento neste período.</td></tr>
+          ) : (
+            grupos.map((grupo) => (
+              <>
+                <tr class="ag-dia"><th colspan="7">{grupo.rotulo}</th></tr>
+                {grupo.linhas.map((evento) => (
+                  <tr class={evento.id === proximo ? "ag-proximo" : undefined}>
+                    <td class="ag-hora">
+                      <time>{horaPortalDe(evento.hora)}</time>
+                      {evento.horaRioBranco && <small class="ag-rio">{horaPortalDe(evento.horaRioBranco)}</small>}
+                    </td>
+                    <td class="ag-moeda">
+                      <span aria-hidden="true">{BANDEIRA[evento.moeda]}</span>
+                      <span>{evento.moeda}</span>
+                    </td>
+                    <td class="ag-imp" aria-label={`Importância ${evento.importancia} de 3`}>
+                      <i class={evento.importancia >= 1 ? "ag-on" : ""}></i>
+                      <i class={evento.importancia >= 2 ? "ag-on" : ""}></i>
+                      <i class={evento.importancia >= 3 ? "ag-on" : ""}></i>
+                    </td>
+                    <td class="ag-nome">{evento.nome}</td>
+                    <td class="ag-num">{textoCalendario(evento.atual)}</td>
+                    <td class="ag-num">{textoCalendario(evento.projecao)}</td>
+                    <td class="ag-num">{textoCalendario(evento.anterior)}</td>
+                  </tr>
+                ))}
+              </>
+            ))
+          )}
+        </tbody>
+      </table>
     </div>
-
-    {janelas.map((janela) => (
-      <section class="ag-janela" id={`janela-${janela.id}`}>
-        <h2>{janela.rotulo}{janela.id === "hoje" ? `, ${rotuloDia(hoje)}` : ""}</h2>
-        {listas[janela.id].length === 0 ? (
-          <div class="ag-vazio">
-            <p>Sem evento</p>
-            <h3>Nenhum evento {janela.rotulo === "Hoje" ? "hoje" : janela.rotulo === "Amanhã" ? "amanhã" : "nesta semana"}.</h3>
-            <p>Os próximos estão na lista abaixo.</p>
-          </div>
-        ) : (
-          <ol class="ag-lista">
-            {listas[janela.id].map((evento) => (
-              <li class="ag-evento">
-                <time datetime={evento.dia}>{rotuloDia(evento.dia)}</time>
-                <div>
-                  <strong>{evento.nome}</strong>
-                  <span class="ag-pais"><span aria-hidden="true">{evento.pais === "EUA" ? "🇺🇸" : "🇧🇷"}</span> {evento.pais}</span>
-                  <span class="ag-imp" aria-label={`Importância ${evento.importancia} de 3`}>
-                    <i></i><i></i><i></i>
-                  </span>
-                </div>
-                <dl>
-                  <div><dt>Hora</dt><dd>{evento.hora ?? "—"}</dd></div>
-                  <div><dt>Anterior</dt><dd>—</dd></div>
-                  <div><dt>Projeção</dt><dd>—</dd></div>
-                  <div><dt>Atual</dt><dd>—</dd></div>
-                </dl>
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
-    ))}
-
-    <section class="ag-bloco" id="proximos">
-      <h2>Próximos</h2>
-      <p class="lc-by">Fonte: Banco Central, Federal Reserve e IBGE.</p>
-      <ol class="ag-lista">
-        {seguintes.map((evento) => (
-          <li class="ag-evento">
-            <time datetime={evento.dia}>{rotuloDia(evento.dia)}</time>
-            <div>
-              <strong>{evento.nome}</strong>
-              <span class="ag-pais"><span aria-hidden="true">{evento.pais === "EUA" ? "🇺🇸" : "🇧🇷"}</span> {evento.pais}</span>
-              <span class="ag-imp" aria-label={`Importância ${evento.importancia} de 3`}><i></i><i class={evento.importancia < 2 ? "ag-off" : ""}></i><i class={evento.importancia < 3 ? "ag-off" : ""}></i></span>
-            </div>
-            <dl>
-              <div><dt>Hora</dt><dd>{evento.hora ?? "—"}</dd></div>
-              <div><dt>Anterior</dt><dd>—</dd></div>
-              <div><dt>Projeção</dt><dd>—</dd></div>
-              <div><dt>Atual</dt><dd>—</dd></div>
-            </dl>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <section class="ag-bloco" id="global">
-      <h2>Calendário internacional</h2>
-      <p class="lc-by">Fonte: TradingView.</p>
-      <TradingView
-        script="embed-widget-events.js"
-        altura="560px"
-        tema="light"
-        rotulo="Fonte: TradingView"
-        config={{
-          width: "100%",
-          height: "560",
-          isTransparent: true,
-          locale: "br",
-          importanceFilter: "-1,0,1",
-          countryFilter: "br,us,eu,cn,gb,jp",
-        }}
-      />
-    </section>
+    <script id="agenda-dados" type="application/json" set:html={JSON.stringify(eventos)} />
   </div>
+  <script>
+    import { iniciarAgenda } from "../client/agenda.ts";
+    iniciarAgenda();
+  </script>
 </Base>
