@@ -23,6 +23,6 @@ Recomendação seguida: **Workers com static assets**, não Pages. Pages continu
 - Build `npm run build` e deploy `npx wrangler deploy`.
 - Nenhuma variável de ambiente. O KV `omercado-cache` já está no `wrangler.jsonc`, inclusive em `previews`.
 - O binding `ANALYTICS` fica de fora até o Analytics Engine estar habilitado no painel. Com ele no `wrangler.jsonc`, o upload desta conta falha e o preview para de publicar. O passo está em `docs/ESTATISTICAS.md`.
-- O domínio `omercado.tv` já está nos canonicals. A compra e o DNS ficam para depois; o `wrangler.jsonc` não tem custom domain. O passo a passo está em `docs/DEPLOY.md`.
+- O build de `develop` grava o host `workers.dev` nas URLs absolutas. `omercado.tv` entra quando a branch de produção for `main`. A compra e o DNS ficam para depois; o `wrangler.jsonc` não tem custom domain. O passo a passo está em `docs/DEPLOY.md`.
 
 Não é necessário cartão para o desenho atual. Não ativar R2 nem o plano Workers de US$ 5 sem uma decisão explícita.

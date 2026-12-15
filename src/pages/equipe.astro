@@ -13,6 +13,9 @@ import Base from "../layouts/Base.astro";
           <span>
             <strong>{autor.nomeExibido}</strong>
             <span class="lc-by" style="display:block">{autor.cargo}</span>
+            {autor.slug === "sara-oliveira" && (
+              <span style="display:block;margin-top:6px;font:400 14px/1.45 Inter,sans-serif">{autor.bio}</span>
+            )}
           </span>
         </a>
       ))}

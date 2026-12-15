@@ -27,7 +27,7 @@ O domínio canônico é `https://omercado.tv`. Enquanto ele não estiver no ar, 
 ## Bing PubHub
 
 1. As regras estão em [PubHub publisher guidelines](https://www.bing.com/webmasters/help/pubhub-publisher-guidelines-32ce5239).
-2. O site precisa ter dono identificável, contato e autoria com nome. Alexandre Santos e Sara Oliveira, DMPC™, já têm página de autor.
+2. O site precisa ter dono identificável, contato e autoria com nome. Alexandre Santos e Sara Oliveira já têm página de autor.
 3. CNPJ, endereço e e-mail ainda estão como "a preencher". Complete isso em `/expediente` e `/contato` antes de pedir inclusão.
 4. O contato do programa é bingnewspb@microsoft.com. Não envie a mensagem daqui: isso é uma decisão do dono.
 5. Não peça inclusão de manchetes agregadas. O PubHub recusa site cujo objetivo principal é agregar notícia de terceiros.

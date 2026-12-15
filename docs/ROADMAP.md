@@ -10,5 +10,5 @@ Fora desta entrega:
 - D1 com o schema já escrito, se o histórico de manchetes for necessário.
 - Web Analytics da Cloudflare para a faixa "Mais acessadas" deixar de ser a manchete mais recente de cada editoria.
 - Calculadoras da página Ferramentas.
-- Comprar `omercado.tv` e ligá-lo ao Worker pelo painel, como em `docs/DEPLOY.md`. O canonical já aponta para `https://omercado.tv`.
+- Comprar `omercado.tv` e ligá-lo ao Worker pelo painel, como em `docs/DEPLOY.md`. O build da `main` passa a usar esse host.
 - Medir CPU real do cron no painel. Se o lote de 4 estourar 10 ms, baixar para 3.

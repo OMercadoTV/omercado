@@ -76,8 +76,9 @@ const jsonLd = {
     ? {
         "@type": "Person",
         name: autor.nome,
-        honorificSuffix: autor.honorificSuffix,
+        ...(autor.honorificSuffix ? { honorificSuffix: autor.honorificSuffix } : {}),
         jobTitle: autor.jobTitle,
+        description: autor.bio,
         url: new URL(`/autor/${autor.slug}`, site.url).toString(),
       }
     : undefined,
@@ -121,7 +122,14 @@ const jsonLd = {
           {autor && (
             <a class="mt-autor" href="/equipe">
               <img src={autor.fotoAssinatura} alt="" width="44" height="44" />
-              <span>{autor.nomeExibido}</span>
+              {autor.slug === "sara-oliveira" ? (
+                <span class="mt-autor-txt">
+                  <span>{autor.nomeExibido}</span>
+                  <span class="mt-autor-bio">{autor.bio}</span>
+                </span>
+              ) : (
+                <span>{autor.nomeExibido}</span>
+              )}
             </a>
           )}
           <p>

@@ -12,7 +12,7 @@ const pessoa = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: autor.nome,
-  honorificSuffix: autor.honorificSuffix,
+  ...(autor.honorificSuffix ? { honorificSuffix: autor.honorificSuffix } : {}),
   jobTitle: autor.jobTitle,
   description: autor.bio,
   image: new URL(autor.foto, site.url).toString(),
