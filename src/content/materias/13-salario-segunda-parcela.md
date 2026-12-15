@@ -4,7 +4,7 @@ title: "13º salário: segunda parcela deve cair até sexta, dia 18"
 description: "Prazo legal da segunda parcela do 13º é 20 de dezembro, um domingo em 2026. Por isso, o pagamento deve sair até sexta (18). Veja descontos e quem recebe."
 author: alexandre-santos
 pubDate: 2026-12-14T19:00:00-03:00
-updatedDate: 2026-12-14T19:00:00-03:00
+updatedDate: 2026-12-14T23:18:00-03:00
 section: curiosidades
 image: /images/materias/2026-12-14/13-salario-segunda-parcela.webp
 imageAlt: "Envelope branco e sacolas de papel sobre uma mesa de madeira, com luzes de Natal desfocadas ao fundo"
@@ -26,7 +26,7 @@ O INSS é calculado sobre o valor inteiro do 13º, separado do salário de dezem
 
 Pegue a remuneração integral, divida por 12 e multiplique pelo número de meses trabalhados em 2026. Só conta como mês o período em que a pessoa trabalhou pelo menos 15 dias.
 
-A parte variável do ganho também entra na base: horas extras, adicionais e comissões. Quando o pagamento muda de um mês para o outro, o cálculo usa a média dos 12 meses anteriores, segundo o UOL.
+A parte variável do ganho também entra na base: horas extras, adicionais e comissões. Pelo [Decreto 57.155/1965](https://www.planalto.gov.br/ccivil_03/decreto/1950-1969/d57155.htm) (art. 2º), quem tem parte do salário variável (comissões, horas extras) recebe em dezembro com base em 1/11 da soma dessas parcelas de janeiro a novembro, e o empregador revisa a conta até 10 de janeiro, com base em 1/12 do ano inteiro, pagando ou descontando a diferença.
 
 ## Um exemplo com números
 
@@ -34,9 +34,9 @@ O Jornal do Brasil fez a conta para quem ganha R$ 3.000 e trabalhou o ano inteir
 
 ## Quem recebe e quem fica de fora
 
-Têm direito ao 13º os empregados com carteira assinada, os domésticos formalizados, os trabalhadores rurais e os avulsos. Quem foi contratado como temporário ou está em período de experiência recebe a parte proporcional ao tempo de trabalho. Os servidores públicos também têm até sexta (18) para receber, segundo o UOL.
+Têm direito ao 13º os empregados com carteira assinada, os domésticos formalizados, os trabalhadores rurais e os avulsos. Quem foi contratado como temporário ou está em período de experiência recebe a parte proporcional ao tempo de trabalho.
 
-Trabalhadores sem registro, autônomos, estagiários e beneficiários do Bolsa Família não recebem. Aposentados e pensionistas do INSS têm o abono anual pago pelo instituto, em calendário próprio.
+Trabalhadores sem registro, autônomos e estagiários não recebem. O Bolsa Família não paga 13º como benefício, mas quem recebe o programa e tem emprego com carteira assinada tem direito ao 13º normalmente. Aposentados e pensionistas do INSS têm o abono anual pago pelo instituto, em calendário próprio.
 
 ## O que isso significa para você
 
@@ -44,4 +44,4 @@ Muita gente conta com o 13º para fechar o ano. Antes de gastar, vale separar um
 
 ---
 
-Com informações de [UOL](https://economia.uol.com.br/noticias/redacao/2026/12/14/segunda-parcela-do-13-sera-antecipada-nesta-semana-veja-quando-cai.ghtm) e [Jornal do Brasil](https://www.jb.com.br/editorias/2026/12/03/segunda-parcela-13-salario-2026-prazo-domingo-20-calculo-inss-ir.html).
+Com informações do [Decreto 57.155/1965](https://www.planalto.gov.br/ccivil_03/decreto/1950-1969/d57155.htm) e do [Jornal do Brasil](https://www.jb.com.br/editorias/2026/12/03/segunda-parcela-13-salario-2026-prazo-domingo-20-calculo-inss-ir.html).
