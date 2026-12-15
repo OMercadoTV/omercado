@@ -1166,8 +1166,14 @@ body.layout-c a {
   margin: 1.45em 0 0.45em;
   font-size: 20px;
 }
-.mt-corpo a {
-  color: #e10600;
+.mt-corpo a:not(.om-ad-link) {
+  color: #1d6fe0;
+  text-decoration: none;
+}
+.mt-corpo a:not(.om-ad-link):visited {
+  color: #5a3cb0;
+}
+.mt-corpo a:not(.om-ad-link):hover {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
