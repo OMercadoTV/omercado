@@ -36,7 +36,7 @@ Não há cron de manchete de outros veículos. O total fica abaixo de 1.000. Se 
 
 ## 4. Domínio omercado.tv
 
-O canonical, o sitemap, o RSS, o Open Graph e o JSON-LD já usam `https://omercado.tv` (`src/config/site.config.ts`). O domínio ainda não foi comprado. O `wrangler.jsonc` **não** tem `routes` nem custom domain: o primeiro deploy sai só em `*.workers.dev`.
+O canonical, o sitemap, o RSS, o Open Graph e o JSON-LD saem do host do build (`src/config/site.config.ts`). Na branch `develop`, o Workers Builds define `WORKERS_CI_BRANCH` e as URLs ficam em `https://omercado.silentambitionclub.workers.dev`. Na `main`, ficam em `https://omercado.tv`. `SITE_URL` na hora do build substitui os dois. O domínio ainda não foi comprado. O `wrangler.jsonc` **não** tem `routes` nem custom domain.
 
 Quando o domínio estiver comprado:
 

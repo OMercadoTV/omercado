@@ -13,4 +13,4 @@ draft: true
 exemplo: true
 ---
 
-Texto de exemplo. Sara Oliveira, DMPC™, assina Política e Tecnologia. Nada aqui é uma apuração.
+Texto de exemplo. Sara Oliveira assina Política e Tecnologia. Nada aqui é uma apuração.

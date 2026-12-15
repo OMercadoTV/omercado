@@ -8,4 +8,4 @@ JSON-LD `Organization` sai em todas as páginas, com nome, URL, slogan, logo e o
 
 `lang` é `pt-BR`. O tema e os ícones PWA estão no `manifest.webmanifest`. Favicon SVG e PNGs 16, 32, 180, 192 e 512 saem do avatar OM/TV.
 
-A URL canônica, o sitemap, o Open Graph e o JSON-LD usam `https://omercado.tv`, definido em `site.config.ts`. O domínio ainda não resolve; isso não muda o arquivo do Wrangler.
+A URL canônica, o sitemap, o Open Graph e o JSON-LD usam o host do build, em `site.config.ts`. `develop` aponta para `https://omercado.silentambitionclub.workers.dev`. `main` aponta para `https://omercado.tv`. Isso não muda o arquivo do Wrangler.

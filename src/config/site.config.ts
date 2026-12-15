@@ -1,7 +1,9 @@
+import { urlPublica } from "../utils/og.ts";
+
 /**
- * Domínio definitivo. Ainda não foi comprado nem apontado na Cloudflare:
- * o wrangler.jsonc não tem rota nem custom domain. Canonical, sitemap,
- * RSS, Open Graph e JSON-LD usam este valor.
+ * Host das URLs absolutas (canonical, sitemap, RSS, Open Graph, JSON-LD).
+ * O build de develop usa o preview que já responde. O de main usa omercado.tv.
+ * SITE_URL na hora do build substitui os dois. O wrangler.jsonc não tem rota.
  */
 export const site = {
   nome: "O Mercado TV",
@@ -9,7 +11,7 @@ export const site = {
   slogan: "O Brasil em pauta. O mercado em foco.",
   descricao:
     "Portal brasileiro de notícias financeiras com TV ao vivo. Manchetes, cotações e a programação do canal O Mercado TV.",
-  url: "https://omercado.tv",
+  url: urlPublica(process.env),
   idioma: "pt-BR",
   localeOg: "pt_BR",
   fuso: "America/Sao_Paulo",

@@ -58,4 +58,4 @@ O build só gera página, lista, RSS, sitemap e news-sitemap para matéria com `
 | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Estado e pendências                         |
 | [AGENTS.md](AGENTS.md)                           | Regras para quem for alterar o código       |
 
-O domínio público em `src/config/site.config.ts` é `https://omercado.tv`. Ele ainda não foi comprado; o passo para ligá-lo ao Worker está em `docs/DEPLOY.md`. O `wrangler.jsonc` não declara essa rota.
+O build de `develop` gera as URLs absolutas em `https://omercado.silentambitionclub.workers.dev`. O de `main` usa `https://omercado.tv`, que ainda não foi comprado. O passo para ligá-lo ao Worker está em `docs/DEPLOY.md`. O `wrangler.jsonc` não declara essa rota.
