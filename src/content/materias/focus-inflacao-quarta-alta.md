@@ -4,7 +4,7 @@ title: "Focus: inflação de 2026 sobe pela 4ª semana e vai a 5,20%"
 description: "Focus eleva o IPCA esperado para 2026 a 5,20% e corta pela nona semana o PIB de 2027, agora em 0,70%. O Copom manteve a Selic em 13,75% no dia 9."
 author: alexandre-santos
 pubDate: 2026-12-14T09:44:00-03:00
-updatedDate: 2026-12-14T20:00:00-03:00
+updatedDate: 2026-12-14T09:44:00-03:00
 section: economia
 image: /images/materias/2026-12-14/focus-inflacao-quarta-alta.webp
 imageAlt: "Topo do edifício-sede do Banco Central do Brasil, com a cidade de Brasília ao fundo"

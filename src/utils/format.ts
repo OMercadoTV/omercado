@@ -27,6 +27,14 @@ export function horaDeIso(iso: string | null): string {
   return match?.[1] ?? "";
 }
 
+export function horaBrasilia(data: Date): string {
+  return data.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "America/Sao_Paulo",
+  });
+}
+
 export function horaPortal(iso: string | null): string {
   const hora = horaDeIso(iso);
   const match = hora.match(/^(\d{2}):(\d{2})$/);

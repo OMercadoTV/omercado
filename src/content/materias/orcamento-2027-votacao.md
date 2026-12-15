@@ -4,7 +4,7 @@ title: "Congresso tenta votar o Orçamento de 2027 até quinta (17)"
 description: "O Congresso quer aprovar o Orçamento de 2027 até quinta (17), com meta de superávit de 0,5% do PIB. O recesso começa em 23 de dezembro."
 author: sara-oliveira
 pubDate: 2026-12-14T12:03:00-03:00
-updatedDate: 2026-12-14T20:00:00-03:00
+updatedDate: 2026-12-14T12:03:00-03:00
 section: politica
 image: /images/materias/2026-12-14/orcamento-2027-votacao.webp
 imageAlt: "Vista aérea do Congresso Nacional, em Brasília, com as cúpulas e as torres"

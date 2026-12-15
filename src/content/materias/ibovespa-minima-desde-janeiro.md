@@ -4,7 +4,7 @@ title: "Ibovespa cai 0,98% e fecha no menor nível desde janeiro"
 description: "Bolsa brasileira fecha a 163.550 pontos nesta segunda (14), puxada pela Vale e pelo minério em queda na China, com giro abaixo da média de dezembro."
 author: alexandre-santos
 pubDate: 2026-12-14T08:00:00-03:00
-updatedDate: 2026-12-14T20:00:00-03:00
+updatedDate: 2026-12-14T08:00:00-03:00
 section: mercados
 image: /images/materias/2026-12-14/ibovespa-minima-desde-janeiro.webp
 imageAlt: "Letreiro dourado \"Bovespa\" na grade da bolsa, em São Paulo"
