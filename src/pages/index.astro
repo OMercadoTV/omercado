@@ -2,7 +2,6 @@
 import { channels } from "../config/channels.config.ts";
 import { autorPorSlug } from "../data/autores.ts";
 import { live } from "../data/portal.ts";
-import calendario from "../data/calendario-oficial.json";
 import { cotacoes } from "../data/portal.ts";
 import BannerRotator from "../components/BannerRotator.astro";
 import Base from "../layouts/Base.astro";
@@ -18,7 +17,6 @@ import {
 const destaques = await materiasPublicadas();
 const ultimas = destaques.slice(0, 10);
 
-const proximas = calendario.fomc.reunioes.filter((item) => item.fim >= "2026-12-14").slice(0, 6);
 const canalAberto = channels.find((canal) => canal.habilitado);
 const playback = canalAberto ? resolverCanal(canalAberto, live) : null;
 const tituloLive = playback?.titulo ?? "Transmissão do canal";
@@ -154,20 +152,6 @@ const urlYouTube = videoAoVivo
     </div>
 
     <div style="margin-top:28px"><BannerRotator espaco="lateral" formato="300x250" /></div>
-    <div class="lc-sech"><h2>Agenda</h2><small>Federal Reserve</small></div>
-    <div class="lc-cal">
-      <table>
-        <thead><tr><th>Fim</th><th>Reunião</th></tr></thead>
-        <tbody>
-          {proximas.map((item) => (
-            <tr>
-              <td>{item.fim.split("-").reverse().join("/")}</td>
-              <td>FOMC{item.projecoes ? ", com projeções" : ""}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
     <div style="margin:28px 0 8px"><BannerRotator espaco="rodape" formato="320x100" /></div>
   </div>
 </Base>

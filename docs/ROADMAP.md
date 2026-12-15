@@ -4,7 +4,6 @@ Fora desta entrega:
 
 - Confirmar por escrito o uso comercial dos widgets TradingView e o termo da Binance antes de vender anúncio ao lado desses blocos.
 - Ligar AwesomeAPI de novo quando a cota do IP deixar de responder 429; a PTAX continua como reserva.
-- Preencher o calendário do Copom quando as datas oficiais forem lidas (a página do BCB é JavaScript; não inventar).
 - Canal 2 quando existir URL de Bitcoin ao vivo.
 - E-mail de contato e comercial em `site.config.ts`.
 - D1 com o schema já escrito, se o histórico de manchetes for necessário.
