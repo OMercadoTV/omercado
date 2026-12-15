@@ -7,8 +7,8 @@ pubDate: 2026-12-14T11:28:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: economia
 image: /images/materias/2026-12-14/salario-minimo-2027-r-1743.webp
-imageAlt: "Arte gráfica com dois cartões lado a lado: salário mínimo de R$ 1.621 em 2026 e de R$ 1.743 em 2027, com aumento de R$ 122"
-imageCredit: "Arte gráfica: O Mercado TV, com dados da CNN Brasil e do Contábeis"
+imageAlt: "Mãos contando moedas ao lado de um envelope sobre uma mesa de cozinha"
+imageCredit: "Imagem gerada por IA: O Mercado TV"
 draft: false
 ---
 

@@ -7,8 +7,8 @@ pubDate: 2026-12-14T16:41:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: investimentos
 image: /images/materias/2026-12-14/lci-lca-imposto-2027.webp
-imageAlt: "Casa em miniatura e trator de brinquedo ao lado de pilhas de moedas"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Casa de madeira em miniatura sobre uma pilha de moedas, com calculadora e papéis desfocados ao fundo"
+imageCredit: "Imagem gerada por IA: O Mercado TV"
 draft: false
 ---
 

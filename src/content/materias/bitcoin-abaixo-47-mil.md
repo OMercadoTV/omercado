@@ -7,8 +7,8 @@ pubDate: 2026-12-14T14:57:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: criptomoedas
 image: /images/materias/2026-12-14/bitcoin-abaixo-47-mil.webp
-imageAlt: "Moeda dourada sobre superfície escura com linha vermelha de queda ao fundo"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Moeda dourada de bitcoin inclinada sobre superfície de vidro escuro com reflexo vermelho"
+imageCredit: "Imagem gerada por IA: O Mercado TV"
 draft: false
 ---
 

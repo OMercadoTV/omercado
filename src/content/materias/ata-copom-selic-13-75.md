@@ -7,8 +7,8 @@ pubDate: 2026-12-14T10:54:00-03:00
 updatedDate: 2026-12-14T10:54:00-03:00
 section: economia
 image: /images/materias/2026-12-14/ata-copom-selic-13-75.webp
-imageAlt: "Sala de reunião vazia com mesa longa e documentos sob luz da manhã"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Torres do edifício-sede do Banco Central do Brasil, em Brasília, vistas de baixo"
+imageCredit: "Foto: Agência Senado (CC BY 2.0)"
 draft: false
 ---
 

@@ -7,8 +7,8 @@ pubDate: 2026-12-14T19:00:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: curiosidades
 image: /images/materias/2026-12-14/13-salario-segunda-parcela.webp
-imageAlt: "Mesa decorada para o Natal com carteira, cédulas ilustrativas e um pequeno calendário"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Envelope branco e sacolas de papel sobre uma mesa de madeira, com luzes de Natal desfocadas ao fundo"
+imageCredit: "Imagem gerada por IA: O Mercado TV"
 draft: false
 ---
 

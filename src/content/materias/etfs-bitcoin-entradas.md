@@ -7,8 +7,8 @@ pubDate: 2026-12-14T15:32:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: criptomoedas
 image: /images/materias/2026-12-14/etfs-bitcoin-entradas.webp
-imageAlt: "Ilustração de moedas fluindo para um recipiente de vidro iluminado em fundo azul"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Moeda dourada de bitcoin sobre uma bancada de mármore, com prédios de um centro financeiro desfocados ao fundo"
+imageCredit: "Imagem gerada por IA: O Mercado TV"
 draft: false
 ---
 

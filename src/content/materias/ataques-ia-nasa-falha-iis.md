@@ -7,8 +7,8 @@ pubDate: 2026-12-14T18:25:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: tecnologia
 image: /images/materias/2026-12-14/ataques-ia-nasa-falha-iis.webp
-imageAlt: "Sala de servidores escura com luzes vermelhas de alerta"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Edifício da sede da Nasa, em Washington"
+imageCredit: "Foto: Nasa (domínio público)"
 draft: false
 ---
 

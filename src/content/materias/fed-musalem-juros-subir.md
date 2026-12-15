@@ -7,8 +7,8 @@ pubDate: 2026-12-14T13:13:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: internacional
 image: /images/materias/2026-12-14/fed-musalem-juros-subir.webp
-imageAlt: "Fachada de prédio público neoclássico com colunas sob céu de inverno"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Fachada do edifício Eccles, sede do Federal Reserve, em Washington"
+imageCredit: "Foto: Federal Reserve (domínio público)"
 draft: false
 ---
 

@@ -7,8 +7,8 @@ pubDate: 2026-12-14T08:00:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: mercados
 image: /images/materias/2026-12-14/ibovespa-minima-desde-janeiro.webp
-imageAlt: "Tela de cotações com gráficos em queda numa sala escura com a cidade ao fundo"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Letreiro dourado \"Bovespa\" na grade da bolsa, em São Paulo"
+imageCredit: "Foto: Wilfredo Rodríguez (CC0)"
 draft: false
 ---
 

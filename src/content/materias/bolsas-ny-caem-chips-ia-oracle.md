@@ -7,8 +7,8 @@ pubDate: 2026-12-14T18:45:00-05:00
 updatedDate: 2026-12-14T18:45:00-05:00
 section: internacional
 image: /images/materias/2026-12-14/bolsas-ny-caem-chips-ia-oracle.webp
-imageAlt: "Gráfico com a queda de Dow Jones, S&P 500 e Nasdaq no fechamento de 14 de dezembro de 2026"
-imageCredit: "Arte gráfica: O Mercado TV"
+imageAlt: "Silhueta de operador de costas diante de três telas com gráficos vermelhos em queda"
+imageCredit: "Imagem gerada por IA: O Mercado TV"
 draft: false
 ---
 

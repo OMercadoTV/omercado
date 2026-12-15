@@ -7,8 +7,8 @@ pubDate: 2026-12-14T19:10:00-05:00
 updatedDate: 2026-12-14T19:10:00-05:00
 section: economia
 image: /images/materias/2026-12-14/cmn-adiar-regras-credito-imobiliario.webp
-imageAlt: "Arte com os números do debate sobre o teto de juros do crédito imobiliário com recursos da poupança"
-imageCredit: "Arte gráfica: O Mercado TV"
+imageAlt: "Fachada do edifício-sede do Banco Central do Brasil, em Brasília"
+imageCredit: "Foto: Jonas Pereira/Agência Senado (CC BY 2.0)"
 draft: false
 ---
 

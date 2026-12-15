@@ -7,8 +7,8 @@ pubDate: 2026-12-14T17:16:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: negocios
 image: /images/materias/2026-12-14/petrobras-albacora-retomada.webp
-imageAlt: "Plataforma de petróleo em alto-mar com navio de apoio ao lado"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Plataforma de petróleo da Petrobras no mar, com rebocadores ao lado"
+imageCredit: "Foto: Divulgação Petrobras/Agência Brasil (CC BY 3.0 BR)"
 draft: false
 ---
 

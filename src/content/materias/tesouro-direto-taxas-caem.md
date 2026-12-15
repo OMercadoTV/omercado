@@ -7,8 +7,8 @@ pubDate: 2026-12-14T16:06:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: investimentos
 image: /images/materias/2026-12-14/tesouro-direto-taxas-caem.webp
-imageAlt: "Mãos usando notebook com gráfico abstrato ao lado de xícara de café"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Porta redonda de aço de um cofre de banco, aberta"
+imageCredit: "Foto: Spamguy/Wikipédia (CC BY 2.5)"
 draft: false
 ---
 

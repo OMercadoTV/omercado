@@ -7,8 +7,8 @@ pubDate: 2026-12-14T09:09:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: mercados
 image: /images/materias/2026-12-14/vale-perde-r-10-bilhoes.webp
-imageAlt: "Vista aérea de mina de ferro a céu aberto com terra avermelhada e caminhões"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Mina de minério de ferro a céu aberto, com terraços de terra vermelha e um caminhão pequeno ao longe"
+imageCredit: "Imagem gerada por IA: O Mercado TV"
 draft: false
 ---
 

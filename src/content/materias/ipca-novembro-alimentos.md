@@ -7,8 +7,8 @@ pubDate: 2026-12-14T10:19:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: economia
 image: /images/materias/2026-12-14/ipca-novembro-alimentos.webp
-imageAlt: "Tomates, cebolas e cortes de carne numa banca de feira"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Prateleiras de supermercado com latas e produtos de alimentação, no Recife"
+imageCredit: "Foto: Wilfredo Rodríguez (CC BY-SA 4.0)"
 draft: false
 ---
 

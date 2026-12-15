@@ -7,8 +7,8 @@ pubDate: 2026-12-14T09:44:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: economia
 image: /images/materias/2026-12-14/focus-inflacao-quarta-alta.webp
-imageAlt: "Nota de supermercado e caneta sobre a mesa ao lado de uma cesta com verduras"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Topo do edifício-sede do Banco Central do Brasil, com a cidade de Brasília ao fundo"
+imageCredit: "Foto: Banco Central do Brasil (CC BY 2.0)"
 draft: false
 ---
 

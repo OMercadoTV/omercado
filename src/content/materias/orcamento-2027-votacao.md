@@ -7,8 +7,8 @@ pubDate: 2026-12-14T12:03:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: politica
 image: /images/materias/2026-12-14/orcamento-2027-votacao.webp
-imageAlt: "Gráfico de barras com a revisão da previsão de arrecadação do Orçamento de 2027: mais R$ 37,1 bilhões em novembro e mais R$ 15,1 bilhões em dezembro, somando R$ 52,2 bilhões"
-imageCredit: "Arte gráfica: O Mercado TV, com dados do Valor Econômico"
+imageAlt: "Vista aérea do Congresso Nacional, em Brasília, com as cúpulas e as torres"
+imageCredit: "Foto: Agência Senado (CC BY 2.0)"
 draft: false
 ---
 
