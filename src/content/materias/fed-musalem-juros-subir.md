@@ -4,7 +4,7 @@ title: "Musalem, do Fed de St. Louis, defende novas altas de juros"
 description: "Presidente do Fed de St. Louis diz que os juros americanos ainda não são restritivos e prevê mais altas até o 2º trimestre. Fed subiu a taxa na quarta (9)."
 author: alexandre-santos
 pubDate: 2026-12-14T13:13:00-03:00
-updatedDate: 2026-12-14T20:00:00-03:00
+updatedDate: 2026-12-14T13:13:00-03:00
 section: internacional
 image: /images/materias/2026-12-14/fed-musalem-juros-subir.webp
 imageAlt: "Fachada do edifício Eccles, sede do Federal Reserve, em Washington"

@@ -4,7 +4,7 @@ title: "Petrobras retoma Albacora e soma 30 mil barris por dia"
 description: "Estatal volta a produzir em Albacora, na Bacia de Campos, com ao menos 30 mil barris por dia a mais. P-25 e P-31 operam até a chegada da P-88."
 author: alexandre-santos
 pubDate: 2026-12-14T17:16:00-03:00
-updatedDate: 2026-12-14T20:00:00-03:00
+updatedDate: 2026-12-14T17:16:00-03:00
 section: negocios
 image: /images/materias/2026-12-14/petrobras-albacora-retomada.webp
 imageAlt: "Plataforma de petróleo da Petrobras no mar, com rebocadores ao lado"

@@ -4,7 +4,7 @@ title: "Vale cai 4,33% e perde mais de R$ 10 bi em valor de mercado"
 description: "Ações da Vale fecham em queda de 4,33% nesta segunda (14), com o minério de ferro em baixa de 3% em Dalian. Siderúrgicas também recuam na B3."
 author: alexandre-santos
 pubDate: 2026-12-14T09:09:00-03:00
-updatedDate: 2026-12-14T20:00:00-03:00
+updatedDate: 2026-12-14T09:09:00-03:00
 section: mercados
 image: /images/materias/2026-12-14/vale-perde-r-10-bilhoes.webp
 imageAlt: "Mina de minério de ferro a céu aberto, com terraços de terra vermelha e um caminhão pequeno ao longe"

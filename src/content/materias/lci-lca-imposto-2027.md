@@ -4,7 +4,7 @@ title: "LCI e LCA emitidas a partir de 2027 terão IR de 5%"
 description: "O pacote fiscal cria IR de 5% sobre LCI, LCA, CRI, CRA e LIG emitidos a partir de 1º de janeiro de 2027. Os emitidos até 31/12 seguem isentos."
 author: alexandre-santos
 pubDate: 2026-12-14T16:41:00-03:00
-updatedDate: 2026-12-14T20:00:00-03:00
+updatedDate: 2026-12-14T16:41:00-03:00
 section: investimentos
 image: /images/materias/2026-12-14/lci-lca-imposto-2027.webp
 imageAlt: "Casa de madeira em miniatura sobre uma pilha de moedas, com calculadora e papéis desfocados ao fundo"

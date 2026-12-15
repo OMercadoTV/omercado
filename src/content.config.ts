@@ -19,7 +19,7 @@ const materia = {
   description: z.string(),
   author: z.string(),
   pubDate: z.coerce.date(),
-  updatedDate: z.coerce.date(),
+  updatedDate: z.coerce.date().optional(),
   section: editorias,
   image: z.string(),
   imageAlt: z.string(),

@@ -4,6 +4,8 @@ import { resolve } from "node:path";
 import { getCollection } from "astro:content";
 import { autorPorSlug } from "../../data/autores.ts";
 import { materiasPublicadas, rotuloEditoria, visivel } from "../../lib/materias.ts";
+import { dataModificada, foiAtualizada } from "../../lib/publicacao.ts";
+import { horaBrasilia } from "../../utils/format.ts";
 import { htmlAnuncio, montarMateria } from "../../lib/anuncio-materia.ts";
 import PecaAnuncio from "../../components/PecaAnuncio.astro";
 import Base from "../../layouts/Base.astro";
@@ -72,7 +74,10 @@ const jsonLd = {
   headline: materia.data.title,
   description: materia.data.description,
   datePublished: materia.data.pubDate.toISOString(),
-  dateModified: materia.data.updatedDate.toISOString(),
+  dateModified: dataModificada(
+    materia.data.pubDate,
+    materia.data.updatedDate,
+  ).toISOString(),
   image: [new URL(materia.data.image, site.url).toString()],
   author: autor
     ? {
@@ -136,7 +141,9 @@ const jsonLd = {
           )}
           <p>
             <span>Publicado em {quando(materia.data.pubDate)}</span>
-            <span>Atualizado em {quando(materia.data.updatedDate)}</span>
+            {foiAtualizada(materia.data.pubDate, materia.data.updatedDate) && materia.data.updatedDate && (
+              <span>Atualizado em {quando(materia.data.updatedDate)}</span>
+            )}
             <span>{leitura} min de leitura</span>
           </p>
         </div>
@@ -164,6 +171,9 @@ const jsonLd = {
             <li>
               <a href={`/${item.data.section}/${item.id}`}>
                 <small>{rotuloEditoria[item.data.section]}</small>
+                {foiAtualizada(item.data.pubDate, item.data.updatedDate) && item.data.updatedDate && (
+                  <small>Atualizado {horaBrasilia(item.data.updatedDate)}</small>
+                )}
                 {item.data.title}
               </a>
             </li>
@@ -186,6 +196,9 @@ const jsonLd = {
               <img src={item.data.image} alt="" width="640" height="360" />
               <small>{rotuloEditoria[item.data.section]}</small>
               <strong>{item.data.title}</strong>
+              {foiAtualizada(item.data.pubDate, item.data.updatedDate) && item.data.updatedDate && (
+                <small>Atualizado {horaBrasilia(item.data.updatedDate)}</small>
+              )}
             </a>
           ))}
         </div>

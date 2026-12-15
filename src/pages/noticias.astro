@@ -2,6 +2,8 @@
 import { autorPorSlug } from "../data/autores.ts";
 import Base from "../layouts/Base.astro";
 import { materiasPublicadas, rotuloEditoria } from "../lib/materias.ts";
+import { foiAtualizada } from "../lib/publicacao.ts";
+import { horaBrasilia } from "../utils/format.ts";
 
 const itens = await materiasPublicadas();
 ---
@@ -19,7 +21,12 @@ const itens = await materiasPublicadas();
               <div>
                 <small>{rotuloEditoria[materia.data.section]}</small>
                 <h2 style="font:800 18px/1.25 Montserrat,sans-serif;margin:6px 0">{materia.data.title}</h2>
-                <p class="lc-by">{autor?.nomeExibido ?? "Redação"}</p>
+                <p class="lc-by">
+                  {autor?.nomeExibido ?? "Redação"}
+                  {foiAtualizada(materia.data.pubDate, materia.data.updatedDate) && materia.data.updatedDate && (
+                    <span>, Atualizado {horaBrasilia(materia.data.updatedDate)}</span>
+                  )}
+                </p>
               </div>
             </a>
           </li>

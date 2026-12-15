@@ -4,7 +4,7 @@ title: "Meta é alvo de processo do Cade por limitar IAs no WhatsApp"
 description: "A Superintendência-Geral do Cade vê indícios de abuso de posição dominante nas regras da Meta para IAs no WhatsApp. A empresa tem 30 dias para se defender."
 author: sara-oliveira
 pubDate: 2026-12-14T17:51:00-03:00
-updatedDate: 2026-12-14T20:00:00-03:00
+updatedDate: 2026-12-14T17:51:00-03:00
 section: tecnologia
 image: /images/materias/2026-12-14/cade-meta-whatsapp-ia.webp
 imageAlt: "Mãos segurando um celular com conversa de mensagens desfocada em um escritório"

@@ -7,10 +7,12 @@ import BannerRotator from "../components/BannerRotator.astro";
 import Base from "../layouts/Base.astro";
 import { materiasPublicadas, rotuloEditoria } from "../lib/materias.ts";
 import { resolverCanal } from "../services/live.ts";
+import { foiAtualizada } from "../lib/publicacao.ts";
 import {
   fonteParaLeitor,
   formatPercentual,
   formatPreco,
+  horaBrasilia,
   horaPortal,
 } from "../utils/format.ts";
 
@@ -65,13 +67,12 @@ const urlYouTube = videoAoVivo
             ultimas.map((materia) => (
               <a class="lc-lbi" href={`/${materia.data.section}/${materia.id}`}>
                 <time datetime={materia.data.pubDate.toISOString()}>
-                  {materia.data.pubDate.toLocaleTimeString("pt-BR", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    timeZone: "America/Sao_Paulo",
-                  })}
+                  {horaBrasilia(materia.data.pubDate)}
                 </time>
                 <small>{rotuloEditoria[materia.data.section]}</small>
+                {foiAtualizada(materia.data.pubDate, materia.data.updatedDate) && materia.data.updatedDate && (
+                  <small>Atualizado {horaBrasilia(materia.data.updatedDate)}</small>
+                )}
                 <p>{materia.data.title}</p>
               </a>
             ))
@@ -124,7 +125,12 @@ const urlYouTube = videoAoVivo
               <div>
                 <small>{rotuloEditoria[materia.data.section]}</small>
                 <h3>{materia.data.title}</h3>
-                <p class="lc-by">{autor?.nomeExibido ?? "Redação"}, {materia.data.pubDate.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" })}</p>
+                <p class="lc-by">
+                  {autor?.nomeExibido ?? "Redação"}, {horaBrasilia(materia.data.pubDate)}
+                  {foiAtualizada(materia.data.pubDate, materia.data.updatedDate) && materia.data.updatedDate && (
+                    <span>, Atualizado {horaBrasilia(materia.data.updatedDate)}</span>
+                  )}
+                </p>
               </div>
             </a>
           );

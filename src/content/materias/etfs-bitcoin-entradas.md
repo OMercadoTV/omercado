@@ -4,7 +4,7 @@ title: "ETFs de bitcoin voltam a ter entrada: US$ 571 milhões"
 description: "Fundos de bitcoin nos EUA têm a primeira entrada semanal após seis semanas de saídas de US$ 7,8 bi. A alta do Fed esfriou a procura na quinta e na sexta."
 author: alexandre-santos
 pubDate: 2026-12-14T15:32:00-03:00
-updatedDate: 2026-12-14T20:00:00-03:00
+updatedDate: 2026-12-14T15:32:00-03:00
 section: criptomoedas
 image: /images/materias/2026-12-14/etfs-bitcoin-entradas.webp
 imageAlt: "Moeda dourada de bitcoin sobre uma bancada de mármore, com prédios de um centro financeiro desfocados ao fundo"

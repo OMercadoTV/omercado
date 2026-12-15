@@ -4,7 +4,7 @@ title: "Opep reduz à metade a alta prevista da demanda por petróleo"
 description: "Em relatório divulgado nesta segunda (14), a Opep cortou de 200 mil para 100 mil barris por dia a alta prevista do consumo mundial em 2026 e manteve 2027."
 author: alexandre-santos
 pubDate: 2026-12-14T13:47:00-03:00
-updatedDate: 2026-12-14T20:00:00-03:00
+updatedDate: 2026-12-14T13:47:00-03:00
 section: internacional
 image: /images/materias/2026-12-14/opep-demanda-petroleo-2026.webp
 imageAlt: "Bomba de petróleo em um campo árido sob céu azul"

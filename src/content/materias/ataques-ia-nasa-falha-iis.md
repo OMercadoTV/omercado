@@ -4,7 +4,7 @@ title: "Ataques com IA atingem Nasa e dezenas de órgãos dos EUA"
 description: "Invasores usaram uma falha no IIS, da Microsoft, para chegar à Nasa e a cerca de 80 órgãos dos EUA. Empresas de segurança falam em mais de 300 vítimas."
 author: sara-oliveira
 pubDate: 2026-12-14T18:25:00-03:00
-updatedDate: 2026-12-14T20:00:00-03:00
+updatedDate: 2026-12-14T18:25:00-03:00
 section: tecnologia
 image: /images/materias/2026-12-14/ataques-ia-nasa-falha-iis.webp
 imageAlt: "Edifício da sede da Nasa, em Washington"

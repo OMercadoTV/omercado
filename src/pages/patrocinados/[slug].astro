@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import { visivel } from "../../lib/materias.ts";
+import { dataModificada } from "../../lib/publicacao.ts";
 import Base from "../../layouts/Base.astro";
 import { site } from "../../config/site.config.ts";
 import BannerRotator from "../../components/BannerRotator.astro";
@@ -19,7 +20,7 @@ const jsonLd = {
   headline: item.data.title,
   description: item.data.description,
   datePublished: item.data.pubDate.toISOString(),
-  dateModified: item.data.updatedDate.toISOString(),
+  dateModified: dataModificada(item.data.pubDate, item.data.updatedDate).toISOString(),
   mainEntityOfPage: url,
 };
 ---
