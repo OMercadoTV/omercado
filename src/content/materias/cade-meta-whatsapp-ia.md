@@ -7,8 +7,8 @@ pubDate: 2026-12-14T17:51:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: tecnologia
 image: /images/materias/2026-12-14/cade-meta-whatsapp-ia.webp
-imageAlt: "Celular com tela de conversa sem palavras ao lado de um martelo de juiz"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Mãos segurando um celular com conversa de mensagens desfocada em um escritório"
+imageCredit: "Imagem gerada por IA: O Mercado TV"
 draft: false
 ---
 

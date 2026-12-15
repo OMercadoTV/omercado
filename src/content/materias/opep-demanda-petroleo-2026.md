@@ -7,8 +7,8 @@ pubDate: 2026-12-14T13:47:00-03:00
 updatedDate: 2026-12-14T20:00:00-03:00
 section: internacional
 image: /images/materias/2026-12-14/opep-demanda-petroleo-2026.webp
-imageAlt: "Navio petroleiro no mar ao pôr do sol com tanques de armazenamento na costa"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Bomba de petróleo em um campo árido sob céu azul"
+imageCredit: "Foto: Quintin Soloviev (CC BY 4.0)"
 draft: false
 ---
 

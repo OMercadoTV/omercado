@@ -7,8 +7,8 @@ pubDate: 2026-12-14T12:38:00-03:00
 updatedDate: 2026-12-14T12:38:00-03:00
 section: politica
 image: /images/materias/2026-12-14/pacote-fiscal-o-que-muda.webp
-imageAlt: "Pilha de documentos, martelo de juiz e calculadora sobre mesa escura"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Fachada do Palácio do Planalto, em Brasília"
+imageCredit: "Foto: Agência Senado (CC BY 2.0)"
 draft: false
 ---
 

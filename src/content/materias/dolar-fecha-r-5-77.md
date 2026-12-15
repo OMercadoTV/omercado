@@ -7,8 +7,8 @@ pubDate: 2026-12-14T08:35:00-03:00
 updatedDate: 2026-12-14T08:35:00-03:00
 section: mercados
 image: /images/materias/2026-12-14/dolar-fecha-r-5-77.webp
-imageAlt: "Notas de dólar e de real sobre uma mesa de madeira ao lado de uma calculadora"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Pilha de notas de dólar em close, com o fundo desfocado"
+imageCredit: "Imagem gerada por IA: O Mercado TV"
 draft: false
 ---
 

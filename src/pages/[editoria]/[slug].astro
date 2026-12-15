@@ -26,10 +26,12 @@ const anunciosNoTexto = [
 const corpo = montarMateria(materia.rendered?.html ?? "", anunciosNoTexto);
 const autor = autorPorSlug(materia.data.author);
 const url = new URL(`/${materia.data.section}/${materia.id}`, site.url).toString();
-const ogRel = `/images/og/materias/${materia.id}.jpg`;
-const imagemOg = existsSync(resolve("public", ogRel.slice(1)))
-  ? ogRel
-  : "/images/og.png";
+const shareRel = materia.data.image.replace(/\.webp$/i, "-share.jpg");
+const imagemOg =
+  shareRel !== materia.data.image &&
+  existsSync(resolve("public", shareRel.replace(/^\//, "")))
+    ? shareRel
+    : "/images/og.png";
 const palavras = (materia.body ?? "")
   .replace(/[#>*_[\]()`|]/g, " ")
   .split(/\s+/)

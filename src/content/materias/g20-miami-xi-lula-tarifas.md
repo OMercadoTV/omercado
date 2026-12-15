@@ -7,8 +7,8 @@ pubDate: 2026-12-14T14:22:00-03:00
 updatedDate: 2026-12-14T14:22:00-03:00
 section: internacional
 image: /images/materias/2026-12-14/g20-miami-xi-lula-tarifas.webp
-imageAlt: "Sala de conferência internacional vazia com mesa redonda e microfones"
-imageCredit: "Imagem ilustrativa gerada por IA"
+imageAlt: "Prédios do centro de Miami, nos Estados Unidos, vistos da baía de Biscayne"
+imageCredit: "Foto: Wilfredo Rodríguez (CC0)"
 draft: false
 ---
 
