@@ -1,4 +1,6 @@
 import { hrefDeBanner } from "../src/data/banners.ts";
+import type { AgendaSnapshot } from "../src/lib/agenda.ts";
+import { coletarAgenda } from "../src/services/agenda.ts";
 import {
   coletarCotacoes,
   coletarIndicadores,
@@ -114,7 +116,9 @@ async function responder(
   else if (url.pathname === "/api/noticias.json") corpo = noticias;
   else if (url.pathname === "/api/live.json") corpo = live;
   else if (url.pathname === "/api/indicadores.json") corpo = indicadores;
-  else if (url.pathname === "/api/home.json") {
+  else if (url.pathname === "/api/agenda.json") {
+    corpo = await lerChave<AgendaSnapshot>(env, "agenda", "/api/agenda.json");
+  } else if (url.pathname === "/api/home.json") {
     const home: HomePayload = {
       geradoEm:
         noticias?.geradoEm ?? cotacoes?.geradoEm ?? new Date().toISOString(),
@@ -257,6 +261,13 @@ async function agenda(cron: string, env: Env): Promise<void> {
     ]);
     await gravarSeMudou(env, "live", live);
     await gravarSeMudou(env, "indicadores", indicadores);
+    const agendaAnterior = await lerChave<AgendaSnapshot>(
+      env,
+      "agenda",
+      "/api/agenda.json",
+    );
+    const agendaNova = await coletarAgenda(agendaAnterior, agora);
+    if (agendaNova) await gravarSeMudou(env, "agenda", agendaNova);
   }
 }
 
