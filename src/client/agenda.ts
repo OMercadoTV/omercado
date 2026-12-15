@@ -1,5 +1,4 @@
 import {
-  BANDEIRA,
   type EventoAgenda,
   filtrarAgenda,
   horaPortalDe,
@@ -40,14 +39,16 @@ function linha(evento: EventoAgenda, proximo: string | null): string {
   const rio = evento.horaRioBranco
     ? `<small class="ag-rio">${escapar(horaPortalDe(evento.horaRioBranco))}</small>`
     : "";
+  const celula = (valor: string | null) =>
+    `<td class="ag-num${valor ? "" : " ag-traco"}">${escapar(textoCalendario(valor))}</td>`;
   return `<tr class="${evento.id === proximo ? "ag-proximo" : ""}" data-instante="${escapar(evento.instante ?? "")}">
     <td class="ag-hora"><time>${escapar(horaPortalDe(evento.hora))}</time>${rio}</td>
-    <td class="ag-moeda"><span aria-hidden="true">${BANDEIRA[evento.moeda]}</span> <span>${evento.moeda}</span></td>
+    <td class="ag-moeda">${evento.moeda}</td>
     <td class="ag-imp" aria-label="Importância ${evento.importancia} de 3">${marcas}</td>
     <td class="ag-nome">${escapar(evento.nome)}</td>
-    <td class="ag-num">${escapar(textoCalendario(evento.atual))}</td>
-    <td class="ag-num">${escapar(textoCalendario(evento.projecao))}</td>
-    <td class="ag-num">${escapar(textoCalendario(evento.anterior))}</td>
+    ${celula(evento.atual)}
+    ${celula(evento.projecao)}
+    ${celula(evento.anterior)}
   </tr>`;
 }
 

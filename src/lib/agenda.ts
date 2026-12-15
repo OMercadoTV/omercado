@@ -420,15 +420,6 @@ export function rotuloDia(iso: string): string {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
-export const BANDEIRA: Record<MoedaAgenda, string> = {
-  BRL: "🇧🇷",
-  USD: "🇺🇸",
-  EUR: "🇪🇺",
-  CNY: "🇨🇳",
-  GBP: "🇬🇧",
-  JPY: "🇯🇵",
-};
-
 export const PAISES: PaisAgenda[] = [
   "Brasil",
   "EUA",
