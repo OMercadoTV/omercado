@@ -1,6 +1,4 @@
 import { hrefDeBanner } from "../src/data/banners.ts";
-import type { AgendaSnapshot } from "../src/lib/agenda.ts";
-import { coletarAgenda } from "../src/services/agenda.ts";
 import {
   coletarCotacoes,
   coletarIndicadores,
@@ -80,12 +78,22 @@ const semManchetes: NewsSnapshot = {
   ciclo: 0,
 };
 
+function redirecionaAgenda(url: URL): Response | null {
+  const caminho = url.pathname.replace(/\/+$/, "") || "/";
+  if (caminho !== "/calendario" && caminho !== "/calendario/index.html") {
+    return null;
+  }
+  return Response.redirect(new URL("/mercados", url.origin), 301);
+}
+
 async function responder(
   request: Request,
   env: Env,
   ctx: ExecutionContext,
 ): Promise<Response> {
   const url = new URL(request.url);
+  const agenda = redirecionaAgenda(url);
+  if (agenda) return agenda;
   if (!url.pathname.startsWith("/api/")) {
     const asset = await env.ASSETS.fetch(request);
     if (!url.hostname.endsWith(".workers.dev")) return asset;
@@ -116,9 +124,7 @@ async function responder(
   else if (url.pathname === "/api/noticias.json") corpo = noticias;
   else if (url.pathname === "/api/live.json") corpo = live;
   else if (url.pathname === "/api/indicadores.json") corpo = indicadores;
-  else if (url.pathname === "/api/agenda.json") {
-    corpo = await lerChave<AgendaSnapshot>(env, "agenda", "/api/agenda.json");
-  } else if (url.pathname === "/api/home.json") {
+  else if (url.pathname === "/api/home.json") {
     const home: HomePayload = {
       geradoEm:
         noticias?.geradoEm ?? cotacoes?.geradoEm ?? new Date().toISOString(),
@@ -261,13 +267,10 @@ async function agenda(cron: string, env: Env): Promise<void> {
     ]);
     await gravarSeMudou(env, "live", live);
     await gravarSeMudou(env, "indicadores", indicadores);
-    const agendaAnterior = await lerChave<AgendaSnapshot>(
-      env,
-      "agenda",
-      "/api/agenda.json",
-    );
-    const agendaNova = await coletarAgenda(agendaAnterior, agora);
-    if (agendaNova) await gravarSeMudou(env, "agenda", agendaNova);
+    if (env.OMERCADO_KV) {
+      const antiga = await env.OMERCADO_KV.get("agenda");
+      if (antiga !== null) await env.OMERCADO_KV.delete("agenda");
+    }
   }
 }
 

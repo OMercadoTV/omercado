@@ -103,7 +103,7 @@ export const paginas: PaginaInstitucional[] = [
       {
         texto: [
           "A home e as editorias listam só reportagem escrita pela redação do O Mercado TV.",
-          "Cotações e a agenda trazem a fonte ao lado do número ou da data.",
+          "Cotações trazem a fonte ao lado do número.",
           "Um dado que não veio da fonte não é preenchido. O espaço mostra indisponível ou o último valor com o horário.",
         ],
       },
